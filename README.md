@@ -30,7 +30,9 @@ Constante `VERSION` en haut du script : à incrémenter à chaque nouvelle versi
 2. **Données** : collection `activites` (une entrée par activité), doc `comptes/<id>` = joueur lié au compte.
    L'XP n'est jamais stockée : tout est recalculé depuis les activités.
 3. **Affichage** : onglets Noter, Fiches, Historique (modifier / supprimer, export JSON).
-4. **Thème** (`<script id="theme">`) : noms, couleurs, icônes, silhouette et ses 20 pièces. Changer d'univers ne touche que ce bloc.
+4. **Thème** (`<script id="theme">`) : noms, couleurs, icônes, personnage cartoon (corps, tête, 20 pièces, accessoires par skill), plaques de nom (10 ornements, 8 polices, 6 couleurs). Changer d'univers ne touche que ce bloc.
+
+Cosmétiques : niveaux requis dans `REGLES.DEBLOCAGES`, choix de chaque joueur dans `profils/<Joueur>` ({ornement, police, plaque} = index du thème).
 
 Capacités : `{"db":{}, "user":{}, "downloads":true}`, règles de base par défaut.
 Pas de contestation (décision de Pell) : chacun ne modifie ou supprime que ses activités

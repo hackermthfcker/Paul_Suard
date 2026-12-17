@@ -91,4 +91,24 @@ t("semaine du lundi 00 h au dimanche 23 h 59, heure de Paris", () => {
   assert.strictEqual(b.semaine, 100); assert.strictEqual(b.total, 400);
   assert.strictEqual(R.jourParis("2026-12-13T23:30:00Z"), "2026-12-14");
 });
+t("ornements, polices et plaques débloqués par niveau", () => {
+  assert.deepStrictEqual(R.debloques("ornements", 1), [0]);
+  assert.deepStrictEqual(R.debloques("ornements", 10), [0,1,2,3]);
+  assert.strictEqual(R.debloques("ornements", 200).length, 10);
+  assert.strictEqual(R.choix("ornements", undefined, 12), 3);   // sans choix : le meilleur débloqué
+  assert.strictEqual(R.choix("ornements", 1, 12), 1);           // choix gardé
+  assert.strictEqual(R.choix("ornements", 9, 12), 3);           // choix pas encore débloqué : repli
+  assert.strictEqual(R.choix("polices", 0, 1), 0);
+  assert.deepStrictEqual(R.nouveautes(2, 6).map(x => x.type + x.index), ["ornements1","ornements2","polices1","plaques1"]);
+  assert.deepStrictEqual(R.nouveautes(6, 6), []);
+  for (const k of Object.keys(R.DEBLOCAGES)) { const a = R.DEBLOCAGES[k]; assert.strictEqual(a[0], 1); for (let i = 1; i < a.length; i++) assert.ok(a[i] > a[i-1]); }
+});
+t("le thème a autant d'options que les déblocages", () => {
+  const T = new Function(html.match(/<script id="theme">([\s\S]*?)<\/script>/)[1] + "; return THEME;")();
+  assert.strictEqual(T.ornements.length, R.DEBLOCAGES.ornements.length);
+  assert.strictEqual(T.polices.length, R.DEBLOCAGES.polices.length);
+  assert.strictEqual(T.plaques.length, R.DEBLOCAGES.plaques.length);
+  assert.strictEqual(T.pieces.length, 20);
+  for (const s of R.SKILLS) { assert.ok(T.skills[s.id]); assert.ok(T.accessoires[s.id]); }
+});
 console.log("\n" + ok + " tests OK");

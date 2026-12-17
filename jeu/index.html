@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SkilLife</title>
-<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et une silhouette de personnage s'équipe tous les 10 niveaux. Historique modifiable et export JSON. Interface sobre pensée pour iPhone.">
+<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et un personnage cartoon s'équipe tous les 10 niveaux. La fiche du joueur débloque des ornements, des polices et des couleurs de plaque. Historique modifiable et export JSON. Interface sobre pensée pour iPhone.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Bangers&family=Bungee&family=Cinzel+Decorative:wght@700&family=Fredoka:wght@600&family=Lilita+One&family=Luckiest+Guy&family=Pacifico&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16181b,#f1f2f4);--mute:light-dark(#62666d,#a3a8b0);--line:light-dark(#e3e5e8,#2a2d32);--card:light-dark(#f4f5f7,#1b1d21);--pell:#2f6fec;--sayce:#e0457b;--acc:var(--pell);--ok:light-dark(#18794e,#4cc38a);--bad:light-dark(#c62828,#ff6b6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -12,7 +14,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom))}
 body.sayce{--acc:var(--sayce)}
-main{max-width:640px;margin:0 auto;padding:0 16px}
+main{max-width:900px;margin:0 auto;padding:0 16px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
 h1{font-size:30px;line-height:1.05;margin:0}
 h2{font-size:19px;margin:18px 0 8px}
@@ -50,7 +52,7 @@ nav.seg{margin:8px 0 14px;position:sticky;top:env(safe-area-inset-top);z-index:5
 .status{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--card);margin:8px 0}
 .status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:92vw;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;box-shadow:0 6px 24px #0004;text-align:center}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duo{display:grid;gap:4px}@media(min-width:760px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .perso{background:var(--card);border-radius:18px;padding:12px;text-align:center;border-top:6px solid var(--c)}
 .perso svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto}
 .perso .nv{font-size:34px;font-weight:800;line-height:1}
@@ -78,6 +80,26 @@ nav.seg{margin:8px 0 14px;position:sticky;top:env(safe-area-inset-top);z-index:5
 .row>button{flex:1 1 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.toast{animation:up .25s ease-out}@keyframes up{from{transform:translate(-50%,20px);opacity:0}}}
+h1,h2,.perso .nv{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800}
+.carte{position:relative;border-radius:22px;padding:14px 14px 16px;margin-bottom:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,var(--bg)),var(--card) 70%);text-align:center;overflow:hidden}
+.plaque{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:340/124}
+.plaque svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plaque .nom{position:absolute;left:23%;right:13%;top:24.2%;height:51.6%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(22px,7.5vw,34px);line-height:1;text-shadow:0 2px 0 #0006;white-space:nowrap;overflow:hidden}
+.plaque .badge{position:absolute;left:12.5%;top:50%;width:13%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:var(--c);border:3px solid #f2c14e;color:#fff;display:flex;align-items:center;justify-content:center;font:800 clamp(14px,4.4vw,20px)/1 'Baloo 2',system-ui,sans-serif;box-shadow:0 2px 0 #0005}
+.carte .fig{width:min(240px,66%);height:auto;display:block;margin:4px auto 0}
+.carte .stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.carte .stats b{color:var(--ink);font-size:17px;display:block}
+.carte .bar{max-width:320px;margin:8px auto 2px;height:10px}
+.perso-btn{margin-top:10px;background:var(--bg);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:8px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;min-height:64px;border-radius:14px;background:var(--card);border:2px solid transparent;font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--acc)}
+.opt:disabled{opacity:.5}
+.plaque .badge.b3{font-size:clamp(11px,3.4vw,15px)}.opt .plaque{max-width:150px}
+.opt .plaque .nom{font-size:15px}
+.opt .plaque .badge,.opt .plaque .badge.b3{font-size:8px;border-width:2px}
+.opt .ft{font-size:22px;line-height:1.1}
+.opt .sw{width:46px;height:26px;border-radius:8px;border:2px solid #f2c14e}
 </style>
 </head>
 <body>
@@ -121,6 +143,11 @@ nav.seg{margin:8px 0 14px;position:sticky;top:env(safe-area-inset-top);z-index:5
 <h2>Modifier l'activité</h2>
 <form id="fEdit" autocomplete="off"></form>
 <div class="row" style="margin-top:10px"><button id="annuler" type="button">Annuler</button><button id="suppr" type="button" class="danger">Supprimer</button></div>
+</div></div>
+<div class="sheet" id="persoSheet" hidden><div>
+<div id="persoBody"></div>
+<p class="small">Les options se débloquent avec le niveau du personnage.</p>
+<button id="persoFermer" type="button" style="width:100%">Fermer</button>
 </div></div>
 <div class="toast" id="toast" hidden></div>
 
@@ -206,84 +233,184 @@ var REGLES = (function(){
     var essai = new Date(lundiUtc - decalageParis(new Date(lundiUtc))*60000);
     return new Date(lundiUtc - decalageParis(essai)*60000);
   }
+  // Cosmétiques de la fiche : niveau du personnage requis pour chaque option (index = n° d'option du thème).
+  var DEBLOCAGES = {
+    ornements: [1, 3, 6, 10, 15, 25, 40, 60, 100, 200],
+    polices:   [1, 4, 8, 12, 20, 30, 45, 70],
+    plaques:   [1, 5, 12, 20, 35, 60]
+  };
+  function debloques(type, niveau){ return (DEBLOCAGES[type]||[]).map(function(n, i){ return n <= niveau ? i : -1; }).filter(function(i){ return i >= 0; }); }
+  // Choix affiché : celui du joueur s'il est débloqué, sinon le meilleur débloqué.
+  function choix(type, voulu, niveau){
+    var ok = debloques(type, niveau);
+    return (typeof voulu === "number" && ok.indexOf(voulu) >= 0) ? voulu : ok[ok.length-1];
+  }
+  function nouveautes(nivAvant, nivApres){
+    var out = [];
+    Object.keys(DEBLOCAGES).forEach(function(t){ DEBLOCAGES[t].forEach(function(n, i){ if (n > nivAvant && n <= nivApres) out.push({type:t, index:i}); }); });
+    return out;
+  }
   function jourParis(date){ var o = partsParis(new Date(date)); return o.year+"-"+o.month+"-"+o.day; }
   return {SKILLS:SKILLS, JOUEURS:JOUEURS, NIVEAU_MAX:NIVEAU_MAX, PALIER:PALIER, BONUS_LIVRE_PAR_PAGE:BONUS_LIVRE_PAR_PAGE,
     skill:skill, xpPourNiveau:xpPourNiveau, niveau:niveau, progression:progression, xpActivite:xpActivite,
-    valider:valider, bilan:bilan, palier:palier, debutSemaine:debutSemaine, jourParis:jourParis};
+    valider:valider, bilan:bilan, palier:palier, debutSemaine:debutSemaine, jourParis:jourParis,
+    DEBLOCAGES:DEBLOCAGES, debloques:debloques, choix:choix, nouveautes:nouveautes};
 })();
 if (typeof module !== "undefined") module.exports = REGLES;
 </script>
 
 <!-- ===== 4. THÈME : noms, couleurs, textes, visuels. Changer d'univers ne touche que ce bloc. ===== -->
 <script id="theme">
-var THEME = {
-  titre: "SkilLife",
-  joueurs: {Pell:{couleur:"#2f6fec"}, Sayce:{couleur:"#e0457b"}},
-  skills: {
-    lecteur:    {nom:"Lecteur",    verbe:"Pages lues",        note:"Titre du livre",          chips:[10,20,30,50]},
-    cuisinier:  {nom:"Cuisinier",  verbe:"Minutes en cuisine", note:"Nom du plat",             chips:[15,30,45,60]},
-    curieux:    {nom:"Curieux",    verbe:"Minutes à apprendre", note:"Sujet (podcast, docu…)", chips:[15,30,45,60]},
-    cinephile:  {nom:"Cinéphile",  verbe:"Films vus",         note:"Titre du film",           chips:[1,2]},
-    polyglotte: {nom:"Polyglotte", verbe:"Minutes de langue", note:"Langue et activité",      chips:[10,15,30,45]},
-    sportif:    {nom:"Sportif",    verbe:"Minutes de sport",  note:"Sport pratiqué",          chips:[20,30,45,60]},
-    marcheur:   {nom:"Marcheur",   verbe:"Pas",               note:"Balade, trajet…",         chips:[3000,5000,8000,10000]}
-  },
-  // Icônes neutres (24×24, trait currentColor)
-  icones: {
-    lecteur:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
-    cuisinier:'<path d="M5 11h14v2a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM12 5v3M8 6v2M16 6v2"/>',
-    curieux:'<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
-    cinephile:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-4h3l-3 4M10 4h3l-3 4M15 4h3l-3 4"/>',
-    polyglotte:'<path d="M4 5h11v8H9l-4 3v-3H4zM15 9h5v8h-1v3l-4-3h-4v-2"/>',
-    sportif:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
-    marcheur:'<path d="M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM16 10c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/>'
-  },
-  // Silhouette de base + 20 pièces cumulées (une tous les 10 niveaux). C = couleur du joueur.
-  base: function(C){ return '<ellipse cx="60" cy="152" rx="30" ry="5" fill="currentColor" opacity=".12"/>'
-    + '<rect x="46" y="104" width="11" height="44" rx="5" fill="#9aa0a8"/><rect x="63" y="104" width="11" height="44" rx="5" fill="#9aa0a8"/>'
-    + '<rect x="40" y="56" width="40" height="54" rx="14" fill="#b6bbc2"/>'
-    + '<rect x="28" y="60" width="10" height="40" rx="5" fill="#a6abb3"/><rect x="82" y="60" width="10" height="40" rx="5" fill="#a6abb3"/>'
-    + '<circle cx="60" cy="38" r="17" fill="#c9cdd3"/>'; },
-  pieces: [
-    function(C){ return '<rect x="44" y="54" width="32" height="7" rx="3" fill="'+C+'"/>'; },                                     // 10 écharpe
-    function(C){ return '<rect x="40" y="92" width="40" height="6" fill="#4a4f57"/><rect x="56" y="91" width="8" height="8" rx="1" fill="#d8b24a"/>'; }, // 20 ceinture
-    function(C){ return '<rect x="44" y="136" width="15" height="12" rx="4" fill="#4a4f57"/><rect x="61" y="136" width="15" height="12" rx="4" fill="#4a4f57"/>'; }, // 30 bottes
-    function(C){ return '<rect x="27" y="86" width="12" height="6" rx="2" fill="'+C+'"/><rect x="81" y="86" width="12" height="6" rx="2" fill="'+C+'"/>'; }, // 40 brassards
-    function(C){ return '<path d="M38 60q-8 0-10 10h14zM82 60q8 0 10 10H78z" fill="'+C+'"/>'; },                                   // 50 épaulettes
-    function(C){ return '<path d="M42 58L34 112h52L78 58z" fill="'+C+'" opacity=".35"/>'; },                                      // 60 cape courte
-    function(C){ return '<rect x="43" y="27" width="34" height="5" rx="2" fill="'+C+'"/>'; },                                      // 70 bandeau
-    function(C){ return '<circle cx="60" cy="72" r="6" fill="#d8b24a"/>'; },                                                       // 80 insigne
-    function(C){ return '<circle cx="33" cy="101" r="6" fill="#4a4f57"/><circle cx="87" cy="101" r="6" fill="#4a4f57"/>'; },        // 90 gants
-    function(C){ return '<path d="M42 58L28 146h64L78 58z" fill="'+C+'" opacity=".45"/>'; },                                      // 100 grande cape
-    function(C){ return '<path d="M43 30q17-22 34 0z" fill="'+C+'"/>'; },                                                          // 110 coiffe
-    function(C){ return '<path d="M60 66l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" fill="#fff"/>'; },                                     // 120 étoile
-    function(C){ return '<rect x="45" y="118" width="13" height="7" rx="3" fill="'+C+'"/><rect x="62" y="118" width="13" height="7" rx="3" fill="'+C+'"/>'; }, // 130 genouillères
-    function(C){ return '<path d="M40 28h40l-6-12H46z" fill="'+C+'"/>'; },                                                         // 140 chapeau
-    function(C){ return '<circle cx="60" cy="84" r="56" fill="none" stroke="'+C+'" stroke-width="2" opacity=".35"/>'; },          // 150 aura
-    function(C){ return '<path d="M42 60l36 40v8L42 68z" fill="#d8b24a" opacity=".9"/>'; },                                        // 160 écharpe de rang
-    function(C){ return '<circle cx="32" cy="64" r="3.5" fill="#fff"/><circle cx="88" cy="64" r="3.5" fill="#fff"/>'; },           // 170 gemmes
-    function(C){ return '<path d="M44 16l4-8 4 6 8-9 8 9 4-6 4 8z" fill="#d8b24a"/>'; },                                           // 180 couronne
-    function(C){ return '<circle cx="60" cy="84" r="62" fill="none" stroke="'+C+'" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>'; }, // 190 double aura
-    function(C){ return '<ellipse cx="60" cy="4" rx="16" ry="3" fill="none" stroke="#d8b24a" stroke-width="2.5"/><circle cx="18" cy="40" r="2" fill="#d8b24a"/><circle cx="104" cy="56" r="2" fill="#d8b24a"/><circle cx="22" cy="124" r="2" fill="#d8b24a"/>'; } // 200 halo
-  ],
-  nomsPieces: ["écharpe","ceinture","bottes","brassards","épaulettes","cape courte","bandeau","insigne","gants","grande cape","coiffe","étoile","genouillères","chapeau","aura","écharpe de rang","gemmes","couronne","double aura","halo"],
-  // Accessoire tenu en main : rappelle le skill dominant.
-  accessoires: {
-    lecteur:'<rect x="90" y="88" width="16" height="20" rx="2" fill="#7a5c3e"/><rect x="92" y="90" width="12" height="16" fill="#efe6d6"/>',
-    cuisinier:'<path d="M98 70v34" stroke="#6b7078" stroke-width="3"/><ellipse cx="98" cy="68" rx="6" ry="8" fill="#6b7078"/>',
-    curieux:'<circle cx="100" cy="88" r="8" fill="none" stroke="#6b7078" stroke-width="3"/><path d="M95 94l-6 10" stroke="#6b7078" stroke-width="3"/>',
-    cinephile:'<rect x="88" y="92" width="22" height="14" rx="2" fill="#30343a"/><path d="M88 92l4-6h4l-4 6M96 86h4l-4 6M104 86h4l-4 6" fill="#30343a"/>',
-    polyglotte:'<path d="M90 76h20v13h-11l-6 5v-5h-3z" fill="#fff" stroke="#6b7078" stroke-width="2"/>',
-    sportif:'<path d="M90 98h18" stroke="#6b7078" stroke-width="3"/><rect x="86" y="91" width="5" height="14" rx="1" fill="#30343a"/><rect x="107" y="91" width="5" height="14" rx="1" fill="#30343a"/>',
-    marcheur:'<path d="M100 66v82" stroke="#7a5c3e" stroke-width="4" stroke-linecap="round"/>'
+var THEME = (function(){
+  var O = "#2a2438", OR = "#f2c14e", CUIR = "#7a4a2f";
+  // Trait cartoon commun
+  function st(w){ return ' stroke="'+O+'" stroke-width="'+(w||3)+'" stroke-linejoin="round" stroke-linecap="round"'; }
+  function etoile(x, y, r, fill){
+    var p = []; for (var i=0;i<10;i++){ var a = Math.PI/5*i - Math.PI/2, rr = i%2 ? r*0.45 : r; p.push((x+rr*Math.cos(a)).toFixed(1)+","+(y+rr*Math.sin(a)).toFixed(1)); }
+    return '<polygon points="'+p.join(" ")+'" fill="'+fill+'"'+st(2)+'/>';
   }
-};
+  var coiffures = {
+    courte: function(h){ return '<path d="M48 86 Q44 34 100 30 Q156 34 152 86 Q146 62 128 58 Q132 72 120 76 Q114 54 92 58 Q96 72 82 76 Q78 58 62 66 Q54 72 48 86Z" fill="'+h+'"'+st()+'/>'; },
+    chignon: function(h){ return '<circle cx="100" cy="26" r="17" fill="'+h+'"'+st()+'/>'
+      + '<path d="M46 104 Q40 38 100 34 Q160 38 154 104 Q152 72 136 62 Q118 76 100 64 Q82 76 64 62 Q48 72 46 104Z" fill="'+h+'"'+st()+'/>'; }
+  };
+  return {
+    titre: "SkilLife",
+    joueurs: {
+      Pell:  {couleur:"#2f6fec", couleur2:"#ffb703", peau:"#f6cfae", cheveux:"#4a3226", coiffure:"courte"},
+      Sayce: {couleur:"#e0457b", couleur2:"#58c4b4", peau:"#f3c9a4", cheveux:"#7a3b2a", coiffure:"chignon"}
+    },
+    skills: {
+      lecteur:    {nom:"Lecteur",    verbe:"Pages lues",          note:"Titre du livre",          chips:[10,20,30,50]},
+      cuisinier:  {nom:"Cuisinier",  verbe:"Minutes en cuisine",  note:"Nom du plat",             chips:[15,30,45,60]},
+      curieux:    {nom:"Curieux",    verbe:"Minutes à apprendre", note:"Sujet (podcast, docu…)",  chips:[15,30,45,60]},
+      cinephile:  {nom:"Cinéphile",  verbe:"Films vus",           note:"Titre du film",           chips:[1,2]},
+      polyglotte: {nom:"Polyglotte", verbe:"Minutes de langue",   note:"Langue et activité",      chips:[10,15,30,45]},
+      sportif:    {nom:"Sportif",    verbe:"Minutes de sport",    note:"Sport pratiqué",          chips:[20,30,45,60]},
+      marcheur:   {nom:"Marcheur",   verbe:"Pas",                 note:"Balade, trajet…",         chips:[3000,5000,8000,10000]}
+    },
+    icones: {
+      lecteur:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+      cuisinier:'<path d="M5 11h14v2a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM12 5v3M8 6v2M16 6v2"/>',
+      curieux:'<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
+      cinephile:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-4h3l-3 4M10 4h3l-3 4M15 4h3l-3 4"/>',
+      polyglotte:'<path d="M4 5h11v8H9l-4 3v-3H4zM15 9h5v8h-1v3l-4-3h-4v-2"/>',
+      sportif:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+      marcheur:'<path d="M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM16 10c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/>'
+    },
+
+    // ---------- Personnage cartoon (viewBox -10 -24 220 270) ----------
+    // j = THEME.joueurs[p]. Les pièces s'ajoutent tous les 10 niveaux ; "derriere" passent derrière le corps.
+    corps: function(j){
+      var C = j.couleur, S = j.peau;
+      return '<ellipse cx="100" cy="238" rx="50" ry="7" fill="#000" opacity=".15"/>'
+        + '<rect x="80" y="188" width="17" height="40" rx="8" fill="#3d4166"'+st()+'/><rect x="103" y="188" width="17" height="40" rx="8" fill="#3d4166"'+st()+'/>'
+        + '<ellipse cx="87" cy="229" rx="14" ry="8" fill="#5a3b2e"'+st()+'/><ellipse cx="113" cy="229" rx="14" ry="8" fill="#5a3b2e"'+st()+'/>'
+        + '<rect x="52" y="142" width="18" height="46" rx="9" fill="'+C+'"'+st()+'/><rect x="130" y="142" width="18" height="46" rx="9" fill="'+C+'"'+st()+'/>'
+        + '<circle cx="61" cy="190" r="9" fill="'+S+'"'+st()+'/><circle cx="139" cy="190" r="9" fill="'+S+'"'+st()+'/>'
+        + '<path d="M72 138 Q100 128 128 138 L134 196 Q100 206 66 196Z" fill="'+C+'"'+st()+'/>'
+        + '<path d="M86 136 L100 152 L114 136" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>';
+    },
+    tete: function(j){
+      var S = j.peau;
+      return '<circle cx="48" cy="92" r="10" fill="'+S+'"'+st()+'/><circle cx="152" cy="92" r="10" fill="'+S+'"'+st()+'/>'
+        + '<circle cx="100" cy="84" r="52" fill="'+S+'"'+st()+'/>'
+        + (coiffures[j.coiffure] || coiffures.courte)(j.cheveux)
+        + '<path d="M70 78 q9-6 18 0M112 78 q9-6 18 0" fill="none"'+st()+'/>'
+        + '<ellipse cx="80" cy="94" rx="7.5" ry="10" fill="'+O+'"/><ellipse cx="120" cy="94" rx="7.5" ry="10" fill="'+O+'"/>'
+        + '<circle cx="83" cy="89" r="3" fill="#fff"/><circle cx="123" cy="89" r="3" fill="#fff"/>'
+        + '<ellipse cx="67" cy="109" rx="8" ry="4.5" fill="#ff7f96" opacity=".5"/><ellipse cx="133" cy="109" rx="8" ry="4.5" fill="#ff7f96" opacity=".5"/>'
+        + '<path d="M99 101 q3 3 0 6" fill="none" stroke="'+O+'" stroke-width="2" opacity=".5" stroke-linecap="round"/>'
+        + '<path d="M89 113 q11 11 22 0" fill="#fff"'+st()+'/>';
+    },
+    pieces: [
+      {nom:"écharpe",        f:function(j){ return '<path d="M70 132 Q100 148 130 132 L131 143 Q100 158 69 143Z" fill="'+j.couleur2+'"'+st()+'/><path d="M114 146 l10 26 -9 -3 -6 7z" fill="'+j.couleur2+'"'+st()+'/>'; }},
+      {nom:"ceinture",       f:function(j){ return '<path d="M67 176 Q100 184 133 176 L134 186 Q100 194 66 186Z" fill="'+CUIR+'"'+st(2.5)+'/><rect x="93" y="177" width="14" height="14" rx="3" fill="'+OR+'"'+st(2.5)+'/>'; }},
+      {nom:"bottes",         f:function(j){ return '<path d="M77 208 h22 v20 q0 8 -12 8 h-12 q-6 0 -6 -6 q0 -6 8 -6z" fill="'+CUIR+'"'+st()+'/><path d="M101 208 h22 v14 q8 0 8 6 q0 6 -6 6 h-12 q-12 0 -12 -8z" fill="'+CUIR+'"'+st()+'/><rect x="75" y="204" width="26" height="8" rx="3" fill="'+OR+'"'+st(2)+'/><rect x="99" y="204" width="26" height="8" rx="3" fill="'+OR+'"'+st(2)+'/>'; }},
+      {nom:"brassards",      f:function(j){ return '<rect x="50" y="166" width="22" height="9" rx="4" fill="'+OR+'"'+st(2.5)+'/><rect x="128" y="166" width="22" height="9" rx="4" fill="'+OR+'"'+st(2.5)+'/>'; }},
+      {nom:"épaulettes",     f:function(j){ return '<ellipse cx="64" cy="143" rx="16" ry="10" fill="'+OR+'"'+st()+'/><ellipse cx="136" cy="143" rx="16" ry="10" fill="'+OR+'"'+st()+'/>'; }},
+      {nom:"cape courte", derriere:true, f:function(j){ return '<path d="M72 136 Q56 176 62 206 Q100 214 138 206 Q144 176 128 136Z" fill="'+j.couleur2+'"'+st()+'/>'; }},
+      {nom:"bandeau",        f:function(j){ return '<path d="M49 70 Q100 50 151 70 L151 80 Q100 60 49 80Z" fill="'+j.couleur2+'"'+st()+'/><path d="M50 74 l-16 4 6 -12z M50 76 l-12 12 1 -12z" fill="'+j.couleur2+'"'+st(2.5)+'/>'; }},
+      {nom:"médaille",       f:function(j){ return '<path d="M94 140 l6 12 6 -12" fill="none" stroke="#e63946" stroke-width="4"/><circle cx="100" cy="160" r="10" fill="'+OR+'"'+st()+'/>'; }},
+      {nom:"gants",          f:function(j){ return '<circle cx="61" cy="190" r="11" fill="'+CUIR+'"'+st()+'/><circle cx="139" cy="190" r="11" fill="'+CUIR+'"'+st()+'/>'; }},
+      {nom:"grande cape", derriere:true, f:function(j){ return '<path d="M70 134 Q40 196 46 236 Q100 248 154 236 Q160 196 130 134Z" fill="'+j.couleur+'"'+st()+'/><path d="M70 134 Q48 196 54 232 Q100 242 146 232 Q152 196 130 134Z" fill="'+j.couleur2+'" opacity=".55"/>'; }},
+      {nom:"plume",          f:function(j){ return '<path d="M54 70 Q30 34 50 12 Q66 38 60 70Z" fill="#e63946"'+st()+'/><path d="M56 66 Q48 40 51 20" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>'; }},
+      {nom:"étoile",         f:function(j){ return etoile(100,160,7,"#fff"); }},
+      {nom:"genouillères",   f:function(j){ return '<ellipse cx="88" cy="204" rx="10" ry="7" fill="'+OR+'"'+st(2.5)+'/><ellipse cx="112" cy="204" rx="10" ry="7" fill="'+OR+'"'+st(2.5)+'/>'; }},
+      {nom:"lunettes d'aventure", f:function(j){ return '<path d="M74 60 h52" stroke="'+O+'" stroke-width="4"/><circle cx="84" cy="58" r="11" fill="#9ad1f5"'+st()+'/><circle cx="116" cy="58" r="11" fill="#9ad1f5"'+st()+'/><circle cx="80" cy="54" r="3" fill="#fff"/><circle cx="112" cy="54" r="3" fill="#fff"/>'; }},
+      {nom:"aura", derriere:true, f:function(j, id){ return '<defs><radialGradient id="au'+id+'"><stop offset=".55" stop-color="'+j.couleur2+'" stop-opacity=".55"/><stop offset="1" stop-color="'+j.couleur2+'" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="128" r="112" fill="url(#au'+id+')"/>'; }},
+      {nom:"écharpe de rang", f:function(j){ return '<path d="M76 138 L134 184 L128 194 L68 148Z" fill="'+OR+'"'+st(2.5)+'/>'; }},
+      {nom:"gemmes",         f:function(j){ return '<circle cx="64" cy="142" r="5" fill="#e63946"'+st(2)+'/><circle cx="136" cy="142" r="5" fill="#e63946"'+st(2)+'/><circle cx="62.5" cy="140.5" r="1.6" fill="#fff"/><circle cx="134.5" cy="140.5" r="1.6" fill="#fff"/>'; }},
+      {nom:"couronne",       f:function(j){ return '<path d="M74 30 L78 4 L90 20 L100 -2 L110 20 L122 4 L126 30Z" fill="'+OR+'"'+st()+'/><circle cx="100" cy="22" r="4" fill="#e63946"'+st(2)+'/>'; }},
+      {nom:"étincelles",     f:function(j){ return etoile(22,60,9,OR) + etoile(182,40,7,OR) + etoile(14,170,6,"#fff") + etoile(188,150,9,OR); }},
+      {nom:"halo",           f:function(j){ return '<ellipse cx="100" cy="-12" rx="34" ry="8" fill="none" stroke="'+OR+'" stroke-width="5"/><ellipse cx="100" cy="-12" rx="34" ry="8" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/>'; }}
+    ],
+    accessoires: {
+      lecteur:   function(){ return '<path d="M130 178 L148 172 L148 198 L130 204Z" fill="#e76f51"'+st()+'/><path d="M148 172 L166 178 L166 204 L148 198Z" fill="#f4a261"'+st()+'/><path d="M134 184 l10-3M134 190 l10-3M152 181 l10 3M152 187 l10 3" stroke="#fff" stroke-width="2"/>'; },
+      cuisinier: function(){ return '<path d="M140 198 L154 140" stroke="'+O+'" stroke-width="9" stroke-linecap="round"/><path d="M140 198 L154 140" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/><path d="M142 136 a13 13 0 0 0 26 0z" fill="#ced4da"'+st()+'/>'; },
+      curieux:   function(){ return '<path d="M141 192 L152 172" stroke="'+O+'" stroke-width="10" stroke-linecap="round"/><path d="M141 192 L152 172" stroke="'+CUIR+'" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="160" r="15" fill="#bde0fe" fill-opacity=".8" stroke="'+O+'" stroke-width="5"/><path d="M153 154 q5-5 11-3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'; },
+      cinephile: function(){ return '<rect x="134" y="172" width="34" height="26" rx="3" fill="#2b2d42"'+st()+'/><path d="M134 172 L138 160 L170 164 L168 172Z" fill="#fff"'+st(2.5)+'/><path d="M142 161 l-3 10M152 162 l-3 10M162 163 l-3 9" stroke="#2b2d42" stroke-width="4"/>'; },
+      polyglotte:function(){ return '<path d="M136 130 h44 q6 0 6 6 v20 q0 6 -6 6 h-28 l-10 10 v-10 h-6 q-6 0 -6 -6 v-20 q0 -6 6 -6z" fill="#fff"'+st()+'/><text x="158" y="152" text-anchor="middle" font-size="14" font-weight="800" font-family="sans-serif" fill="'+O+'">Hola!</text>'; },
+      sportif:   function(){ return '<rect x="124" y="186" width="32" height="7" rx="3" fill="#8d99ae"'+st(2.5)+'/><rect x="120" y="176" width="9" height="27" rx="3" fill="#2b2d42"'+st(2.5)+'/><rect x="151" y="176" width="9" height="27" rx="3" fill="#2b2d42"'+st(2.5)+'/>'; },
+      marcheur:  function(){ return '<path d="M144 236 L146 122" stroke="'+O+'" stroke-width="11" stroke-linecap="round"/><path d="M144 236 L146 122" stroke="#a0693b" stroke-width="6" stroke-linecap="round"/><path d="M146 126 q14 -4 16 -16 q-14 2 -16 16z" fill="#6ab04c"'+st(2.5)+'/>'; }
+    },
+
+    // ---------- Plaque du nom (viewBox 0 0 340 124) ----------
+    ornements: [
+      {nom:"Simple",    parts:[]},
+      {nom:"Clous",     parts:["clous"]},
+      {nom:"Ruban",     parts:["clous","ruban"]},
+      {nom:"Lauriers",  parts:["lauriers","ruban"]},
+      {nom:"Soleil",    parts:["soleil","clous"]},
+      {nom:"Étendards", parts:["etendards","ruban","clous"]},
+      {nom:"Couronne",  parts:["lauriers","cadre","couronne"]},
+      {nom:"Comète",    parts:["soleil","cadre","ruban","etoiles"]},
+      {nom:"Légende",   parts:["soleil","lauriers","cadre","gemmes","ruban","couronne"]},
+      {nom:"Mythe",     parts:["halo","soleil","lauriers","etendards","cadre","gemmes","ruban","couronne","etoiles"]}
+    ],
+    polices: [
+      {nom:"Ronde",      css:"'Baloo 2', system-ui, sans-serif", poids:800},
+      {nom:"Douce",      css:"'Fredoka', system-ui, sans-serif", poids:600},
+      {nom:"Bonbon",     css:"'Lilita One', system-ui, sans-serif", poids:400},
+      {nom:"Enseigne",   css:"'Bungee', system-ui, sans-serif", poids:400},
+      {nom:"Aventure",   css:"'Luckiest Guy', system-ui, sans-serif", poids:400},
+      {nom:"Plume",      css:"'Pacifico', cursive", poids:400},
+      {nom:"Bande dessinée", css:"'Bangers', system-ui, sans-serif", poids:400},
+      {nom:"Royale",     css:"'Cinzel Decorative', serif", poids:700}
+    ],
+    plaques: [
+      {nom:"Nuit",     fond:"#231f33"},
+      {nom:"Ardoise",  fond:"#2f3e46"},
+      {nom:"Bordeaux", fond:"#5c1a2b"},
+      {nom:"Forêt",    fond:"#1f4d3a"},
+      {nom:"Royal",    fond:"#1d2f6f"},
+      {nom:"Or",       fond:"#7a5a12"}
+    ],
+    plaque: function(j, orn, pl, id){
+      var C = j.couleur, C2 = j.couleur2, has = {}; (orn.parts||[]).forEach(function(k){ has[k] = 1; });
+      var s = '', i, a;
+      if (has.halo) s += '<defs><radialGradient id="ph'+id+'"><stop offset=".4" stop-color="'+C2+'" stop-opacity=".6"/><stop offset="1" stop-color="'+C2+'" stop-opacity="0"/></radialGradient></defs><ellipse cx="170" cy="62" rx="170" ry="62" fill="url(#ph'+id+')"/>';
+      if (has.soleil){ for (i=0;i<11;i++){ a = Math.PI*(1.08 + 0.84*i/10); s += '<path d="M170 34 L'+(170+70*Math.cos(a-0.06)).toFixed(1)+' '+(34+48*Math.sin(a-0.06)).toFixed(1)+' L'+(170+70*Math.cos(a+0.06)).toFixed(1)+' '+(34+48*Math.sin(a+0.06)).toFixed(1)+'Z" fill="'+OR+'"'+st(2)+'/>'; } }
+      if (has.lauriers){ [1,-1].forEach(function(m){ for (i=0;i<6;i++){ var t = i/5, x = 170 + m*(132 + 20*Math.sin(t*Math.PI*0.9)), y = 100 - t*76, r = (m>0 ? -1 : 1)*(30 + 40*t);
+        s += '<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="12" ry="6" transform="rotate('+(m*(-60+70*t)).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="#6ab04c"'+st(2)+'/>'; } }); }
+      if (has.etendards){ s += '<path d="M24 16 v100" stroke="'+O+'" stroke-width="5"/><path d="M26 20 h26 l-8 14 8 14 h-26z" fill="'+C+'"'+st(2.5)+'/><path d="M316 16 v100" stroke="'+O+'" stroke-width="5"/><path d="M314 20 h-26 l8 14 -8 14 h26z" fill="'+C+'"'+st(2.5)+'/><circle cx="24" cy="14" r="4" fill="'+OR+'"'+st(2)+'/><circle cx="316" cy="14" r="4" fill="'+OR+'"'+st(2)+'/>'; }
+      s += '<rect x="40" y="30" width="260" height="64" rx="14" fill="'+pl.fond+'" stroke="'+(has.cadre ? OR : has.clous ? C : '#8a8fa3')+'" stroke-width="'+(has.cadre ? 6 : 4)+'"/>';
+      if (has.cadre) s += '<rect x="47" y="37" width="246" height="50" rx="9" fill="none" stroke="'+OR+'" stroke-width="1.5" opacity=".7"/>';
+      if (has.clous) [[50,40],[290,40],[50,84],[290,84]].forEach(function(p){ s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+OR+'"'+st(1.5)+'/>'; });
+      if (has.gemmes) [[40,62],[300,62]].forEach(function(p){ s += '<path d="M'+p[0]+' '+(p[1]-11)+' l9 11 -9 11 -9 -11z" fill="#e63946"'+st(2)+'/>'; });
+      if (has.ruban) s += '<path d="M84 90 h172 l14 18 -22 -3 -4 13 -76 -8 -76 8 -4 -13 -22 3z" fill="'+C+'"'+st(2.5)+'/>';
+      if (has.couronne) s += '<path d="M146 32 L150 10 L160 22 L170 4 L180 22 L190 10 L194 32Z" fill="'+OR+'"'+st(2.5)+'/><circle cx="170" cy="24" r="3.5" fill="#e63946"/>';
+      if (has.etoiles) s += etoile(16,40,8,OR) + etoile(326,82,8,OR) + etoile(30,104,5,"#fff") + etoile(312,22,5,"#fff");
+      return s;
+    }
+  };
+})();
 </script>
 
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v2";
+const VERSION = "jeu-v3";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -297,6 +424,7 @@ $("titre").textContent = T.titre;
 // ---------- état ----------
 let db = null, myId = null, linked = null, player = null, loaded = false;
 let rows = [];                // activités lues dans la base
+let profils = {};             // choix de fiche par joueur : ornement, police, plaque
 let tab = "noter", filtre = "tous", editing = null;
 let draft = {skill:null, q:"", note:"", livre:false, pagesLivre:"", jour:"auj", date:""};
 
@@ -414,7 +542,10 @@ bindForm($("fNew"), () => draft, false, async () => {
     const sk = a.skill, nAv = avant.skills[sk].niveau, nAp = apres.skills[sk].niveau;
     let msg = "+" + nf(xp) + " XP " + T.skills[sk].nom;
     if (nAp > nAv) msg += " · niveau " + nAp + (nAp - nAv > 1 ? " (+" + (nAp - nAv) + ")" : "") + " !";
-    if (R.palier(apres.perso.niveau) > R.palier(avant.perso.niveau)) msg += " Nouvelle pièce : " + T.nomsPieces[R.palier(apres.perso.niveau)-1] + ".";
+    if (R.palier(apres.perso.niveau) > R.palier(avant.perso.niveau)) msg += " Nouvelle pièce : " + T.pieces[R.palier(apres.perso.niveau)-1].nom + ".";
+    const nv = R.nouveautes(avant.perso.niveau, apres.perso.niveau);
+    if (nv.length > 2) msg += " " + nv.length + " nouveautés pour ta fiche !";
+    else if (nv.length) msg += " Débloqué pour ta fiche : " + nv.map(x => ({ornements:"ornement ", polices:"police ", plaques:"plaque "}[x.type] + T[x.type][x.index].nom)).join(", ") + ".";
     toast(msg);
     resetDraft(); renderForm($("fNew"), draft, false); snap();
   } catch (e) {
@@ -451,32 +582,69 @@ $("suppr").addEventListener("click", async () => {
 });
 
 // ---------- personnage ----------
+let uid = 0;
 function persoSvg(p, b){
-  const C = col(p), k = R.palier(b.perso.niveau);
-  let s = '<svg viewBox="-6 -4 132 162" role="img" aria-label="Personnage de '+esc(p)+', niveau '+b.perso.niveau+'">';
-  const pieces = T.pieces.slice(0, k);
-  // les capes et auras passent derrière le corps
-  const derriere = [5,9,14,18].filter(i => i < k), devant = pieces.map((_,i) => i).filter(i => !derriere.includes(i));
-  s += derriere.map(i => T.pieces[i](C)).join("") + T.base(C) + devant.map(i => T.pieces[i](C)).join("");
-  if (b.dominant) s += T.accessoires[b.dominant] || "";
+  const j = T.joueurs[p], k = R.palier(b.perso.niveau), id = "x" + (++uid);
+  const pcs = T.pieces.slice(0, k);
+  let s = '<svg class="fig" viewBox="-10 -26 220 272" role="img" aria-label="Personnage de '+esc(p)+', niveau '+b.perso.niveau+'">';
+  s += pcs.filter(x => x.derriere).map(x => x.f(j, id)).join("");
+  s += T.corps(j) + T.tete(j);
+  s += pcs.filter(x => !x.derriere).map(x => x.f(j, id)).join("");
+  if (b.dominant && T.accessoires[b.dominant]) s += T.accessoires[b.dominant](j);
   return s + '</svg>';
+}
+function choixFiche(p, niveau){
+  const pr = profils[p] || {};
+  return {o: R.choix("ornements", pr.ornement, niveau), f: R.choix("polices", pr.police, niveau), c: R.choix("plaques", pr.plaque, niveau)};
+}
+function plaqueHtml(p, niveau, ch){
+  const j = T.joueurs[p], pol = T.polices[ch.f];
+  return '<div class="plaque" style="--c:'+j.couleur+'"><svg viewBox="0 0 340 124" aria-hidden="true">'+T.plaque(j, T.ornements[ch.o], T.plaques[ch.c], "p"+(++uid))+'</svg>' +
+    '<span class="badge'+(niveau>=100?' b3':'')+'">'+niveau+'</span><span class="nom" style="font-family:'+esc(pol.css)+';font-weight:'+pol.poids+'">'+esc(p)+'</span></div>';
 }
 function renderFiches(){
   const debut = R.debutSemaine(new Date());
   const B = Object.fromEntries(R.JOUEURS.map(p => [p, R.bilan(rows, p, debut)]));
   $("duo").innerHTML = R.JOUEURS.map(p => {
     const b = B[p], pr = b.perso, k = R.palier(pr.niveau);
-    const prochain = k < 20 ? 'Prochaine pièce au niveau ' + ((k+1)*R.PALIER) + ' : ' + esc(T.nomsPieces[k]) : 'Toutes les pièces';
-    return '<div class="perso" style="--c:'+col(p)+'">' + persoSvg(p, b) +
-      '<div class="nm">'+esc(p)+'</div><div class="nv">'+pr.niveau+'</div><div class="small">niveau du personnage</div>' +
+    const prochain = k < 20 ? 'Prochaine pièce au niveau ' + ((k+1)*R.PALIER) + ' : ' + esc(T.pieces[k].nom) : 'Toutes les pièces sont débloquées';
+    return '<div class="carte" style="--c:'+col(p)+'">' + plaqueHtml(p, pr.niveau, choixFiche(p, pr.niveau)) + persoSvg(p, b) +
       '<div class="bar"><i style="width:'+(pr.pct*100).toFixed(1)+'%"></i></div>' +
-      '<div class="small">'+(pr.max ? 'Niveau maximum' : nf(pr.xp - pr.bas)+' / '+nf(pr.haut - pr.bas)+' XP')+'</div>' +
-      '<p class="small" style="margin-top:8px">'+nf(b.total)+' XP au total<br>'+nf(b.semaine)+' XP cette semaine<br>'+(b.dominant ? 'Skill favori : '+esc(T.skills[b.dominant].nom) : 'Aucune activité')+'<br>'+prochain+'</p></div>';
+      '<div class="small">'+(pr.max ? 'Niveau maximum' : nf(pr.xp - pr.bas)+' / '+nf(pr.haut - pr.bas)+' XP vers le niveau '+(pr.niveau+1))+'</div>' +
+      '<div class="stats"><span><b>'+nf(b.total)+'</b>XP au total</span><span><b>'+nf(b.semaine)+'</b>cette semaine</span><span><b>'+(b.dominant ? esc(T.skills[b.dominant].nom) : '–')+'</b>skill favori</span></div>' +
+      '<p class="small" style="margin:8px 0 0">'+prochain+'</p>' +
+      (peutPersonnaliser(p) ? '<button class="perso-btn" data-perso="'+esc(p)+'">Personnaliser ma fiche</button>' : '') + '</div>';
   }).join("");
   $("skills").innerHTML = '<div class="skrow head"><span></span><span>Pell</span><span>Sayce</span></div>' + R.SKILLS.map(s =>
     '<div class="skrow"><span class="n">'+esc(T.skills[s.id].nom)+'<br><span class="small">'+(s.type==="savoir"?"savoir":"physique")+'</span></span>' +
     R.JOUEURS.map(p => { const g = B[p].skills[s.id]; return '<span class="p" style="--c:'+col(p)+'">niv. <b>'+g.niveau+'</b><span class="bar"><i style="width:'+(g.pct*100).toFixed(1)+'%"></i></span><span class="small">'+nf(g.xp)+' XP</span></span>'; }).join("") + '</div>').join("");
 }
+
+// ---------- personnaliser sa fiche ----------
+function peutPersonnaliser(p){ return !!db && loaded && linked === p; }
+let persoP = null;
+function renderPerso(){
+  const p = persoP, niv = R.bilan(rows, p).perso.niveau, ch = choixFiche(p, niv), j = T.joueurs[p];
+  const grp = (type, cle, cur, cell) => '<h2>'+({ornements:"Ornement",polices:"Police du nom",plaques:"Couleur de plaque"}[type])+'</h2><div class="opts">' +
+    T[type].map((o, i) => { const req = R.DEBLOCAGES[type][i], ok = req <= niv;
+      return '<button class="opt" data-type="'+cle+'" data-i="'+i+'" aria-pressed="'+(i===cur)+'" '+(ok?'':'disabled')+'>'+cell(o, i)+'<span>'+esc(o.nom)+(ok ? '' : ' · niv. '+req)+'</span></button>'; }).join("") + '</div>';
+  $("persoBody").innerHTML =
+    plaqueHtml(p, niv, ch) +
+    grp("ornements", "ornement", ch.o, (o, i) => plaqueHtml(p, niv, {...ch, o:i})) +
+    grp("polices", "police", ch.f, o => '<span class="ft" style="font-family:'+esc(o.css)+';font-weight:'+o.poids+'">'+esc(p)+'</span>') +
+    grp("plaques", "plaque", ch.c, o => '<span class="sw" style="background:'+o.fond+'"></span>');
+}
+$("duo").addEventListener("click", e => { const b = e.target.closest("[data-perso]"); if (!b) return; persoP = b.dataset.perso; renderPerso(); $("persoSheet").hidden = false; });
+$("persoFermer").addEventListener("click", () => $("persoSheet").hidden = true);
+$("persoSheet").addEventListener("click", async e => {
+  if (e.target === $("persoSheet")) return $("persoSheet").hidden = true;
+  const b = e.target.closest(".opt"); if (!b || b.disabled || !persoP) return;
+  const champ = b.dataset.type, i = Number(b.dataset.i);
+  profils[persoP] = {...(profils[persoP] || {}), [champ]: i};
+  renderPerso(); render();
+  try { await db.doc("profils/" + persoP).set({...profils[persoP], modifie_le: new Date().toISOString()}); }
+  catch (er) { toast("Choix non enregistré (" + (er?.code || "erreur") + ")."); }
+});
 
 // ---------- historique ----------
 function libelle(r){
@@ -559,6 +727,11 @@ async function start(data){
     else status($("dbStatus"), "Données en cache, en attente de la base…");
     render();
   }, e => { clearTimeout(timer); status($("dbStatus"), "Lecture de la base impossible (" + (e?.code || "erreur") + "). Les données existantes ne sont pas touchées.", "bad"); });
+  db.collection("profils").onSnapshot(s => {
+    profils = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
+    render();
+    if (!$("persoSheet").hidden && persoP) renderPerso();
+  }, () => {});
   if (myId) {
     db.doc("comptes/" + myId).onSnapshot(s => {
       if (s.metadata.fromCache && !s.exists) return;

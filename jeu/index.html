@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skillz Vie</title>
+<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et une silhouette de personnage s'équipe tous les 10 niveaux. Historique modifiable et export JSON. Interface sobre pensée pour iPhone.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16181b,#f1f2f4);--mute:light-dark(#62666d,#a3a8b0);--line:light-dark(#e3e5e8,#2a2d32);--card:light-dark(#f4f5f7,#1b1d21);--pell:#2f6fec;--sayce:#e0457b;--acc:var(--pell);--ok:light-dark(#18794e,#4cc38a);--bad:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom))}
+body.sayce{--acc:var(--sayce)}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
+h1{font-size:30px;line-height:1.05;margin:0}
+h2{font-size:19px;margin:18px 0 8px}
+p{margin:0 0 8px}
+.mute{color:var(--mute);font-size:14px}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=number],input[type=date]{width:100%;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1 1 0;border:0;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px #0002}
+.who .seg button[data-p=Pell][aria-pressed=true]{background:var(--pell);color:#fff}
+.who .seg button[data-p=Sayce][aria-pressed=true]{background:var(--sayce);color:#fff}
+.who{width:190px}
+nav.seg{margin:8px 0 14px;position:sticky;top:env(safe-area-inset-top);z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.sk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+.sk small{font-weight:400;color:var(--mute);font-size:13px}
+.sk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sk[aria-pressed=true] small{color:#fffc}
+.sk svg{width:26px;height:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{flex:1 0 auto;min-width:64px;background:var(--card);border-color:transparent;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.field{margin:12px 0}
+.field label.l{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.check input{width:24px;height:24px;accent-color:var(--acc)}
+.preview{font-size:15px;color:var(--mute);margin:6px 0 0}
+.preview b{color:var(--ink);font-size:22px}
+.main{width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;font-size:17px;min-height:52px;margin-top:8px}
+.danger{color:var(--bad)}
+.status{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--card);margin:8px 0}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:92vw;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;box-shadow:0 6px 24px #0004;text-align:center}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.perso{background:var(--card);border-radius:18px;padding:12px;text-align:center;border-top:6px solid var(--c)}
+.perso svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto}
+.perso .nv{font-size:34px;font-weight:800;line-height:1}
+.perso .nm{font-weight:700;font-size:18px}
+.bar{display:block;height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--c)}
+.small{font-size:13px;color:var(--mute)}
+.skrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.skrow .n{font-weight:600;font-size:15px}
+.skrow .p{font-size:14px}
+.skrow .p b{font-size:17px}
+.head{border-top:0;padding-bottom:0;font-size:13px;color:var(--mute)}
+.filters{margin-bottom:8px}
+.day{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 4px}
+.act{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--card);border:0;margin-bottom:6px;min-height:56px}
+.act .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.act .t{flex:1}
+.act .t span{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.act .x{font-weight:700;white-space:nowrap}
+.act.ro{cursor:default}
+.sheet{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{margin-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>button{flex:1 1 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.toast{animation:up .25s ease-out}@keyframes up{from{transform:translate(-50%,20px);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 id="titre">Skillz Vie</h1>
+<div class="who"><div class="seg" role="group" aria-label="Joueur"><button data-p="Pell" aria-pressed="false">Pell</button><button data-p="Sayce" aria-pressed="false">Sayce</button></div></div>
+</header>
+<p class="mute" id="lien">Connexion…</p>
+<div class="row" id="bind" hidden><button id="bindPell">Ce compte, c'est Pell</button><button id="bindSayce">Ce compte, c'est Sayce</button></div>
+<div class="status" id="dbStatus">Connexion à la base…</div>
+
+<nav class="seg" aria-label="Écrans">
+<button data-tab="noter" aria-pressed="true">Noter</button>
+<button data-tab="fiches" aria-pressed="false">Fiches</button>
+<button data-tab="histo" aria-pressed="false">Historique</button>
+</nav>
+
+<section id="v-noter">
+<form id="fNew" autocomplete="off"></form>
+</section>
+
+<section id="v-fiches" hidden>
+<div class="duo" id="duo"></div>
+<h2>Skills</h2>
+<div id="skills"></div>
+<p class="small" style="margin-top:12px">Niveau du personnage = toute l'XP du joueur sur la même courbe que les skills. L'apparence change tous les 10 niveaux.</p>
+</section>
+
+<section id="v-histo" hidden>
+<div class="seg filters" role="group" aria-label="Filtre"><button data-f="tous" aria-pressed="true">Tous</button><button data-f="Pell" aria-pressed="false">Pell</button><button data-f="Sayce" aria-pressed="false">Sayce</button></div>
+<div id="liste"></div>
+<h2>Export</h2>
+<p class="mute">Toutes les activités, avec l'XP recalculée.</p>
+<div class="row"><button id="dl">Télécharger le JSON</button><button id="copy">Copier le JSON</button></div>
+<div class="status" id="xStatus" hidden></div>
+</section>
+</main>
+
+<div class="sheet" id="sheet" hidden><div>
+<h2>Modifier l'activité</h2>
+<form id="fEdit" autocomplete="off"></form>
+<div class="row" style="margin-top:10px"><button id="annuler" type="button">Annuler</button><button id="suppr" type="button" class="danger">Supprimer</button></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<!-- ===== 1. RÈGLES : fonctions pures, sans page ni base. Testées par tests/regles.test.js ===== -->
+<script id="regles">
+var REGLES = (function(){
+  // Barème : xp gagnés pour "par" unités. ~10 XP par minute d'effort.
+  var SKILLS = [
+    {id:"lecteur",    type:"savoir",   xp:20,  par:1,    unite:"pages",   max:2000},
+    {id:"cuisinier",  type:"savoir",   xp:10,  par:1,    unite:"minutes", max:600},
+    {id:"curieux",    type:"savoir",   xp:10,  par:1,    unite:"minutes", max:600},
+    {id:"cinephile",  type:"savoir",   xp:600, par:1,    unite:"films",   max:5},
+    {id:"polyglotte", type:"savoir",   xp:10,  par:1,    unite:"minutes", max:600},
+    {id:"sportif",    type:"physique", xp:10,  par:1,    unite:"minutes", max:600},
+    {id:"marcheur",   type:"physique", xp:100, par:1000, unite:"pas",     max:80000}
+  ];
+  var BONUS_LIVRE_PAR_PAGE = 2, MAX_PAGES_LIVRE = 5000, NIVEAU_MAX = 200, PALIER = 10;
+  var JOUEURS = ["Pell","Sayce"];
+  function skill(id){ for (var i=0;i<SKILLS.length;i++) if (SKILLS[i].id===id) return SKILLS[i]; return null; }
+  function xpPourNiveau(n){ return 10*n*(n-1); }
+  function niveau(xp){
+    xp = Math.max(0, Math.floor(+xp||0));
+    var n = Math.floor((1+Math.sqrt(1+0.4*xp))/2);
+    while (xpPourNiveau(n+1) <= xp) n++;
+    while (n>1 && xpPourNiveau(n) > xp) n--;
+    return Math.max(1, Math.min(NIVEAU_MAX, n));
+  }
+  function progression(xp){
+    var n = niveau(xp), bas = xpPourNiveau(n), haut = n>=NIVEAU_MAX ? null : xpPourNiveau(n+1);
+    return {niveau:n, xp:xp, bas:bas, haut:haut, pct: haut===null ? 1 : (xp-bas)/(haut-bas), max: n>=NIVEAU_MAX};
+  }
+  function xpActivite(a){
+    var s = skill(a && a.skill); if (!s) return 0;
+    var q = Math.max(0, +a.quantite||0);
+    var x = Math.floor(q*s.xp/s.par);
+    if (s.id==="lecteur" && a.livreTermine && +a.pagesLivre>0) x += BONUS_LIVRE_PAR_PAGE*Math.floor(+a.pagesLivre);
+    return x;
+  }
+  function valider(a){
+    if (!a || JOUEURS.indexOf(a.joueur)<0) return "Choisis le joueur.";
+    var s = skill(a.skill); if (!s) return "Choisis un skill.";
+    var q = +a.quantite;
+    if (!isFinite(q) || q<=0 || Math.floor(q)!==q) return "La quantité doit être un nombre entier positif.";
+    if (q > s.max) return "Ça fait beaucoup : " + s.max + " " + s.unite + " maximum par activité.";
+    if (s.id==="lecteur" && a.livreTermine){
+      var p = +a.pagesLivre;
+      if (!isFinite(p) || p<=0 || Math.floor(p)!==p) return "Indique le nombre de pages du livre terminé.";
+      if (p > MAX_PAGES_LIVRE) return "Un livre de plus de " + MAX_PAGES_LIVRE + " pages ? Vérifie le nombre.";
+    }
+    if (!a.date || isNaN(new Date(a.date))) return "Date invalide.";
+    return null;
+  }
+  function estActive(a){ return a && a.etat!=="supprimee"; }
+  // Bilan d'un joueur : tout est recalculé à partir des activités, jamais stocké.
+  function bilan(activites, joueur, depuis){
+    var parSkill = {}, total = 0, semaine = 0;
+    SKILLS.forEach(function(s){ parSkill[s.id] = 0; });
+    (activites||[]).forEach(function(a){
+      if (!estActive(a) || a.joueur!==joueur || !skill(a.skill)) return;
+      var x = xpActivite(a); parSkill[a.skill] += x; total += x;
+      if (depuis && new Date(a.date) >= depuis) semaine += x;
+    });
+    var dominant = null, best = 0;
+    SKILLS.forEach(function(s){ if (parSkill[s.id] > best){ best = parSkill[s.id]; dominant = s.id; } });
+    var skills = {}; SKILLS.forEach(function(s){ skills[s.id] = progression(parSkill[s.id]); });
+    return {joueur:joueur, total:total, semaine:semaine, perso:progression(total), skills:skills, dominant:dominant};
+  }
+  function palier(n){ return Math.floor(Math.min(NIVEAU_MAX, n)/PALIER); } // 0..20
+  // Début de semaine (lundi 00 h 00, heure de Paris) contenant la date donnée.
+  function partsParis(d){
+    var f = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",weekday:"short"});
+    var o = {}; f.formatToParts(d).forEach(function(p){ o[p.type]=p.value; }); return o;
+  }
+  function decalageParis(d){ // minutes d'avance de Paris sur UTC à cet instant
+    var o = partsParis(d);
+    var asUtc = Date.UTC(+o.year, +o.month-1, +o.day, +o.hour, +o.minute, +o.second);
+    return Math.round((asUtc - Math.floor(d.getTime()/1000)*1000)/60000);
+  }
+  function debutSemaine(date){
+    var d = new Date(date), o = partsParis(d);
+    var jours = {Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[o.weekday];
+    var lundiUtc = Date.UTC(+o.year, +o.month-1, +o.day - jours, 0, 0, 0);
+    var essai = new Date(lundiUtc - decalageParis(new Date(lundiUtc))*60000);
+    return new Date(lundiUtc - decalageParis(essai)*60000);
+  }
+  function jourParis(date){ var o = partsParis(new Date(date)); return o.year+"-"+o.month+"-"+o.day; }
+  return {SKILLS:SKILLS, JOUEURS:JOUEURS, NIVEAU_MAX:NIVEAU_MAX, PALIER:PALIER, BONUS_LIVRE_PAR_PAGE:BONUS_LIVRE_PAR_PAGE,
+    skill:skill, xpPourNiveau:xpPourNiveau, niveau:niveau, progression:progression, xpActivite:xpActivite,
+    valider:valider, bilan:bilan, palier:palier, debutSemaine:debutSemaine, jourParis:jourParis};
+})();
+if (typeof module !== "undefined") module.exports = REGLES;
+</script>
+
+<!-- ===== 4. THÈME : noms, couleurs, textes, visuels. Changer d'univers ne touche que ce bloc. ===== -->
+<script id="theme">
+var THEME = {
+  titre: "Skillz Vie",
+  joueurs: {Pell:{couleur:"#2f6fec"}, Sayce:{couleur:"#e0457b"}},
+  skills: {
+    lecteur:    {nom:"Lecteur",    verbe:"Pages lues",        note:"Titre du livre",          chips:[10,20,30,50]},
+    cuisinier:  {nom:"Cuisinier",  verbe:"Minutes en cuisine", note:"Nom du plat",             chips:[15,30,45,60]},
+    curieux:    {nom:"Curieux",    verbe:"Minutes à apprendre", note:"Sujet (podcast, docu…)", chips:[15,30,45,60]},
+    cinephile:  {nom:"Cinéphile",  verbe:"Films vus",         note:"Titre du film",           chips:[1,2]},
+    polyglotte: {nom:"Polyglotte", verbe:"Minutes de langue", note:"Langue et activité",      chips:[10,15,30,45]},
+    sportif:    {nom:"Sportif",    verbe:"Minutes de sport",  note:"Sport pratiqué",          chips:[20,30,45,60]},
+    marcheur:   {nom:"Marcheur",   verbe:"Pas",               note:"Balade, trajet…",         chips:[3000,5000,8000,10000]}
+  },
+  // Icônes neutres (24×24, trait currentColor)
+  icones: {
+    lecteur:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+    cuisinier:'<path d="M5 11h14v2a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM12 5v3M8 6v2M16 6v2"/>',
+    curieux:'<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
+    cinephile:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-4h3l-3 4M10 4h3l-3 4M15 4h3l-3 4"/>',
+    polyglotte:'<path d="M4 5h11v8H9l-4 3v-3H4zM15 9h5v8h-1v3l-4-3h-4v-2"/>',
+    sportif:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+    marcheur:'<path d="M8 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM16 10c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/>'
+  },
+  // Silhouette de base + 20 pièces cumulées (une tous les 10 niveaux). C = couleur du joueur.
+  base: function(C){ return '<ellipse cx="60" cy="152" rx="30" ry="5" fill="currentColor" opacity=".12"/>'
+    + '<rect x="46" y="104" width="11" height="44" rx="5" fill="#9aa0a8"/><rect x="63" y="104" width="11" height="44" rx="5" fill="#9aa0a8"/>'
+    + '<rect x="40" y="56" width="40" height="54" rx="14" fill="#b6bbc2"/>'
+    + '<rect x="28" y="60" width="10" height="40" rx="5" fill="#a6abb3"/><rect x="82" y="60" width="10" height="40" rx="5" fill="#a6abb3"/>'
+    + '<circle cx="60" cy="38" r="17" fill="#c9cdd3"/>'; },
+  pieces: [
+    function(C){ return '<rect x="44" y="54" width="32" height="7" rx="3" fill="'+C+'"/>'; },                                     // 10 écharpe
+    function(C){ return '<rect x="40" y="92" width="40" height="6" fill="#4a4f57"/><rect x="56" y="91" width="8" height="8" rx="1" fill="#d8b24a"/>'; }, // 20 ceinture
+    function(C){ return '<rect x="44" y="136" width="15" height="12" rx="4" fill="#4a4f57"/><rect x="61" y="136" width="15" height="12" rx="4" fill="#4a4f57"/>'; }, // 30 bottes
+    function(C){ return '<rect x="27" y="86" width="12" height="6" rx="2" fill="'+C+'"/><rect x="81" y="86" width="12" height="6" rx="2" fill="'+C+'"/>'; }, // 40 brassards
+    function(C){ return '<path d="M38 60q-8 0-10 10h14zM82 60q8 0 10 10H78z" fill="'+C+'"/>'; },                                   // 50 épaulettes
+    function(C){ return '<path d="M42 58L34 112h52L78 58z" fill="'+C+'" opacity=".35"/>'; },                                      // 60 cape courte
+    function(C){ return '<rect x="43" y="27" width="34" height="5" rx="2" fill="'+C+'"/>'; },                                      // 70 bandeau
+    function(C){ return '<circle cx="60" cy="72" r="6" fill="#d8b24a"/>'; },                                                       // 80 insigne
+    function(C){ return '<circle cx="33" cy="101" r="6" fill="#4a4f57"/><circle cx="87" cy="101" r="6" fill="#4a4f57"/>'; },        // 90 gants
+    function(C){ return '<path d="M42 58L28 146h64L78 58z" fill="'+C+'" opacity=".45"/>'; },                                      // 100 grande cape
+    function(C){ return '<path d="M43 30q17-22 34 0z" fill="'+C+'"/>'; },                                                          // 110 coiffe
+    function(C){ return '<path d="M60 66l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" fill="#fff"/>'; },                                     // 120 étoile
+    function(C){ return '<rect x="45" y="118" width="13" height="7" rx="3" fill="'+C+'"/><rect x="62" y="118" width="13" height="7" rx="3" fill="'+C+'"/>'; }, // 130 genouillères
+    function(C){ return '<path d="M40 28h40l-6-12H46z" fill="'+C+'"/>'; },                                                         // 140 chapeau
+    function(C){ return '<circle cx="60" cy="84" r="56" fill="none" stroke="'+C+'" stroke-width="2" opacity=".35"/>'; },          // 150 aura
+    function(C){ return '<path d="M42 60l36 40v8L42 68z" fill="#d8b24a" opacity=".9"/>'; },                                        // 160 écharpe de rang
+    function(C){ return '<circle cx="32" cy="64" r="3.5" fill="#fff"/><circle cx="88" cy="64" r="3.5" fill="#fff"/>'; },           // 170 gemmes
+    function(C){ return '<path d="M44 16l4-8 4 6 8-9 8 9 4-6 4 8z" fill="#d8b24a"/>'; },                                           // 180 couronne
+    function(C){ return '<circle cx="60" cy="84" r="62" fill="none" stroke="'+C+'" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>'; }, // 190 double aura
+    function(C){ return '<ellipse cx="60" cy="4" rx="16" ry="3" fill="none" stroke="#d8b24a" stroke-width="2.5"/><circle cx="18" cy="40" r="2" fill="#d8b24a"/><circle cx="104" cy="56" r="2" fill="#d8b24a"/><circle cx="22" cy="124" r="2" fill="#d8b24a"/>'; } // 200 halo
+  ],
+  nomsPieces: ["écharpe","ceinture","bottes","brassards","épaulettes","cape courte","bandeau","insigne","gants","grande cape","coiffe","étoile","genouillères","chapeau","aura","écharpe de rang","gemmes","couronne","double aura","halo"],
+  // Accessoire tenu en main : rappelle le skill dominant.
+  accessoires: {
+    lecteur:'<rect x="90" y="88" width="16" height="20" rx="2" fill="#7a5c3e"/><rect x="92" y="90" width="12" height="16" fill="#efe6d6"/>',
+    cuisinier:'<path d="M98 70v34" stroke="#6b7078" stroke-width="3"/><ellipse cx="98" cy="68" rx="6" ry="8" fill="#6b7078"/>',
+    curieux:'<circle cx="100" cy="88" r="8" fill="none" stroke="#6b7078" stroke-width="3"/><path d="M95 94l-6 10" stroke="#6b7078" stroke-width="3"/>',
+    cinephile:'<rect x="88" y="92" width="22" height="14" rx="2" fill="#30343a"/><path d="M88 92l4-6h4l-4 6M96 86h4l-4 6M104 86h4l-4 6" fill="#30343a"/>',
+    polyglotte:'<path d="M90 76h20v13h-11l-6 5v-5h-3z" fill="#fff" stroke="#6b7078" stroke-width="2"/>',
+    sportif:'<path d="M90 98h18" stroke="#6b7078" stroke-width="3"/><rect x="86" y="91" width="5" height="14" rx="1" fill="#30343a"/><rect x="107" y="91" width="5" height="14" rx="1" fill="#30343a"/>',
+    marcheur:'<path d="M100 66v82" stroke="#7a5c3e" stroke-width="4" stroke-linecap="round"/>'
+  }
+};
+</script>
+
+<!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
+<script>
+{
+const VERSION = "jeu-v1";
+const R = REGLES, T = THEME;
+const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = n => Math.round(n).toLocaleString("fr-FR");
+const col = p => T.joueurs[p]?.couleur || "#888";
+const ico = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (T.icones[id]||"") + '</svg>';
+
+$("titre").textContent = T.titre;
+
+// ---------- état ----------
+let db = null, myId = null, linked = null, player = null, loaded = false;
+let rows = [];                // activités lues dans la base
+let tab = "noter", filtre = "tous", editing = null;
+let draft = {skill:null, q:"", note:"", livre:false, pagesLivre:"", jour:"auj", date:""};
+
+// ---------- état gardé lors d'une nouvelle version de la page ----------
+const hot = self.claude?.hot;
+const snap = () => hot?.snapshot(() => ({tab, draft, player}));
+
+// ---------- joueur ----------
+function setPlayer(p){
+  player = p;
+  document.querySelectorAll(".who button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
+  document.body.classList.toggle("sayce", p === "Sayce");
+  renderForm($("fNew"), draft, false);
+  snap();
+}
+document.querySelectorAll(".who button").forEach(b => b.addEventListener("click", () => setPlayer(b.dataset.p)));
+
+// ---------- onglets ----------
+function setTab(t){
+  tab = t;
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === t));
+  ["noter","fiches","histo"].forEach(x => $("v-"+x).hidden = x !== t);
+  render(); snap();
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filtre = b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderHisto();
+}));
+
+const status = (el, text, kind) => { el.hidden = false; el.textContent = text; el.className = "status" + (kind ? " " + kind : ""); };
+let toastT;
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+
+// ---------- formulaire (nouvelle activité et modification) ----------
+function dateDe(d){
+  if (d.jour === "auj") return new Date().toISOString();
+  if (d.jour === "hier") return new Date(Date.now() - 864e5).toISOString();
+  if (d.jour === "date" && d.date) { const [y,m,j] = d.date.split("-").map(Number); return new Date(y, m-1, j, 12).toISOString(); }
+  if (d.jour === "garder") return d.dateOrig;
+  return "";
+}
+function activiteDe(d){
+  return {joueur: d.joueur || player, skill: d.skill, quantite: Number(d.q), note: d.note.trim().slice(0,100),
+          livreTermine: d.skill === "lecteur" && !!d.livre, pagesLivre: d.skill === "lecteur" && d.livre ? Number(d.pagesLivre) : null,
+          date: dateDe(d)};
+}
+function renderForm(form, d, isEdit){
+  const p = isEdit ? d.joueur : player, s = d.skill ? R.skill(d.skill) : null, th = s ? T.skills[s.id] : null;
+  const pre = isEdit ? "e" : "n";
+  const a = activiteDe(d), err = s && d.q !== "" ? R.valider({...a, joueur: p}) : null;
+  const xp = s && !err ? R.xpActivite(a) : 0;
+  const jours = isEdit ? [["garder","Date d'origine"],["auj","Aujourd'hui"],["hier","Hier"],["date","Autre date"]] : [["auj","Aujourd'hui"],["hier","Hier"],["date","Autre date"]];
+  form.innerHTML =
+    (isEdit ? '<p class="mute">Activité de <b>'+esc(p)+'</b></p>' : '<p class="mute">'+(p ? 'Pour <b>'+esc(p)+'</b>. Choisis le skill.' : 'Choisis d’abord le joueur, en haut à droite.')+'</p>') +
+    '<div class="grid" role="group" aria-label="Skill">' + R.SKILLS.map(k =>
+      '<button type="button" class="sk" data-sk="'+k.id+'" aria-pressed="'+(d.skill===k.id)+'">'+ico(k.id)+esc(T.skills[k.id].nom)+'<small>'+(k.par>1? nf(k.xp)+' XP / '+nf(k.par)+' '+k.unite : nf(k.xp)+' XP / '+k.unite.replace(/s$/,""))+'</small></button>').join("") + '</div>' +
+    (s ? '<div class="field"><label class="l" for="'+pre+'q">'+esc(th.verbe)+'</label>' +
+      '<div class="chips">' + th.chips.map(c => '<button type="button" data-chip="'+c+'" aria-pressed="'+(String(c)===String(d.q))+'">'+nf(c)+'</button>').join("") + '</div>' +
+      '<input id="'+pre+'q" type="number" inputmode="numeric" min="1" step="1" value="'+esc(d.q)+'" placeholder="Autre quantité"></div>' +
+      (s.id==="lecteur" ? '<label class="check"><input type="checkbox" id="'+pre+'livre" '+(d.livre?"checked":"")+'> Livre terminé (bonus '+R.BONUS_LIVRE_PAR_PAGE+' XP par page du livre)</label>' +
+        (d.livre ? '<div class="field"><label class="l" for="'+pre+'pl">Pages du livre entier</label><input id="'+pre+'pl" type="number" inputmode="numeric" min="1" step="1" value="'+esc(d.pagesLivre)+'"></div>' : '') : '') +
+      '<div class="field"><label class="l" for="'+pre+'note">Note facultative</label><input id="'+pre+'note" type="text" maxlength="100" value="'+esc(d.note)+'" placeholder="'+esc(th.note)+'"></div>' +
+      '<div class="field"><span class="l small">Quand ?</span><div class="chips">' + jours.map(([k,l]) => '<button type="button" data-jour="'+k+'" aria-pressed="'+(d.jour===k)+'">'+l+'</button>').join("") + '</div>' +
+        (d.jour==="date" ? '<input id="'+pre+'date" type="date" value="'+esc(d.date)+'" max="'+R.jourParis(new Date())+'">' : '') + '</div>' +
+      '<p class="preview" aria-live="polite">'+(err ? '<span class="danger">'+esc(err)+'</span>' : d.q==="" ? 'Choisis une quantité.' : '<b>+'+nf(xp)+' XP</b> en '+esc(th.nom))+'</p>' +
+      '<button type="submit" class="main" '+(!p || err || d.q==="" || !db || !loaded ? "disabled" : "")+'>'+(isEdit ? "Enregistrer les changements" : "Noter l'activité")+'</button>' : '');
+}
+// mise à jour légère : aperçu, bouton et pastilles, sans reconstruire le champ en cours de saisie
+function refreshForm(form, d, isEdit){
+  const tmp = document.createElement("form"); renderForm(tmp, d, isEdit);
+  const pv = form.querySelector(".preview"), sb = form.querySelector("[type=submit]");
+  if (!pv || !sb) return renderForm(form, d, isEdit);
+  pv.innerHTML = tmp.querySelector(".preview").innerHTML;
+  sb.disabled = tmp.querySelector("[type=submit]").disabled;
+  form.querySelectorAll("[data-chip]").forEach(c => c.setAttribute("aria-pressed", c.dataset.chip === d.q));
+}
+function bindForm(form, getD, isEdit, onSubmit){
+  const pre = isEdit ? "e" : "n";
+  const re = (focusId) => { renderForm(form, getD(), isEdit); if (focusId){ const el = $(focusId); if (el){ el.focus(); const v = el.value; if (el.type==="text") el.setSelectionRange(v.length, v.length); } } if (!isEdit) snap(); };
+  form.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.type === "submit") return;
+    const d = getD();
+    if (b.dataset.sk){ if (d.skill !== b.dataset.sk){ d.skill = b.dataset.sk; d.q = ""; d.livre = false; d.pagesLivre = ""; } re(); }
+    else if (b.dataset.chip){ d.q = b.dataset.chip; re(); }
+    else if (b.dataset.jour){ d.jour = b.dataset.jour; if (d.jour==="date" && !d.date) d.date = R.jourParis(new Date()); re(); }
+  });
+  form.addEventListener("input", e => {
+    const d = getD(), id = e.target.id;
+    if (id === pre+"q") d.q = e.target.value.trim();
+    else if (id === pre+"note") { d.note = e.target.value; if (!isEdit) snap(); return; }   // la note ne change ni l'XP ni la validité
+    else if (id === pre+"pl") d.pagesLivre = e.target.value.trim();
+    else if (id === pre+"date") d.date = e.target.value;
+    else if (id === pre+"livre") { d.livre = e.target.checked; re(); return; }
+    else return;
+    refreshForm(form, d, isEdit);
+    if (!isEdit) snap();
+  });
+  form.addEventListener("submit", e => { e.preventDefault(); onSubmit(); });
+}
+const resetDraft = () => { draft = {skill:draft.skill, q:"", note:"", livre:false, pagesLivre:"", jour:"auj", date:""}; };
+
+bindForm($("fNew"), () => draft, false, async () => {
+  const a = activiteDe(draft); a.joueur = player;
+  const err = R.valider(a); if (err) return toast(err);
+  if (!db) return;
+  const avant = R.bilan(rows, player);
+  const btn = $("fNew").querySelector("[type=submit]"); btn.disabled = true;
+  try {
+    const now = new Date().toISOString();
+    await db.collection("activites").add({...a, etat:"active", compte: myId || null, cree_le: now, modifie_le: now, version: VERSION});
+    const xp = R.xpActivite(a);
+    const apres = R.bilan([...rows, a], player);
+    const sk = a.skill, nAv = avant.skills[sk].niveau, nAp = apres.skills[sk].niveau;
+    let msg = "+" + nf(xp) + " XP " + T.skills[sk].nom;
+    if (nAp > nAv) msg += " · niveau " + nAp + (nAp - nAv > 1 ? " (+" + (nAp - nAv) + ")" : "") + " !";
+    if (R.palier(apres.perso.niveau) > R.palier(avant.perso.niveau)) msg += " Nouvelle pièce : " + T.nomsPieces[R.palier(apres.perso.niveau)-1] + ".";
+    toast(msg);
+    resetDraft(); renderForm($("fNew"), draft, false); snap();
+  } catch (e) {
+    btn.disabled = false;
+    toast(e?.code === "invalid_argument" || e?.code === "permission_denied" ? "Écriture refusée : ce compte ne peut que lire. Il faut être invité comme Éditeur." : "Enregistrement impossible (" + (e?.code || "erreur") + "). Réessaie.");
+  }
+});
+
+// ---------- modification / suppression ----------
+let ed = null;
+function peutModifier(r){ return !!db && (r.compte && r.compte === myId || (linked && r.joueur === linked)); }
+function ouvrirEdition(r){
+  editing = r;
+  ed = {joueur:r.joueur, skill:r.skill, q:String(r.quantite), note:r.note||"", livre:!!r.livreTermine, pagesLivre:r.pagesLivre ? String(r.pagesLivre) : "", jour:"garder", date:"", dateOrig:r.date};
+  $("suppr").textContent = "Supprimer"; $("suppr").dataset.arm = "";
+  renderForm($("fEdit"), ed, true);
+  $("sheet").hidden = false;
+}
+function fermer(){ $("sheet").hidden = true; editing = null; }
+bindForm($("fEdit"), () => ed, true, async () => {
+  const a = activiteDe(ed); const err = R.valider(a); if (err) return toast(err);
+  try {
+    await db.doc("activites/" + editing.id).update({...a, modifie_le: new Date().toISOString(), modifie_par: myId || null});
+    toast("Activité modifiée. L'XP est recalculée."); fermer();
+  } catch (e) { toast("Modification impossible (" + (e?.code || "erreur") + ")."); }
+});
+$("annuler").addEventListener("click", fermer);
+$("sheet").addEventListener("click", e => { if (e.target === $("sheet")) fermer(); });
+$("suppr").addEventListener("click", async () => {
+  const b = $("suppr");
+  if (!b.dataset.arm){ b.dataset.arm = "1"; b.textContent = "Confirmer la suppression"; return; }
+  try { await db.doc("activites/" + editing.id).delete(); toast("Activité supprimée. L'XP est recalculée."); fermer(); }
+  catch (e) { toast("Suppression impossible (" + (e?.code || "erreur") + ")."); }
+});
+
+// ---------- personnage ----------
+function persoSvg(p, b){
+  const C = col(p), k = R.palier(b.perso.niveau);
+  let s = '<svg viewBox="-6 -4 132 162" role="img" aria-label="Personnage de '+esc(p)+', niveau '+b.perso.niveau+'">';
+  const pieces = T.pieces.slice(0, k);
+  // les capes et auras passent derrière le corps
+  const derriere = [5,9,14,18].filter(i => i < k), devant = pieces.map((_,i) => i).filter(i => !derriere.includes(i));
+  s += derriere.map(i => T.pieces[i](C)).join("") + T.base(C) + devant.map(i => T.pieces[i](C)).join("");
+  if (b.dominant) s += T.accessoires[b.dominant] || "";
+  return s + '</svg>';
+}
+function renderFiches(){
+  const debut = R.debutSemaine(new Date());
+  const B = Object.fromEntries(R.JOUEURS.map(p => [p, R.bilan(rows, p, debut)]));
+  $("duo").innerHTML = R.JOUEURS.map(p => {
+    const b = B[p], pr = b.perso, k = R.palier(pr.niveau);
+    const prochain = k < 20 ? 'Prochaine pièce au niveau ' + ((k+1)*R.PALIER) + ' : ' + esc(T.nomsPieces[k]) : 'Toutes les pièces';
+    return '<div class="perso" style="--c:'+col(p)+'">' + persoSvg(p, b) +
+      '<div class="nm">'+esc(p)+'</div><div class="nv">'+pr.niveau+'</div><div class="small">niveau du personnage</div>' +
+      '<div class="bar"><i style="width:'+(pr.pct*100).toFixed(1)+'%"></i></div>' +
+      '<div class="small">'+(pr.max ? 'Niveau maximum' : nf(pr.xp - pr.bas)+' / '+nf(pr.haut - pr.bas)+' XP')+'</div>' +
+      '<p class="small" style="margin-top:8px">'+nf(b.total)+' XP au total<br>'+nf(b.semaine)+' XP cette semaine<br>'+(b.dominant ? 'Skill favori : '+esc(T.skills[b.dominant].nom) : 'Aucune activité')+'<br>'+prochain+'</p></div>';
+  }).join("");
+  $("skills").innerHTML = '<div class="skrow head"><span></span><span>Pell</span><span>Sayce</span></div>' + R.SKILLS.map(s =>
+    '<div class="skrow"><span class="n">'+esc(T.skills[s.id].nom)+'<br><span class="small">'+(s.type==="savoir"?"savoir":"physique")+'</span></span>' +
+    R.JOUEURS.map(p => { const g = B[p].skills[s.id]; return '<span class="p" style="--c:'+col(p)+'">niv. <b>'+g.niveau+'</b><span class="bar"><i style="width:'+(g.pct*100).toFixed(1)+'%"></i></span><span class="small">'+nf(g.xp)+' XP</span></span>'; }).join("") + '</div>').join("");
+}
+
+// ---------- historique ----------
+function libelle(r){
+  const s = R.skill(r.skill), th = T.skills[r.skill];
+  if (!s) return "Skill inconnu";
+  let t = nf(r.quantite) + " " + (s.unite === "films" && r.quantite == 1 ? "film" : s.unite === "pages" && r.quantite == 1 ? "page" : s.unite) + " · " + th.nom;
+  return t;
+}
+function renderHisto(){
+  const list = rows.filter(r => R.JOUEURS.includes(r.joueur) && (filtre === "tous" || r.joueur === filtre))
+                   .sort((a,b) => String(b.date).localeCompare(String(a.date)));
+  if (!loaded && !list.length){ $("liste").innerHTML = '<p class="mute">Chargement…</p>'; return; }
+  if (!list.length){ $("liste").innerHTML = '<p class="mute">Aucune activité pour l’instant. Note la première dans l’onglet Noter.</p>'; return; }
+  let html = "", jour = "";
+  const today = R.jourParis(new Date()), hier = R.jourParis(new Date(Date.now() - 864e5));
+  list.slice(0, 300).forEach(r => {
+    const j = R.jourParis(r.date);
+    if (j !== jour){ jour = j; html += '<div class="day">' + (j === today ? "Aujourd'hui" : j === hier ? "Hier" : new Date(r.date).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris",weekday:"long",day:"numeric",month:"long"})) + '</div>'; }
+    const ok = peutModifier(r);
+    const extra = [r.note, r.livreTermine ? "livre terminé (" + nf(r.pagesLivre) + " p.)" : ""].filter(Boolean).join(" · ");
+    html += '<button class="act'+(ok?'':' ro')+'" '+(ok?'data-id="'+esc(r.id)+'"':'aria-disabled="true"')+' style="--c:'+col(r.joueur)+'"><span class="dot"></span><span class="t">'+esc(r.joueur)+' · '+esc(libelle(r)) +
+      (extra ? '<span>'+esc(extra)+'</span>' : '') + '</span><span class="x">+'+nf(R.xpActivite(r))+' XP</span></button>';
+  });
+  if (list.length > 300) html += '<p class="small">Les 300 plus récentes sont affichées. L’export contient tout.</p>';
+  $("liste").innerHTML = html;
+}
+$("liste").addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  const r = rows.find(x => x.id === b.dataset.id); if (r) ouvrirEdition(r);
+});
+
+function render(){
+  if (tab === "fiches") renderFiches();
+  if (tab === "histo") renderHisto();
+  if (tab === "noter") refreshForm($("fNew"), draft, false);
+}
+
+// ---------- export ----------
+const exportText = () => JSON.stringify({
+  jeu: T.titre, exporte_le: new Date().toISOString(), version_page: VERSION,
+  bilan: Object.fromEntries(R.JOUEURS.map(p => { const b = R.bilan(rows, p); return [p, {xp_total: b.total, niveau_personnage: b.perso.niveau, skills: Object.fromEntries(R.SKILLS.map(s => [s.id, {xp: b.skills[s.id].xp, niveau: b.skills[s.id].niveau}]))}]; })),
+  activites: rows.map(r => ({id:r.id, joueur:r.joueur, skill:r.skill, quantite:r.quantite, note:r.note||"", livreTermine:!!r.livreTermine, pagesLivre:r.pagesLivre||null, date:r.date, etat:r.etat||"active", xp:R.xpActivite(r), cree_le:r.cree_le||null, modifie_le:r.modifie_le||null}))
+}, null, 2);
+let downloads = null;
+$("dl").addEventListener("click", async () => {
+  if (!loaded) return status($("xStatus"), "Les données ne sont pas encore chargées.", "bad");
+  if (!downloads) return status($("xStatus"), "Téléchargement indisponible ici. Utilise « Copier le JSON ».", "bad");
+  try { await downloads.save({filename: "skillz-vie-" + R.jourParis(new Date()) + ".json", data: exportText()}); status($("xStatus"), "Fichier envoyé (" + rows.length + " activités).", "ok"); }
+  catch (e) { status($("xStatus"), e?.code === "declined" ? "Téléchargement annulé." : e?.code === "host_unavailable" ? "Cette app ne peut pas enregistrer de fichier. Essaie dans Safari ou utilise Copier." : "Téléchargement impossible (" + (e?.code || "erreur") + ").", "bad"); }
+});
+$("copy").addEventListener("click", async () => {
+  if (!loaded) return status($("xStatus"), "Les données ne sont pas encore chargées.", "bad");
+  try { await navigator.clipboard.writeText(exportText()); status($("xStatus"), "JSON copié (" + rows.length + " activités).", "ok"); }
+  catch { status($("xStatus"), "Copie refusée par le navigateur.", "bad"); }
+});
+
+// ---------- compte → joueur ----------
+async function bind(p){
+  $("bindPell").disabled = $("bindSayce").disabled = true;
+  try { await db.doc("comptes/" + myId).set({joueur: p, date: new Date().toISOString()}); setPlayer(p); }
+  catch (e) { $("lien").textContent = "Impossible d'enregistrer (" + (e?.code || "erreur") + "). Ce compte a peut-être seulement le droit de lire : il faut être Éditeur."; }
+  $("bindPell").disabled = $("bindSayce").disabled = false;
+}
+$("bindPell").addEventListener("click", () => bind("Pell"));
+$("bindSayce").addEventListener("click", () => bind("Sayce"));
+
+// ---------- démarrage ----------
+async function start(data){
+  if (data?.draft) draft = {...draft, ...data.draft};
+  setPlayer(data?.player || null);
+  setTab(data?.tab || "noter");
+  const user = await use("user");
+  if (user) { try { const me = await user.me(); myId = me?.id || null; } catch {} }
+  db = await use("db");
+  if (!db) { status($("dbStatus"), "Base indisponible sur cet écran : rien ne peut être enregistré. Ouvre la page connecté à ton compte Claude.", "bad"); $("lien").textContent = ""; return; }
+  const timer = setTimeout(() => { if (!loaded) status($("dbStatus"), "La base ne répond pas pour l'instant. Rien n'est effacé ; réessaie dans un moment.", "bad"); }, 10000);
+  db.collection("activites").onSnapshot(s => {
+    rows = s.docs.map(d => ({id: d.id, ...d.data()}));
+    if (!s.metadata.fromCache){ loaded = true; clearTimeout(timer); $("dbStatus").hidden = true; }
+    else status($("dbStatus"), "Données en cache, en attente de la base…");
+    render();
+  }, e => { clearTimeout(timer); status($("dbStatus"), "Lecture de la base impossible (" + (e?.code || "erreur") + "). Les données existantes ne sont pas touchées.", "bad"); });
+  if (myId) {
+    db.doc("comptes/" + myId).onSnapshot(s => {
+      if (s.metadata.fromCache && !s.exists) return;
+      linked = s.exists ? s.data().joueur : null;
+      if (linked){ $("lien").textContent = "Ce compte est " + linked + ". Le bouton en haut permet de noter pour l'autre."; $("bind").hidden = true; if (!player) setPlayer(linked); }
+      else { $("lien").textContent = "Qui es-tu ? À choisir une seule fois sur ce compte :"; $("bind").hidden = false; }
+      render();
+    }, () => { $("lien").textContent = "Lecture du lien compte → joueur impossible."; });
+  } else $("lien").textContent = "Compte non reconnu : choisis le joueur en haut à droite.";
+  downloads = await use("downloads");
+  if (!downloads) $("dl").hidden = true;
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+// Tests des règles : extrait le bloc <script id="regles"> de jeu/index.html et le vérifie.
+// Lancer : node tests/regles.test.js
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const html = fs.readFileSync(path.join(__dirname, "..", "jeu", "index.html"), "utf8");
+const code = html.match(/<script id="regles">([\s\S]*?)<\/script>/)[1];
+const R = new Function(code + "; return REGLES;")();
+let ok = 0; const t = (nom, f) => { f(); ok++; console.log("ok -", nom); };
+const A = (joueur, skill, quantite, extra = {}) => ({ joueur, skill, quantite, date: "2026-12-17T10:00:00Z", etat: "active", ...extra });
+
+t("XP cumulée des paliers", () => {
+  for (const [n, xp] of [[5,200],[10,900],[50,24500],[100,99000],[200,398000]]) {
+    assert.strictEqual(R.xpPourNiveau(n), xp);
+    assert.strictEqual(R.niveau(xp), n); assert.strictEqual(R.niveau(xp - 1), n - 1);
+  }
+  assert.strictEqual(R.niveau(0), 1); assert.strictEqual(R.niveau(19), 1); assert.strictEqual(R.niveau(20), 2);
+});
+t("niveau exact sur toute la courbe", () => {
+  for (let n = 1; n <= 200; n++) { assert.strictEqual(R.niveau(R.xpPourNiveau(n)), n); if (n > 1) assert.strictEqual(R.niveau(R.xpPourNiveau(n) - 1), n - 1); }
+});
+t("plusieurs niveaux d'un coup", () => {
+  const b0 = R.bilan([A("Pell","cinephile",1)], "Pell"); // 600 XP
+  assert.strictEqual(b0.skills.cinephile.niveau, 8);   // 560 ≤ 600 < 720
+  const b1 = R.bilan([A("Pell","cinephile",1), A("Pell","cinephile",5)], "Pell"); // 3600
+  assert.strictEqual(b1.skills.cinephile.niveau, 19);
+});
+t("plafond au niveau 200", () => {
+  assert.strictEqual(R.niveau(398000), 200); assert.strictEqual(R.niveau(10e6), 200);
+  const p = R.progression(10e6); assert.ok(p.max); assert.strictEqual(p.pct, 1); assert.strictEqual(p.haut, null);
+  assert.strictEqual(R.palier(200), 20); assert.strictEqual(R.palier(199), 19); assert.strictEqual(R.palier(9), 0);
+});
+t("barèmes des 7 skills", () => {
+  assert.strictEqual(R.SKILLS.length, 7);
+  assert.strictEqual(R.xpActivite(A("Pell","lecteur",10)), 200);
+  assert.strictEqual(R.xpActivite(A("Pell","cuisinier",45)), 450);
+  assert.strictEqual(R.xpActivite(A("Pell","curieux",30)), 300);
+  assert.strictEqual(R.xpActivite(A("Pell","cinephile",1)), 600);
+  assert.strictEqual(R.xpActivite(A("Pell","polyglotte",15)), 150);
+  assert.strictEqual(R.xpActivite(A("Pell","sportif",30)), 300);
+  assert.strictEqual(R.xpActivite(A("Pell","marcheur",8000)), 800);
+  assert.strictEqual(R.xpActivite(A("Pell","marcheur",8555)), 855);
+  assert.strictEqual(R.xpActivite(A("Pell","inconnu",8)), 0);
+});
+t("bonus livre terminé", () => {
+  assert.strictEqual(R.xpActivite(A("Pell","lecteur",30,{livreTermine:true,pagesLivre:250})), 600 + 500);
+  assert.strictEqual(R.xpActivite(A("Pell","lecteur",30,{livreTermine:false,pagesLivre:250})), 600);
+  assert.strictEqual(R.xpActivite(A("Pell","cuisinier",30,{livreTermine:true,pagesLivre:250})), 300);
+});
+t("suppression puis modification : l'XP se corrige", () => {
+  let acts = [A("Sayce","sportif",30), A("Sayce","sportif",60), A("Pell","sportif",30)];
+  assert.strictEqual(R.bilan(acts, "Sayce").total, 900);
+  acts = acts.filter((_, i) => i !== 1);                  // suppression
+  assert.strictEqual(R.bilan(acts, "Sayce").total, 300);
+  acts = acts.map((a, i) => i === 0 ? { ...a, quantite: 45 } : a); // modification
+  assert.strictEqual(R.bilan(acts, "Sayce").total, 450);
+  acts = acts.map((a, i) => i === 0 ? { ...a, skill: "cuisinier" } : a); // changement de skill
+  const b = R.bilan(acts, "Sayce"); assert.strictEqual(b.skills.sportif.xp, 0); assert.strictEqual(b.skills.cuisinier.xp, 450);
+  assert.strictEqual(R.bilan(acts, "Pell").total, 300);   // l'autre joueur n'est pas touché
+});
+t("niveau du personnage = XP totale sur la même courbe", () => {
+  const b = R.bilan([A("Pell","lecteur",10), A("Pell","sportif",70)], "Pell"); // 200 + 700 = 900
+  assert.strictEqual(b.total, 900); assert.strictEqual(b.perso.niveau, 10); assert.strictEqual(b.dominant, "sportif");
+});
+t("base vide", () => {
+  const b = R.bilan([], "Pell"); assert.strictEqual(b.total, 0); assert.strictEqual(b.perso.niveau, 1); assert.strictEqual(b.dominant, null);
+  assert.strictEqual(R.bilan(undefined, "Sayce").total, 0);
+});
+t("validation des saisies", () => {
+  assert.strictEqual(R.valider(A("Pell","sportif",30)), null);
+  assert.ok(R.valider(A("Bob","sportif",30)));
+  assert.ok(R.valider(A("Pell","sportif",0)));
+  assert.ok(R.valider(A("Pell","sportif",-5)));
+  assert.ok(R.valider(A("Pell","sportif",2.5)));
+  assert.ok(R.valider(A("Pell","sportif",601)));
+  assert.ok(R.valider(A("Pell","cinephile",6)));
+  assert.ok(R.valider(A("Pell","lecteur",10,{livreTermine:true})));
+  assert.strictEqual(R.valider(A("Pell","lecteur",10,{livreTermine:true,pagesLivre:320})), null);
+  assert.ok(R.valider(A("Pell","sportif",30,{date:"pas une date"})));
+});
+t("semaine du lundi 00 h au dimanche 23 h 59, heure de Paris", () => {
+  // hiver (UTC+1) : lundi 14/12/2026 00:00 Paris = 13/12 23:00 UTC
+  assert.strictEqual(R.debutSemaine("2026-12-17T10:00:00Z").toISOString(), "2026-12-13T23:00:00.000Z");
+  assert.strictEqual(R.debutSemaine("2026-12-13T22:59:00Z").toISOString(), "2026-12-06T23:00:00.000Z"); // dimanche 23:59 Paris
+  assert.strictEqual(R.debutSemaine("2026-12-13T23:00:00Z").toISOString(), "2026-12-13T23:00:00.000Z"); // lundi 00:00 Paris
+  // été (UTC+2)
+  assert.strictEqual(R.debutSemaine("2026-07-08T12:00:00Z").toISOString(), "2026-07-05T22:00:00.000Z");
+  // semaine du passage à l'heure d'été (29/03/2026) : lundi 23/03 est en UTC+1
+  assert.strictEqual(R.debutSemaine("2026-03-29T12:00:00Z").toISOString(), "2026-03-22T23:00:00.000Z");
+  assert.strictEqual(R.debutSemaine("2026-03-30T08:00:00Z").toISOString(), "2026-03-29T22:00:00.000Z");
+  const debut = R.debutSemaine("2026-12-17T10:00:00Z");
+  const b = R.bilan([A("Pell","sportif",30,{date:"2026-12-13T22:30:00Z"}), A("Pell","sportif",10,{date:"2026-12-14T08:00:00Z"})], "Pell", debut);
+  assert.strictEqual(b.semaine, 100); assert.strictEqual(b.total, 400);
+  assert.strictEqual(R.jourParis("2026-12-13T23:30:00Z"), "2026-12-14");
+});
+console.log("\n" + ok + " tests OK");

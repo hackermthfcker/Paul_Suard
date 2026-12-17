@@ -19,3 +19,21 @@ Capacités déclarées : `{"db":{}, "user":{"scopes":["profile"]}, "sample":{"we
 Règles de la base : celles par défaut (Contributeur et Éditeur écrivent, Lecteur et Commentateur lisent seulement).
 
 Constante `VERSION` en haut du script : à incrémenter à chaque nouvelle version publiée.
+
+## Étape 2 : squelette du jeu
+
+`jeu/index.html` est la page du jeu, artefact Claude « Skillz Vie »
+(slug `0d421ec4-3b6a-4d58-b4c3-7b7c2e218efc`). Un seul fichier, en quatre blocs :
+
+1. **Règles** (`<script id="regles">`) : barèmes, courbe `10 × n × (n − 1)`, niveau 200 max, bonus livre terminé,
+   bilan par joueur, semaine de Paris. Fonctions pures, testées par `node tests/regles.test.js`.
+2. **Données** : collection `activites` (une entrée par activité), doc `comptes/<id>` = joueur lié au compte.
+   L'XP n'est jamais stockée : tout est recalculé depuis les activités.
+3. **Affichage** : onglets Noter, Fiches, Historique (modifier / supprimer, export JSON).
+4. **Thème** (`<script id="theme">`) : noms, couleurs, icônes, silhouette et ses 20 pièces. Changer d'univers ne touche que ce bloc.
+
+Capacités : `{"db":{}, "user":{}, "downloads":true}`, règles de base par défaut.
+Pas de contestation (décision de Pell) : chacun ne modifie ou supprime que ses activités
+(joueur lié au compte, ou saisies faites depuis ce compte). Le champ `etat` reste à `"active"`.
+
+Constante `VERSION` dans le bloc Données : à incrémenter à chaque version publiée.

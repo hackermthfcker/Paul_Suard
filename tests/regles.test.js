@@ -108,7 +108,26 @@ t("le thème a autant d'options que les déblocages", () => {
   assert.strictEqual(T.ornements.length, R.DEBLOCAGES.ornements.length);
   assert.strictEqual(T.polices.length, R.DEBLOCAGES.polices.length);
   assert.strictEqual(T.plaques.length, R.DEBLOCAGES.plaques.length);
-  assert.strictEqual(T.pieces.length, 20);
-  for (const s of R.SKILLS) { assert.ok(T.skills[s.id]); assert.ok(T.accessoires[s.id]); }
+  for (const s of R.SKILLS) { assert.ok(T.skills[s.id]); assert.ok(T.icones[s.id]); }
+  for (const o of R.EQUIPEMENTS) assert.ok(T.objets[o.id], o.id);
+  for (const c of R.CASES) { assert.ok(T.cases[c]); assert.ok(T.icoCases[R.TYPE_CASE[c]]); }
+});
+t("équipement : départ, déblocage tous les 10 niveaux, porter et retirer", () => {
+  const lv = R.EQUIPEMENTS.filter(o => o.niveau > 1).map(o => o.niveau);
+  assert.deepStrictEqual(lv, Array.from({length:20}, (_, i) => (i+1)*10));   // une pièce tous les 10 niveaux
+  const e1 = R.equipement(undefined, 1);
+  assert.deepStrictEqual([e1.haut, e1.pantalon, e1.chaussures, e1.chapeau, e1.mainD], ["tunique","braies","souliers",null,null]);
+  const e60 = R.equipement(undefined, 60);
+  assert.strictEqual(e60.haut, "pourpoint"); assert.strictEqual(e60.bague1, "anneau_cuivre"); assert.strictEqual(e60.bague2, null);
+  const e200 = R.equipement({}, 200);
+  assert.strictEqual(e200.bague1, "chevaliere"); assert.strictEqual(e200.bague2, "anneau_cuivre");
+  assert.strictEqual(e200.boucle1, "pendant_rubis"); assert.strictEqual(e200.boucle2, "clou_argent");
+  assert.strictEqual(R.equipement({chapeau:null}, 50).chapeau, null);            // retirée volontairement
+  assert.strictEqual(R.equipement({haut:"tunique"}, 200).haut, "tunique");      // choix gardé
+  assert.strictEqual(R.equipement({haut:"cotte"}, 50).haut, null);              // pas débloquée
+  assert.strictEqual(R.equipement({haut:"epee_courte"}, 50).haut, null);        // mauvaise case
+  const dbl = R.equipement({bague1:"chevaliere", bague2:"chevaliere"}, 200);
+  assert.strictEqual(dbl.bague1, "chevaliere"); assert.strictEqual(dbl.bague2, null); // pas deux fois la même
+  assert.strictEqual(R.equipement({haut:"tunique"}, 200).chapeau, "couronne_or"); // cases non choisies : meilleure pièce
 });
 console.log("\n" + ok + " tests OK");

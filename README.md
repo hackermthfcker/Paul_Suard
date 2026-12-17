@@ -32,6 +32,8 @@ Constante `VERSION` en haut du script : à incrémenter à chaque nouvelle versi
 3. **Affichage** : onglets Noter, Fiches, Historique (modifier / supprimer, export JSON).
 4. **Thème** (`<script id="theme">`) : noms, couleurs, icônes, personnage cartoon (corps, tête, 20 pièces, accessoires par skill), plaques de nom (10 ornements, 8 polices, 6 couleurs). Changer d'univers ne touche que ce bloc.
 
+Équipement : 11 cases (`REGLES.CASES`), 23 pièces (`REGLES.EQUIPEMENTS`) : 3 au niveau 1 puis une tous les 10 niveaux. Choix dans `profils/<Joueur>.equipement` (case → id, `null` = case vidée exprès ; case absente = meilleure pièce débloquée). Dessins dans `THEME.objets`, perso de trois quarts par calques (`THEME.calques`).
+
 Cosmétiques : niveaux requis dans `REGLES.DEBLOCAGES`, choix de chaque joueur dans `profils/<Joueur>` ({ornement, police, plaque} = index du thème).
 
 Capacités : `{"db":{}, "user":{}, "downloads":true}`, règles de base par défaut.

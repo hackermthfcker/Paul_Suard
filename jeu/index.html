@@ -102,7 +102,7 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 .item .ic{width:40px;height:40px;border-radius:8px;background:#232836;border:1px solid var(--r);display:flex;align-items:center;justify-content:center;flex:none}
 .item .ic svg{width:24px;height:24px}
 .slot img,.item .ic img{width:100%;height:100%;object-fit:contain;border-radius:8px}
-.figimg{position:relative}.figimg img{display:block;width:100%;height:auto}.figimg img.cal{position:absolute;inset:0;height:100%;object-fit:contain}
+.figimg{position:relative;width:100%;aspect-ratio:220/380}.figimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .imgrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .imgrow .th{width:52px;height:52px;flex:none;border-radius:8px;background:#232836;display:flex;align-items:center;justify-content:center;overflow:hidden}.imgrow .th img{width:100%;height:100%;object-fit:contain}
 .imgrow .tx{flex:1;font-weight:600}.imgrow .tx span{display:block;font-size:13px;color:var(--mute);font-weight:400}
@@ -535,7 +535,7 @@ var THEME = (function(){
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v7";
+const VERSION = "jeu-v8";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -784,8 +784,8 @@ function renderFiches(){
 }
 
 // ---------- personnaliser sa fiche ----------
-// Confiance totale : on personnalise sa fiche, ou celle du joueur choisi en haut (téléphone partagé).
-function peutPersonnaliser(p){ return !!db && loaded && (linked === p || player === p); }
+// Confiance totale : n'importe quel compte de la partie peut personnaliser les deux fiches.
+function peutPersonnaliser(p){ return !!db && loaded && R.JOUEURS.includes(p); }  // chacun peut changer les deux fiches
 let persoP = null;
 function renderPerso(){
   const p = persoP, niv = R.bilan(rows, p).perso.niveau, ch = choixFiche(p, niv), j = T.joueurs[p];

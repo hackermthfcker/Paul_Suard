@@ -29,7 +29,8 @@ t("plafond au niveau 200", () => {
   assert.strictEqual(R.palier(200), 20); assert.strictEqual(R.palier(199), 19); assert.strictEqual(R.palier(9), 0);
 });
 t("barèmes des 7 skills", () => {
-  assert.strictEqual(R.SKILLS.length, 7);
+  assert.strictEqual(R.SKILLS.length, 8);
+  assert.strictEqual(R.xpActivite(A("Pell","artiste",30)), 1500);
   assert.strictEqual(R.xpActivite(A("Pell","lecteur",10)), 200);
   assert.strictEqual(R.xpActivite(A("Pell","cuisinier",45)), 450);
   assert.strictEqual(R.xpActivite(A("Pell","curieux",30)), 300);

@@ -103,6 +103,9 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 .item .ic svg{width:24px;height:24px}
 .slot img,.item .ic img{width:100%;height:100%;object-fit:contain;border-radius:8px}
 .figimg{position:relative;width:100%;aspect-ratio:220/380}.figimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.figimg img.pose{inset:auto;height:auto;object-fit:fill;pointer-events:none}
+.ajust{max-width:260px;margin:0 auto 8px}
+.rng{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0}.rng input{width:100%;accent-color:var(--or)}.rng output{font-size:13px;color:var(--mute);text-align:right}
 .imgrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .imgrow .th{width:52px;height:52px;flex:none;border-radius:8px;background:#232836;display:flex;align-items:center;justify-content:center;overflow:hidden}.imgrow .th img{width:100%;height:100%;object-fit:contain}
 .imgrow .tx{flex:1;font-weight:600}.imgrow .tx span{display:block;font-size:13px;color:var(--mute);font-weight:400}
@@ -174,6 +177,10 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 <div class="sheet" id="slotSheet" hidden><div>
 <div id="slotBody"></div>
 <button id="slotFermer" type="button" style="width:100%;margin-top:6px">Fermer</button>
+</div></div>
+<div class="sheet" id="ajSheet" hidden><div>
+<div id="ajBody"></div>
+<button id="ajFermer" type="button" style="width:100%;margin-top:10px">Annuler</button>
 </div></div>
 <div class="sheet" id="imgSheet" hidden><div>
 <div id="imgBody"></div>
@@ -535,7 +542,7 @@ var THEME = (function(){
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v8";
+const VERSION = "jeu-v9";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -739,8 +746,24 @@ const img = k => { const v = visuels[k]; return v && typeof v.asset === "string"
 function figureHtml(p, niveau, eq){
   const base = img("perso_" + p);
   if (!base) return persoSvg(p, niveau, eq);
-  const cal = R.CASES.map(c => eq[c]).filter(Boolean).map(id => img("calque_" + id)).filter(Boolean);
-  return '<div class="figimg"><img src="'+esc(base)+'" alt="Personnage de '+esc(p)+'">' + cal.map(u => '<img class="cal" src="'+esc(u)+'" alt="">').join("") + '</div>';
+  // Pour chaque pièce portée : son calque s'il existe, sinon son icône posée à l'endroit réglé.
+  const poses = ORDRE_POSE.filter(c => eq[c]).map(c => {
+    const id = eq[c], cal = img("calque_" + id); if (cal) return '<img class="cal" src="'+esc(cal)+'" alt="">';
+    const ic = img("icone_" + id); return ic ? poseHtml(ic, placement(c, id)) : '';
+  });
+  return '<div class="figimg"><img src="'+esc(base)+'" alt="Personnage de '+esc(p)+'">' + poses.join("") + '</div>';
+}
+// Ordre de superposition et position de départ de chaque case (centre en % du cadre, taille = % de la largeur).
+const ORDRE_POSE = ["pantalon","chaussures","haut","gants","bague1","bague2","boucle1","boucle2","chapeau","mainG","mainD"];
+const POSE_DEFAUT = {chapeau:{x:51,y:11,t:32}, boucle1:{x:43,y:21,t:6}, boucle2:{x:44,y:17,t:5}, haut:{x:50,y:38,t:40}, gants:{x:30,y:53,t:12},
+  bague1:{x:29,y:54,t:6}, bague2:{x:67,y:51,t:6}, pantalon:{x:50,y:68,t:36}, chaussures:{x:50,y:92,t:34}, mainG:{x:24,y:52,t:30}, mainD:{x:74,y:40,t:32}};
+const num = (v, d, a, b) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
+function placement(c, id){
+  const d = POSE_DEFAUT[c], v = visuels["place_" + c + "_" + id] || {};
+  return {x: num(v.x, d.x, -20, 120), y: num(v.y, d.y, -20, 120), t: num(v.t, d.t, 2, 150), r: num(v.r, 0, -180, 180), m: !!v.m};
+}
+function poseHtml(u, pl){
+  return '<img class="pose" src="'+esc(u)+'" alt="" style="left:'+pl.x+'%;top:'+pl.y+'%;width:'+pl.t+'%;transform:translate(-50%,-50%) rotate('+pl.r+'deg)'+(pl.m?' scaleX(-1)':'')+'">';
 }
 function equipDe(p, niveau){ return R.equipement((profils[p] || {}).equipement, niveau); }
 const icoCase = c => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+T.icoCases[R.TYPE_CASE[c]]+'</svg>';
@@ -816,7 +839,10 @@ function renderSlot(){
   const p = slotP, c = slotC, niv = R.bilan(rows, p).perso.niveau, eq = equipDe(p, niv), type = R.TYPE_CASE[c];
   const autre = R.CASES.filter(x => x !== c && R.TYPE_CASE[x] === type);
   const list = R.EQUIPEMENTS.filter(o => o.type === type);
-  $("slotBody").innerHTML = '<h2>'+esc(T.cases[c])+' · '+esc(p)+'</h2><div class="items">' +
+  const porte = eq[c], peutAjuster = porte && img("perso_" + p) && img("icone_" + porte) && !img("calque_" + porte);
+  $("slotBody").innerHTML = '<h2>'+esc(T.cases[c])+' · '+esc(p)+'</h2>' +
+    (peutAjuster ? '<button type="button" class="perso-btn" id="ajuster" style="width:100%">Ajuster « '+esc(T.objets[porte].nom)+' » sur le perso</button>' : '') +
+    '<div class="items">' +
     '<button class="item" data-id="" aria-pressed="'+(!eq[c])+'"><span class="ic" style="--r:#3a4153;color:#4b5266">'+icoCase(c)+'</span><span class="tx">Rien<span>Case vide</span></span></button>' +
     list.map(o => { const r = T.rarete(o.niveau), ok = o.niveau <= niv, ailleurs = autre.some(x => eq[x] === o.id);
       return '<button class="item" data-id="'+o.id+'" aria-pressed="'+(eq[c]===o.id)+'" '+(ok?'':'disabled')+'><span class="ic" style="--r:'+r.c+';color:'+r.c+'">'+(img("icone_" + o.id) ? '<img src="'+esc(img("icone_" + o.id))+'" alt="">' : icoCase(c))+'</span><span class="tx">'+esc(T.objets[o.id].nom)+'<span>'+r.nom+' · niveau '+o.niveau+(ok ? (eq[c]===o.id ? ' · porté' : ailleurs ? ' · porté dans l’autre case' : '') : ' · à débloquer')+'</span></span></button>'; }).join("") + '</div>';
@@ -829,6 +855,7 @@ $("duo").addEventListener("click", e => {
 $("slotFermer").addEventListener("click", () => $("slotSheet").hidden = true);
 $("slotSheet").addEventListener("click", async e => {
   if (e.target === $("slotSheet")) return $("slotSheet").hidden = true;
+  if (e.target.closest("#ajuster")) return ouvrirAjust();
   const b = e.target.closest(".item"); if (!b || b.disabled) return;
   const id = b.dataset.id || null, p = slotP, c = slotC;
   const ch = {...((profils[p] || {}).equipement || {})};
@@ -838,6 +865,40 @@ $("slotSheet").addEventListener("click", async e => {
   $("slotSheet").hidden = true; render();
   try { await db.doc("profils/" + p).set({...profils[p], modifie_le: new Date().toISOString()}); }
   catch (er) { toast("Équipement non enregistré (" + (er?.code || "erreur") + ")."); }
+});
+
+// ---------- ajuster une pièce sur le perso ----------
+let aj = null;
+const CHAMPS_AJ = [["x","Horizontal",-20,120,1],["y","Vertical",-20,120,1],["t","Taille",2,150,1],["r","Rotation",-180,180,1]];
+function ouvrirAjust(){
+  const p = slotP, c = slotC, id = equipDe(p, R.bilan(rows, p).perso.niveau)[c];
+  aj = {p, c, id, ...placement(c, id)};
+  $("slotSheet").hidden = true;
+  $("ajBody").innerHTML = '<h2>'+esc(T.objets[id].nom)+'</h2><p class="mute">Réglage commun aux deux persos pour cette case.</p><div class="ajust" id="ajPrev"></div>' +
+    CHAMPS_AJ.map(([k, l, a, b, st]) => '<label class="rng"><span>'+l+'</span><input type="range" id="aj_'+k+'" min="'+a+'" max="'+b+'" step="'+st+'" value="'+aj[k]+'"><output id="ajo_'+k+'">'+aj[k]+'</output></label>').join("") +
+    '<label class="check"><input type="checkbox" id="aj_m" '+(aj.m?'checked':'')+'> Miroir</label>' +
+    '<div class="row"><button type="button" id="ajReset">Position de départ</button><button type="button" class="main" id="ajSave" style="margin-top:0">Enregistrer</button></div>';
+  previewAjust(); $("ajSheet").hidden = false;
+}
+function previewAjust(){
+  const base = img("perso_" + aj.p), ic = img("icone_" + aj.id);
+  $("ajPrev").innerHTML = '<div class="figimg"><img src="'+esc(base)+'" alt="">' + (ic ? poseHtml(ic, aj) : '') + '</div>';
+}
+$("ajSheet").addEventListener("input", e => {
+  const m = /^aj_(\w)$/.exec(e.target.id); if (!m || !aj) return;
+  if (m[1] === "m") aj.m = e.target.checked; else { aj[m[1]] = Number(e.target.value); $("ajo_" + m[1]).textContent = e.target.value; }
+  previewAjust();
+});
+$("ajSheet").addEventListener("click", async e => {
+  if (e.target === $("ajSheet") || e.target.id === "ajFermer") return $("ajSheet").hidden = true;
+  if (e.target.id === "ajReset"){ const d = POSE_DEFAUT[aj.c]; Object.assign(aj, {x:d.x, y:d.y, t:d.t, r:0, m:false});
+    CHAMPS_AJ.forEach(([k]) => { $("aj_" + k).value = aj[k]; $("ajo_" + k).textContent = aj[k]; }); $("aj_m").checked = false; previewAjust(); }
+  if (e.target.id === "ajSave"){
+    const v = {x:aj.x, y:aj.y, t:aj.t, r:aj.r, m:aj.m, modifie_le: new Date().toISOString()};
+    visuels["place_" + aj.c + "_" + aj.id] = v; render(); $("ajSheet").hidden = true;
+    try { await db.doc("visuels/place_" + aj.c + "_" + aj.id).set(v); toast("Position enregistrée."); }
+    catch (er) { toast("Position non enregistrée (" + (er?.code || "erreur") + ")."); }
+  }
 });
 
 // ---------- mes images : importer ses propres visuels ----------
@@ -851,7 +912,7 @@ function renderImages(){
   $("imgBody").innerHTML = '<h2>Mes images</h2><p class="mute">PNG à fond transparent conseillé. Les calques se posent par-dessus l’image du perso quand la pièce est portée : fais-les au même format et au même cadrage que le perso.</p>' +
     '<h2>Persos</h2>' + R.JOUEURS.map(p => ligneImg("perso_" + p, p, "Image du personnage en pied")).join("") +
     '<h2>Équipement</h2>' + R.EQUIPEMENTS.map(o => '<div class="imgobj"><b>'+esc(T.objets[o.id].nom)+'</b> <span class="small">'+esc(T.cases[R.CASES.find(c => R.TYPE_CASE[c] === o.type)])+' · niveau '+o.niveau+'</span>' +
-      ligneImg("icone_" + o.id, "Icône", "Affichée dans la case") + ligneImg("calque_" + o.id, "Calque", "Posé sur le perso quand la pièce est portée") + '</div>').join("");
+      ligneImg("icone_" + o.id, "Icône", "Dans la case, et posée sur le perso (réglable via la case)") + ligneImg("calque_" + o.id, "Calque", "Image au cadrage du perso, posée telle quelle (prioritaire sur l’icône)") + '</div>').join("");
 }
 $("duo").addEventListener("click", e => { if (!e.target.closest("[data-images]")) return; renderImages(); $("imgSheet").hidden = false; });
 $("imgFermer").addEventListener("click", () => $("imgSheet").hidden = true);

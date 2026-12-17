@@ -44,3 +44,4 @@ Constante `VERSION` dans le bloc Données : à incrémenter à chaque version pu
 
 Images importées (jeu-v7) : bouton « Mes images » sur la fiche. Collection `visuels/<clé>` = `{asset}`,
 clés `perso_<Joueur>` (remplace le dessin), `icone_<objet>` (case et liste), `calque_<objet>` (posé sur le perso quand la pièce est portée).
+Placement des icônes sur le perso (jeu-v9) : `visuels/place_<case>_<objet>` = {x, y, t, r, m} (centre en %, taille en % de la largeur, rotation, miroir). Position de départ par case dans `POSE_DEFAUT`.

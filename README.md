@@ -1,4 +1,4 @@
-# Jeu Skillz Vie
+# SkilLife
 
 Mini-jeu RPG de la vraie vie pour deux joueurs (Pell et Sayce).
 
@@ -22,7 +22,7 @@ Constante `VERSION` en haut du script : à incrémenter à chaque nouvelle versi
 
 ## Étape 2 : squelette du jeu
 
-`jeu/index.html` est la page du jeu, artefact Claude « Skillz Vie »
+`jeu/index.html` est la page du jeu, artefact Claude « SkilLife »
 (slug `0d421ec4-3b6a-4d58-b4c3-7b7c2e218efc`). Un seul fichier, en quatre blocs :
 
 1. **Règles** (`<script id="regles">`) : barèmes, courbe `10 × n × (n − 1)`, niveau 200 max, bonus livre terminé,

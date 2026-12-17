@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skillz Vie</title>
+<title>SkilLife</title>
 <meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et une silhouette de personnage s'équipe tous les 10 niveaux. Historique modifiable et export JSON. Interface sobre pensée pour iPhone.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16181b,#f1f2f4);--mute:light-dark(#62666d,#a3a8b0);--line:light-dark(#e3e5e8,#2a2d32);--card:light-dark(#f4f5f7,#1b1d21);--pell:#2f6fec;--sayce:#e0457b;--acc:var(--pell);--ok:light-dark(#18794e,#4cc38a);--bad:light-dark(#c62828,#ff6b6b)}
@@ -83,7 +83,7 @@ nav.seg{margin:8px 0 14px;position:sticky;top:env(safe-area-inset-top);z-index:5
 <body>
 <main>
 <header>
-<h1 id="titre">Skillz Vie</h1>
+<h1 id="titre">SkilLife</h1>
 <div class="who"><div class="seg" role="group" aria-label="Joueur"><button data-p="Pell" aria-pressed="false">Pell</button><button data-p="Sayce" aria-pressed="false">Sayce</button></div></div>
 </header>
 <p class="mute" id="lien">Connexion…</p>
@@ -217,7 +217,7 @@ if (typeof module !== "undefined") module.exports = REGLES;
 <!-- ===== 4. THÈME : noms, couleurs, textes, visuels. Changer d'univers ne touche que ce bloc. ===== -->
 <script id="theme">
 var THEME = {
-  titre: "Skillz Vie",
+  titre: "SkilLife",
   joueurs: {Pell:{couleur:"#2f6fec"}, Sayce:{couleur:"#e0457b"}},
   skills: {
     lecteur:    {nom:"Lecteur",    verbe:"Pages lues",        note:"Titre du livre",          chips:[10,20,30,50]},
@@ -283,7 +283,7 @@ var THEME = {
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v1";
+const VERSION = "jeu-v2";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -524,7 +524,7 @@ let downloads = null;
 $("dl").addEventListener("click", async () => {
   if (!loaded) return status($("xStatus"), "Les données ne sont pas encore chargées.", "bad");
   if (!downloads) return status($("xStatus"), "Téléchargement indisponible ici. Utilise « Copier le JSON ».", "bad");
-  try { await downloads.save({filename: "skillz-vie-" + R.jourParis(new Date()) + ".json", data: exportText()}); status($("xStatus"), "Fichier envoyé (" + rows.length + " activités).", "ok"); }
+  try { await downloads.save({filename: "skillife-" + R.jourParis(new Date()) + ".json", data: exportText()}); status($("xStatus"), "Fichier envoyé (" + rows.length + " activités).", "ok"); }
   catch (e) { status($("xStatus"), e?.code === "declined" ? "Téléchargement annulé." : e?.code === "host_unavailable" ? "Cette app ne peut pas enregistrer de fichier. Essaie dans Safari ou utilise Copier." : "Téléchargement impossible (" + (e?.code || "erreur") + ").", "bad"); }
 });
 $("copy").addEventListener("click", async () => {

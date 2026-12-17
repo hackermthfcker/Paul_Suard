@@ -410,7 +410,7 @@ var THEME = (function(){
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v3";
+const VERSION = "jeu-v4";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -438,6 +438,7 @@ function setPlayer(p){
   document.querySelectorAll(".who button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
   document.body.classList.toggle("sayce", p === "Sayce");
   renderForm($("fNew"), draft, false);
+  if (tab !== "noter") render();
   snap();
 }
 document.querySelectorAll(".who button").forEach(b => b.addEventListener("click", () => setPlayer(b.dataset.p)));
@@ -621,7 +622,8 @@ function renderFiches(){
 }
 
 // ---------- personnaliser sa fiche ----------
-function peutPersonnaliser(p){ return !!db && loaded && linked === p; }
+// Confiance totale : on personnalise sa fiche, ou celle du joueur choisi en haut (téléphone partagé).
+function peutPersonnaliser(p){ return !!db && loaded && (linked === p || player === p); }
 let persoP = null;
 function renderPerso(){
   const p = persoP, niv = R.bilan(rows, p).perso.niveau, ch = choixFiche(p, niv), j = T.joueurs[p];

@@ -36,8 +36,11 @@ Constante `VERSION` en haut du script : à incrémenter à chaque nouvelle versi
 
 Cosmétiques : niveaux requis dans `REGLES.DEBLOCAGES`, choix de chaque joueur dans `profils/<Joueur>` ({ornement, police, plaque} = index du thème).
 
-Capacités : `{"db":{}, "user":{}, "downloads":true}`, règles de base par défaut.
+Capacités : `{"db":{}, "user":{}, "downloads":true, "assets":{}}`, règles de base par défaut.
 Pas de contestation (décision de Pell) : chacun ne modifie ou supprime que ses activités
 (joueur lié au compte, ou saisies faites depuis ce compte). Le champ `etat` reste à `"active"`.
 
 Constante `VERSION` dans le bloc Données : à incrémenter à chaque version publiée.
+
+Images importées (jeu-v7) : bouton « Mes images » sur la fiche. Collection `visuels/<clé>` = `{asset}`,
+clés `perso_<Joueur>` (remplace le dessin), `icone_<objet>` (case et liste), `calque_<objet>` (posé sur le perso quand la pièce est portée).

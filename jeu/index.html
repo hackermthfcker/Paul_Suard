@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SkilLife</title>
-<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues, activités artistiques), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et un personnage de fantasy s'équipe : inventaire de 11 cases dont on choisit les pièces débloquées tous les 10 niveaux. La fiche du joueur débloque des ornements, des polices et des couleurs de plaque. Historique modifiable et export JSON. Interface sombre et or pensée pour iPhone.">
+<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues, activités artistiques), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et un personnage de fantasy s'équipe : inventaire de 11 cases dont on choisit les pièces débloquées tous les 10 niveaux. La fiche du joueur débloque des ornements, des polices et des couleurs de plaque. Historique modifiable et export JSON. On peut importer ses propres images de personnage et d'équipement. Interface sombre et or pensée pour iPhone.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English+SC&family=Marcellus+SC&family=MedievalSharp&family=Pirata+One&family=Uncial+Antiqua&display=swap">
 <style>
@@ -101,6 +101,12 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 .item[aria-pressed=true]{border-color:var(--or)}
 .item .ic{width:40px;height:40px;border-radius:8px;background:#232836;border:1px solid var(--r);display:flex;align-items:center;justify-content:center;flex:none}
 .item .ic svg{width:24px;height:24px}
+.slot img,.item .ic img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.figimg{position:relative}.figimg img{display:block;width:100%;height:auto}.figimg img.cal{position:absolute;inset:0;height:100%;object-fit:contain}
+.imgrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.imgrow .th{width:52px;height:52px;flex:none;border-radius:8px;background:#232836;display:flex;align-items:center;justify-content:center;overflow:hidden}.imgrow .th img{width:100%;height:100%;object-fit:contain}
+.imgrow .tx{flex:1;font-weight:600}.imgrow .tx span{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.imgobj{margin:10px 0 4px}
 .item .tx{flex:1}.item .tx span{display:block;font-size:13px;color:var(--mute)}
 .carte .stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
 .carte .stats b{color:var(--ink);font-size:17px;display:block}
@@ -169,6 +175,11 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 <div id="slotBody"></div>
 <button id="slotFermer" type="button" style="width:100%;margin-top:6px">Fermer</button>
 </div></div>
+<div class="sheet" id="imgSheet" hidden><div>
+<div id="imgBody"></div>
+<button id="imgFermer" type="button" style="width:100%;margin-top:10px">Fermer</button>
+</div></div>
+<input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <div class="toast" id="toast" hidden></div>
 
 <!-- ===== 1. RÈGLES : fonctions pures, sans page ni base. Testées par tests/regles.test.js ===== -->
@@ -524,7 +535,7 @@ var THEME = (function(){
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v6";
+const VERSION = "jeu-v7";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -539,6 +550,8 @@ $("titre").textContent = T.titre;
 let db = null, myId = null, linked = null, player = null, loaded = false;
 let rows = [];                // activités lues dans la base
 let profils = {};             // choix de fiche par joueur : ornement, police, plaque
+let visuels = {};             // images importées : perso_<Joueur>, icone_<objet>, calque_<objet> → {asset}
+let assets = null;
 let tab = "noter", filtre = "tous", editing = null;
 let draft = {skill:null, q:"", note:"", livre:false, pagesLivre:"", jour:"auj", date:""};
 
@@ -721,11 +734,20 @@ function persoSvg(p, niveau, eq){
   });
   return s + '</svg>';
 }
+const img = k => { const v = visuels[k]; return v && typeof v.asset === "string" && /^[\w-]+$/.test(v.asset) ? "/_blob/" + v.asset : null; };
+// Figure : image importée du joueur (+ calques des pièces portées) si elle existe, sinon le dessin par défaut.
+function figureHtml(p, niveau, eq){
+  const base = img("perso_" + p);
+  if (!base) return persoSvg(p, niveau, eq);
+  const cal = R.CASES.map(c => eq[c]).filter(Boolean).map(id => img("calque_" + id)).filter(Boolean);
+  return '<div class="figimg"><img src="'+esc(base)+'" alt="Personnage de '+esc(p)+'">' + cal.map(u => '<img class="cal" src="'+esc(u)+'" alt="">').join("") + '</div>';
+}
 function equipDe(p, niveau){ return R.equipement((profils[p] || {}).equipement, niveau); }
 const icoCase = c => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+T.icoCases[R.TYPE_CASE[c]]+'</svg>';
 function slotHtml(p, c, eq){
   const id = eq[c], o = id && R.objet(id), r = o ? T.rarete(o.niveau) : null;
-  return '<button class="slot'+(o?' on':'')+'" data-p="'+esc(p)+'" data-case="'+c+'" style="'+(r?'--r:'+r.c+';color:'+r.c:'color:#4b5266')+'" aria-label="'+esc(T.cases[c])+' : '+(o?esc(T.objets[id].nom):'vide')+'">'+icoCase(c)+'</button>';
+  const u = o && img("icone_" + id);
+  return '<button class="slot'+(o?' on':'')+'" data-p="'+esc(p)+'" data-case="'+c+'" style="'+(r?'--r:'+r.c+';color:'+r.c:'color:#4b5266')+'" aria-label="'+esc(T.cases[c])+' : '+(o?esc(T.objets[id].nom):'vide')+'">'+(u ? '<img src="'+esc(u)+'" alt="">' : icoCase(c))+'</button>';
 }
 function choixFiche(p, niveau){
   const pr = profils[p] || {};
@@ -747,14 +769,14 @@ function renderFiches(){
     const L = ["chapeau","boucle1","boucle2","haut","gants"], Rr = ["bague1","bague2","pantalon","chaussures"];
     return '<div class="carte" style="--c:'+col(p)+'">' + plaqueHtml(p, pr.niveau, choixFiche(p, pr.niveau)) +
       '<div class="inv"><div class="col">'+L.map(c => slotHtml(p, c, eq)).join("")+'</div>' +
-      '<div class="stage">'+persoSvg(p, pr.niveau, eq)+(b.dominant ? '<span class="emb" title="Skill favori : '+esc(T.skills[b.dominant].nom)+'">'+ico(b.dominant)+'</span>' : '')+'</div>' +
+      '<div class="stage">'+figureHtml(p, pr.niveau, eq)+(b.dominant ? '<span class="emb" title="Skill favori : '+esc(T.skills[b.dominant].nom)+'">'+ico(b.dominant)+'</span>' : '')+'</div>' +
       '<div class="col">'+Rr.map(c => slotHtml(p, c, eq)).join("")+'</div></div>' +
       '<div class="bas">'+slotHtml(p, "mainG", eq)+slotHtml(p, "mainD", eq)+'</div>' +
       '<div class="bar"><i style="width:'+(pr.pct*100).toFixed(1)+'%"></i></div>' +
       '<div class="small">'+(pr.max ? 'Niveau maximum' : nf(pr.xp - pr.bas)+' / '+nf(pr.haut - pr.bas)+' XP vers le niveau '+(pr.niveau+1))+'</div>' +
       '<div class="stats"><span><b>'+nf(b.total)+'</b>XP au total</span><span><b>'+nf(b.semaine)+'</b>cette semaine</span><span><b>'+(b.dominant ? esc(T.skills[b.dominant].nom) : '–')+'</b>skill favori</span></div>' +
       '<p class="small" style="margin:8px 0 0">'+prochain+'</p>' +
-      (peutPersonnaliser(p) ? '<button class="perso-btn" data-perso="'+esc(p)+'">Ornement et police du nom</button>' : '') + '</div>';
+      (peutPersonnaliser(p) ? '<div class="row" style="justify-content:center"><button class="perso-btn" data-perso="'+esc(p)+'">Ornement et police du nom</button>' + (assets ? '<button class="perso-btn" data-images="1">Mes images</button>' : '') + '</div>' : '') + '</div>';
   }).join("");
   $("skills").innerHTML = '<div class="skrow head"><span></span><span>Pell</span><span>Sayce</span></div>' + R.SKILLS.map(s =>
     '<div class="skrow"><span class="n">'+esc(T.skills[s.id].nom)+'<br><span class="small">'+(s.type==="savoir"?"savoir":"physique")+'</span></span>' +
@@ -797,7 +819,7 @@ function renderSlot(){
   $("slotBody").innerHTML = '<h2>'+esc(T.cases[c])+' · '+esc(p)+'</h2><div class="items">' +
     '<button class="item" data-id="" aria-pressed="'+(!eq[c])+'"><span class="ic" style="--r:#3a4153;color:#4b5266">'+icoCase(c)+'</span><span class="tx">Rien<span>Case vide</span></span></button>' +
     list.map(o => { const r = T.rarete(o.niveau), ok = o.niveau <= niv, ailleurs = autre.some(x => eq[x] === o.id);
-      return '<button class="item" data-id="'+o.id+'" aria-pressed="'+(eq[c]===o.id)+'" '+(ok?'':'disabled')+'><span class="ic" style="--r:'+r.c+';color:'+r.c+'">'+icoCase(c)+'</span><span class="tx">'+esc(T.objets[o.id].nom)+'<span>'+r.nom+' · niveau '+o.niveau+(ok ? (eq[c]===o.id ? ' · porté' : ailleurs ? ' · porté dans l’autre case' : '') : ' · à débloquer')+'</span></span></button>'; }).join("") + '</div>';
+      return '<button class="item" data-id="'+o.id+'" aria-pressed="'+(eq[c]===o.id)+'" '+(ok?'':'disabled')+'><span class="ic" style="--r:'+r.c+';color:'+r.c+'">'+(img("icone_" + o.id) ? '<img src="'+esc(img("icone_" + o.id))+'" alt="">' : icoCase(c))+'</span><span class="tx">'+esc(T.objets[o.id].nom)+'<span>'+r.nom+' · niveau '+o.niveau+(ok ? (eq[c]===o.id ? ' · porté' : ailleurs ? ' · porté dans l’autre case' : '') : ' · à débloquer')+'</span></span></button>'; }).join("") + '</div>';
 }
 $("duo").addEventListener("click", e => {
   const b = e.target.closest("[data-case]"); if (!b) return;
@@ -816,6 +838,42 @@ $("slotSheet").addEventListener("click", async e => {
   $("slotSheet").hidden = true; render();
   try { await db.doc("profils/" + p).set({...profils[p], modifie_le: new Date().toISOString()}); }
   catch (er) { toast("Équipement non enregistré (" + (er?.code || "erreur") + ")."); }
+});
+
+// ---------- mes images : importer ses propres visuels ----------
+let cible = null;
+function ligneImg(cle, titre, aide){
+  const u = img(cle);
+  return '<div class="imgrow"><span class="th">'+(u ? '<img src="'+esc(u)+'" alt="">' : '<span class="small">aucune</span>')+'</span><span class="tx">'+esc(titre)+'<span>'+esc(aide)+'</span></span>' +
+    '<button type="button" data-up="'+cle+'">'+(u ? 'Changer' : 'Importer')+'</button>' + (u ? '<button type="button" class="danger" data-rm="'+cle+'">Retirer</button>' : '') + '</div>';
+}
+function renderImages(){
+  $("imgBody").innerHTML = '<h2>Mes images</h2><p class="mute">PNG à fond transparent conseillé. Les calques se posent par-dessus l’image du perso quand la pièce est portée : fais-les au même format et au même cadrage que le perso.</p>' +
+    '<h2>Persos</h2>' + R.JOUEURS.map(p => ligneImg("perso_" + p, p, "Image du personnage en pied")).join("") +
+    '<h2>Équipement</h2>' + R.EQUIPEMENTS.map(o => '<div class="imgobj"><b>'+esc(T.objets[o.id].nom)+'</b> <span class="small">'+esc(T.cases[R.CASES.find(c => R.TYPE_CASE[c] === o.type)])+' · niveau '+o.niveau+'</span>' +
+      ligneImg("icone_" + o.id, "Icône", "Affichée dans la case") + ligneImg("calque_" + o.id, "Calque", "Posé sur le perso quand la pièce est portée") + '</div>').join("");
+}
+$("duo").addEventListener("click", e => { if (!e.target.closest("[data-images]")) return; renderImages(); $("imgSheet").hidden = false; });
+$("imgFermer").addEventListener("click", () => $("imgSheet").hidden = true);
+$("imgSheet").addEventListener("click", async e => {
+  if (e.target === $("imgSheet")) return $("imgSheet").hidden = true;
+  const up = e.target.closest("[data-up]"), rm = e.target.closest("[data-rm]");
+  if (up){ cible = up.dataset.up; $("fichier").value = ""; $("fichier").click(); }
+  if (rm){
+    const cle = rm.dataset.rm;
+    try { await db.doc("visuels/" + cle).delete(); toast("Image retirée."); }
+    catch (er) { toast("Impossible de retirer l’image (" + (er?.code || "erreur") + ")."); }
+  }
+});
+$("fichier").addEventListener("change", async () => {
+  const f = $("fichier").files[0], cle = cible; if (!f || !cle || !assets) return;
+  if (!/^image\//.test(f.type)) return toast("Choisis une image (PNG, JPEG, WebP).");
+  toast("Import de l’image…");
+  try {
+    const a = await assets.upload(f);
+    await db.doc("visuels/" + cle).set({asset: a.id, nom_fichier: f.name.slice(0, 120), modifie_le: new Date().toISOString()});
+    toast("Image importée.");
+  } catch (er) { toast(er?.code === "unsupported_type" ? (er.message || "Type de fichier refusé.") : "Import impossible (" + (er?.code || "erreur") + ")."); }
 });
 
 // ---------- historique ----------
@@ -899,6 +957,11 @@ async function start(data){
     else status($("dbStatus"), "Données en cache, en attente de la base…");
     render();
   }, e => { clearTimeout(timer); status($("dbStatus"), "Lecture de la base impossible (" + (e?.code || "erreur") + "). Les données existantes ne sont pas touchées.", "bad"); });
+  db.collection("visuels").onSnapshot(s => {
+    visuels = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
+    render();
+    if (!$("imgSheet").hidden) renderImages();
+  }, () => {});
   db.collection("profils").onSnapshot(s => {
     profils = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
     render();
@@ -913,6 +976,7 @@ async function start(data){
       render();
     }, () => { $("lien").textContent = "Lecture du lien compte → joueur impossible."; });
   } else $("lien").textContent = "Compte non reconnu : choisis le joueur en haut à droite.";
+  use("assets").then(a => { assets = a; render(); });
   downloads = await use("downloads");
   if (!downloads) $("dl").hidden = true;
 }

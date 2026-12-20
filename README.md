@@ -45,3 +45,26 @@ Constante `VERSION` dans le bloc Données : à incrémenter à chaque version pu
 Images importées (jeu-v7) : bouton « Mes images » sur la fiche. Collection `visuels/<clé>` = `{asset}`,
 clés `perso_<Joueur>` (remplace le dessin), `icone_<objet>` (case et liste), `calque_<objet>` (posé sur le perso quand la pièce est portée).
 Placement des icônes sur le perso (jeu-v9) : `visuels/place_<case>_<objet>` = {x, y, t, r, m} (centre en %, taille en % de la largeur, rotation, miroir). Position de départ par case dans `POSE_DEFAUT`.
+
+## Étape 3 : duel éclair (jeu-v10)
+
+Onglet **Duel** de `jeu/index.html`. Règles pures dans le bloc `regles` (`REGLES.DUEL`, `DEFIS`, `choisirQuestions`, `jokers`,
+`recordAvant`, `scorePhysique`, `vetos`, `questionValide`…), testées par `node tests/duel.test.js`. Textes (enjeux, défis, mots
+du dessin deviné, sujets envoyés au générateur) dans `THEME.duel`.
+
+Déroulé : enjeu → skill tiré parmi ceux pratiqués par les deux → chacun joue à son tour (score caché « ? ») → révélation.
+- Savoir : 5 QCM de 30 s ; 3 sur ses activités récentes (30 j) + 2 générales si le skill a été noté cette semaine, sinon 5 générales ;
+  difficulté selon son niveau ; jamais les questions personnelles de l'autre ; questions déjà vues en dernier. Joker 50/50 :
+  1 par tranche de 25 % d'avance de niveau sur le skill, plafond 5. « Question foireuse » : retirée (`retiree:true`) et remplacée ;
+  sans rechange, elle est annulée et le score ramené sur 5. Égalité : question d'estimation, le plus proche gagne, sinon pile ou face.
+- Physique (Sportif, Marcheur, Artiste) : défi tiré dans `DEFIS`, avec variante (record séparé `id~variante`). Score = résultat ÷ record
+  (meilleur des 30 jours précédents ; premier essai = record), plafonné à 1,2, + 0,02 par joker d'avance (le favori reste vers 72 %).
+- 3 défaites de suite : un veto (collection `vetos`).
+
+Collections : `questions` (une par question : type qcm/estimation, question, choix, bonne, reponse, skill, difficulte, origine
+{joueur, activite, note, date} ou null, source {titre, url}, retiree), `duels` (un par duel, scores, questions posées, résultat et
+record des défis), `vetos`. Banque de départ : `jeu/banque-depart.json` (73 questions sourcées, écrites dans `questions/depart_NN`).
+Bouton « Nouvelles questions » : capacité `sample` avec `webSearch`, consomme les limites de la personne qui clique ;
+seules les questions avec une source https et complètes sont gardées, titres ambigus signalés. Aucun nom de joueur n'est envoyé.
+
+Capacités : `{"db":{}, "user":{}, "downloads":true, "assets":{}, "sample":{"webSearch":true}}`.

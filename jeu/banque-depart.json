@@ -1,0 +1,1353 @@
+[
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Qui a écrit « Les Misérables » ?",
+  "choix": [
+   "Victor Hugo",
+   "Émile Zola",
+   "Gustave Flaubert",
+   "Alexandre Dumas"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Les Misérables",
+   "url": "https://fr.wikipedia.org/wiki/Les_Mis%C3%A9rables"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Quel prix littéraire est remis chaque année depuis 1903 par une académie qui se réunit au restaurant Drouant ?",
+  "choix": [
+   "Le prix Goncourt",
+   "Le prix Renaudot",
+   "Le prix Femina",
+   "Le prix Médicis"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Prix Goncourt",
+   "url": "https://fr.wikipedia.org/wiki/Prix_Goncourt"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Dans « Le Petit Prince », quel animal demande à être apprivoisé ?",
+  "choix": [
+   "Le renard",
+   "Le serpent",
+   "Le mouton",
+   "L'éléphant"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Le Petit Prince",
+   "url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Qui a écrit « Le Seigneur des anneaux » ?",
+  "choix": [
+   "J. R. R. Tolkien",
+   "C. S. Lewis",
+   "George R. R. Martin",
+   "Terry Pratchett"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Le Seigneur des anneaux",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Quel est le vrai nom de George Orwell ?",
+  "choix": [
+   "Eric Arthur Blair",
+   "Aldous Huxley",
+   "Herbert George Wells",
+   "Arthur Conan Doyle"
+  ],
+  "bonne": 0,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipédia : George Orwell",
+   "url": "https://fr.wikipedia.org/wiki/George_Orwell"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Dans « 1984 » de George Orwell, comment s'appelle le chef qui surveille tout le monde ?",
+  "choix": [
+   "Big Brother",
+   "Le Grand Inquisiteur",
+   "Le Commandeur",
+   "Le Patriarche"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : 1984 (roman)",
+   "url": "https://fr.wikipedia.org/wiki/1984_(roman)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Quelle romancière a créé le détective Hercule Poirot ?",
+  "choix": [
+   "Agatha Christie",
+   "Mary Shelley",
+   "Jane Austen",
+   "Fred Vargas"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Hercule Poirot",
+   "url": "https://fr.wikipedia.org/wiki/Hercule_Poirot"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Qui a créé le commissaire Maigret ?",
+  "choix": [
+   "Georges Simenon",
+   "Maurice Leblanc",
+   "Gaston Leroux",
+   "Fred Vargas"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Jules Maigret",
+   "url": "https://fr.wikipedia.org/wiki/Jules_Maigret"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "lecteur",
+  "question": "En quelle année « Le Petit Prince » a-t-il été publié pour la première fois ?",
+  "reponse": 1943,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Le Petit Prince",
+   "url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "lecteur",
+  "question": "En quelle année est né Victor Hugo ?",
+  "reponse": 1802,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Victor Hugo",
+   "url": "https://fr.wikipedia.org/wiki/Victor_Hugo"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "De quelle ville la bouillabaisse est-elle la spécialité ?",
+  "choix": [
+   "Marseille",
+   "Nice",
+   "Bordeaux",
+   "Lyon"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Bouillabaisse",
+   "url": "https://fr.wikipedia.org/wiki/Bouillabaisse"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Quelle sauce se fait avec jaunes d'œufs, beurre, échalote, estragon et vinaigre ?",
+  "choix": [
+   "La béarnaise",
+   "La hollandaise",
+   "La béchamel",
+   "La mayonnaise"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Sauce béarnaise",
+   "url": "https://fr.wikipedia.org/wiki/Sauce_b%C3%A9arnaise"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Quel fromage est indispensable à une tartiflette traditionnelle ?",
+  "choix": [
+   "Le reblochon",
+   "Le comté",
+   "Le beaufort",
+   "Le munster"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Tartiflette",
+   "url": "https://fr.wikipedia.org/wiki/Tartiflette"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Que veut dire « al dente » pour des pâtes ?",
+  "choix": [
+   "Encore fermes sous la dent",
+   "Très cuites",
+   "Cuites dans le bouillon",
+   "Servies froides"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Al dente",
+   "url": "https://fr.wikipedia.org/wiki/Al_dente"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Quelle épice vient des stigmates (pistils) d'une fleur de crocus ?",
+  "choix": [
+   "Le safran",
+   "Le curcuma",
+   "La cardamome",
+   "La vanille"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Safran (épice)",
+   "url": "https://fr.wikipedia.org/wiki/Safran_(%C3%A9pice)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Quelle est la base d'une sauce béchamel ?",
+  "choix": [
+   "Beurre, farine et lait",
+   "Jaunes d'œufs et huile",
+   "Crème et moutarde",
+   "Tomate et basilic"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Sauce béchamel",
+   "url": "https://fr.wikipedia.org/wiki/Sauce_b%C3%A9chamel"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "De quelle région vient le kouign-amann ?",
+  "choix": [
+   "Bretagne",
+   "Alsace",
+   "Normandie",
+   "Pays basque"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Kouign-amann",
+   "url": "https://fr.wikipedia.org/wiki/Kouign-amann"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Quelle soupe espagnole à base de tomate se sert froide ?",
+  "choix": [
+   "Le gaspacho",
+   "Le minestrone",
+   "Le bortsch",
+   "La garbure"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Gaspacho",
+   "url": "https://fr.wikipedia.org/wiki/Gaspacho"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "cuisinier",
+  "question": "En quelle année le repas gastronomique des Français a-t-il été inscrit au patrimoine immatériel de l'UNESCO ?",
+  "reponse": 2010,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipédia : Repas gastronomique des Français",
+   "url": "https://fr.wikipedia.org/wiki/Repas_gastronomique_des_Fran%C3%A7ais"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "cuisinier",
+  "question": "En quelle année est né le chef Auguste Escoffier ?",
+  "reponse": 1846,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipédia : Auguste Escoffier",
+   "url": "https://fr.wikipedia.org/wiki/Auguste_Escoffier"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Qui a réalisé « Titanic » (1997) ?",
+  "choix": [
+   "James Cameron",
+   "Steven Spielberg",
+   "Ridley Scott",
+   "Peter Jackson"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Titanic (film, 1997)",
+   "url": "https://fr.wikipedia.org/wiki/Titanic_(film,_1997)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Quel film Pixar raconte l'histoire d'un rat qui rêve d'être chef à Paris ?",
+  "choix": [
+   "Ratatouille",
+   "Le Monde de Nemo",
+   "Les Indestructibles",
+   "Là-haut"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Ratatouille (film)",
+   "url": "https://fr.wikipedia.org/wiki/Ratatouille_(film)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Dans quelle ville est remise la Palme d'or ?",
+  "choix": [
+   "Cannes",
+   "Venise",
+   "Berlin",
+   "Deauville"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Palme d'or",
+   "url": "https://fr.wikipedia.org/wiki/Palme_d%27or"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Comment s'appellent les récompenses du cinéma français, équivalent des Oscars ?",
+  "choix": [
+   "Les César",
+   "Les Molières",
+   "Les Victoires",
+   "Les Lumière d'or"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : César du cinéma",
+   "url": "https://fr.wikipedia.org/wiki/C%C3%A9sar_du_cin%C3%A9ma"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Qui a réalisé « Le Fabuleux Destin d'Amélie Poulain » ?",
+  "choix": [
+   "Jean-Pierre Jeunet",
+   "Luc Besson",
+   "Jacques Audiard",
+   "Michel Gondry"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Le Fabuleux Destin d'Amélie Poulain",
+   "url": "https://fr.wikipedia.org/wiki/Le_Fabuleux_Destin_d%27Am%C3%A9lie_Poulain"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Quel compositeur a signé la musique de « Star Wars », « Les Dents de la mer » et « Indiana Jones » ?",
+  "choix": [
+   "John Williams",
+   "Hans Zimmer",
+   "Ennio Morricone",
+   "Howard Shore"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : John Williams",
+   "url": "https://fr.wikipedia.org/wiki/John_Williams"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Quel studio japonais a produit « Le Voyage de Chihiro » ?",
+  "choix": [
+   "Le studio Ghibli",
+   "Toei Animation",
+   "Madhouse",
+   "Sunrise"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Le Voyage de Chihiro",
+   "url": "https://fr.wikipedia.org/wiki/Le_Voyage_de_Chihiro"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Qui a réalisé « Pulp Fiction » ?",
+  "choix": [
+   "Quentin Tarantino",
+   "Martin Scorsese",
+   "David Fincher",
+   "Joel et Ethan Coen"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Pulp Fiction",
+   "url": "https://fr.wikipedia.org/wiki/Pulp_Fiction"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "cinephile",
+  "question": "En quelle année a eu lieu la première projection publique payante du cinématographe des frères Lumière ?",
+  "reponse": 1895,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Auguste et Louis Lumière",
+   "url": "https://fr.wikipedia.org/wiki/Auguste_et_Louis_Lumi%C3%A8re"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "cinephile",
+  "question": "Combien d'Oscars « Titanic » (1997) a-t-il remportés ?",
+  "reponse": 11,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Titanic (film, 1997)",
+   "url": "https://fr.wikipedia.org/wiki/Titanic_(film,_1997)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Quelle est la planète la plus proche du Soleil ?",
+  "choix": [
+   "Mercure",
+   "Vénus",
+   "Mars",
+   "La Terre"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Mercure (planète)",
+   "url": "https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Quel est le symbole chimique de l'or ?",
+  "choix": [
+   "Au",
+   "Or",
+   "Ag",
+   "Go"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Or",
+   "url": "https://fr.wikipedia.org/wiki/Or"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Qui a formulé la théorie de la relativité ?",
+  "choix": [
+   "Albert Einstein",
+   "Isaac Newton",
+   "Niels Bohr",
+   "Marie Curie"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Théorie de la relativité",
+   "url": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_relativit%C3%A9"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Combien d'os compte environ le squelette d'un adulte ?",
+  "choix": [
+   "206",
+   "150",
+   "256",
+   "312"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Squelette humain",
+   "url": "https://fr.wikipedia.org/wiki/Squelette_humain"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Quel est le plus long fleuve de France ?",
+  "choix": [
+   "La Loire",
+   "La Seine",
+   "Le Rhône",
+   "La Garonne"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Loire (fleuve)",
+   "url": "https://fr.wikipedia.org/wiki/Loire_(fleuve)"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Quelle scientifique a reçu un prix Nobel de physique puis un prix Nobel de chimie ?",
+  "choix": [
+   "Marie Curie",
+   "Rosalind Franklin",
+   "Irène Joliot-Curie",
+   "Lise Meitner"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Marie Curie",
+   "url": "https://fr.wikipedia.org/wiki/Marie_Curie"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+  "choix": [
+   "Le dioxyde de carbone",
+   "L'oxygène",
+   "L'azote",
+   "L'hélium"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Photosynthèse",
+   "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "curieux",
+  "question": "Quelle est la capitale de l'Australie ?",
+  "choix": [
+   "Canberra",
+   "Sydney",
+   "Melbourne",
+   "Perth"
+  ],
+  "bonne": 0,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipédia : Canberra",
+   "url": "https://fr.wikipedia.org/wiki/Canberra"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "curieux",
+  "question": "En quelle année un humain a-t-il marché sur la Lune pour la première fois ?",
+  "reponse": 1969,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Apollo 11",
+   "url": "https://fr.wikipedia.org/wiki/Apollo_11"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "curieux",
+  "question": "En quelle année la tour Eiffel a-t-elle été inaugurée ?",
+  "reponse": 1889,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Tour Eiffel",
+   "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Comment dit-on « merci » en japonais ?",
+  "choix": [
+   "Arigatō",
+   "Konnichiwa",
+   "Sayōnara",
+   "Kanpai"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wiktionnaire : ありがとう",
+   "url": "https://fr.wiktionary.org/wiki/%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Quelle langue parle-t-on principalement au Brésil ?",
+  "choix": [
+   "Le portugais",
+   "L'espagnol",
+   "Le brésilien",
+   "L'anglais"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Portugais brésilien",
+   "url": "https://fr.wikipedia.org/wiki/Portugais_br%C3%A9silien"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Que dit-on en allemand avec « Gesundheit ! » quand quelqu'un éternue ?",
+  "choix": [
+   "À tes souhaits",
+   "Bon appétit",
+   "Bonne nuit",
+   "Bonne route"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wiktionnaire : Gesundheit",
+   "url": "https://fr.wiktionary.org/wiki/Gesundheit"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Quel alphabet utilise la langue russe ?",
+  "choix": [
+   "Cyrillique",
+   "Grec",
+   "Latin",
+   "Arménien"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Alphabet cyrillique",
+   "url": "https://fr.wikipedia.org/wiki/Alphabet_cyrillique"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Dans quelle langue « gracias » veut-il dire « merci » ?",
+  "choix": [
+   "L'espagnol",
+   "L'italien",
+   "Le portugais",
+   "Le roumain"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wiktionnaire : gracias",
+   "url": "https://fr.wiktionary.org/wiki/gracias"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Quelle langue compte le plus de locuteurs natifs au monde ?",
+  "choix": [
+   "Le chinois mandarin",
+   "L'anglais",
+   "L'espagnol",
+   "L'hindi"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Langues par nombre de locuteurs",
+   "url": "https://fr.wikipedia.org/wiki/Liste_de_langues_par_nombre_total_de_locuteurs"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "Quelle est la langue officielle des Pays-Bas ?",
+  "choix": [
+   "Le néerlandais",
+   "Le flamand",
+   "L'allemand",
+   "Le danois"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Néerlandais",
+   "url": "https://fr.wikipedia.org/wiki/N%C3%A9erlandais"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "polyglotte",
+  "question": "En italien, que veut dire « buonanotte » ?",
+  "choix": [
+   "Bonne nuit",
+   "Bonjour",
+   "Bon appétit",
+   "Bonne chance"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wiktionnaire : buonanotte",
+   "url": "https://fr.wiktionary.org/wiki/buonanotte"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "polyglotte",
+  "question": "Combien de lettres compte l'alphabet russe ?",
+  "reponse": 33,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipédia : Alphabet russe",
+   "url": "https://fr.wikipedia.org/wiki/Alphabet_russe"
+  },
+  "origine": null
+ },
+ {
+  "type": "estimation",
+  "skill": "polyglotte",
+  "question": "Combien de lettres compte l'alphabet espagnol, ñ comprise ?",
+  "reponse": 27,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipédia : Alphabet espagnol",
+   "url": "https://fr.wikipedia.org/wiki/Alphabet_espagnol"
+  },
+  "origine": null
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Comment s'appelle le héros du « Prince écorché » ?",
+  "choix": [
+   "Jorg Ancrath",
+   "Jorg Renar",
+   "Makin Ancrath",
+   "Olidan Renar"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipedia : Prince of Thorns",
+   "url": "https://en.wikipedia.org/wiki/Prince_of_Thorns"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "cqhz3x9ytyqyn2uk0y5q",
+   "note": "Le Prince Ecorché - Tome 1 - de Mark Laurence",
+   "date": "2026-12-17T20:17:06.245Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Dans « Le Prince écorché », comment s'appelle le père du héros, roi d'Ancrath ?",
+  "choix": [
+   "Olidan",
+   "Renar",
+   "Sageous",
+   "Makin"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipedia : Prince of Thorns",
+   "url": "https://en.wikipedia.org/wiki/Prince_of_Thorns"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "cqhz3x9ytyqyn2uk0y5q",
+   "note": "Le Prince Ecorché - Tome 1 - de Mark Laurence",
+   "date": "2026-12-17T20:17:06.245Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Quel est le titre du tome 2, après « Le Prince écorché » ?",
+  "choix": [
+   "Le Roi écorché",
+   "L'Empereur écorché",
+   "Le Chevalier écorché",
+   "La Reine écorchée"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Audible : Le Roi écorché",
+   "url": "https://audible.ca/pd/Le-Roi-%C3%A9corch%C3%A9-Audiobook/2374343251"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "cqhz3x9ytyqyn2uk0y5q",
+   "note": "Le Prince Ecorché - Tome 1 - de Mark Laurence",
+   "date": "2026-12-17T20:17:06.245Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Comment s'appelle la trilogie de Mark Lawrence dont « Le Prince écorché » est le tome 1 ?",
+  "choix": [
+   "L'Empire brisé",
+   "La Couronne brisée",
+   "Le Royaume déchu",
+   "Les Terres maudites"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Livraddict : L'Empire brisé, tome 1",
+   "url": "https://livraddict.com/biblio/book.php?id=42992"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "cqhz3x9ytyqyn2uk0y5q",
+   "note": "Le Prince Ecorché - Tome 1 - de Mark Laurence",
+   "date": "2026-12-17T20:17:06.245Z"
+  }
+ },
+ {
+  "type": "estimation",
+  "skill": "lecteur",
+  "question": "En quelle année « Prince of Thorns » (« Le Prince écorché ») est-il paru en anglais ?",
+  "reponse": 2011,
+  "difficulte": 3,
+  "source": {
+   "titre": "Wikipedia : Prince of Thorns",
+   "url": "https://en.wikipedia.org/wiki/Prince_of_Thorns"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "cqhz3x9ytyqyn2uk0y5q",
+   "note": "Le Prince Ecorché - Tome 1 - de Mark Laurence",
+   "date": "2026-12-17T20:17:06.245Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Dans « Changer l'eau des fleurs », quel métier exerce Violette ?",
+  "choix": [
+   "Gardienne de cimetière",
+   "Fleuriste",
+   "Infirmière",
+   "Institutrice"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Critiques libres : Changer l'eau des fleurs",
+   "url": "https://www.critiqueslibres.com/livre/55023-changer-l-eau-des-fleurs-perrin-valerie"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "7e9r48uloe109oc7t8xt",
+   "note": "Changer l’eau des fleurs — Valérie Perrin",
+   "date": "2026-12-17T20:17:58.209Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Quel métier Violette exerçait-elle avant, jusqu'à l'automatisation de son poste ?",
+  "choix": [
+   "Garde-barrière",
+   "Serveuse",
+   "Postière",
+   "Couturière"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Critiques libres : Changer l'eau des fleurs",
+   "url": "https://www.critiqueslibres.com/livre/55023-changer-l-eau-des-fleurs-perrin-valerie"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "7e9r48uloe109oc7t8xt",
+   "note": "Changer l’eau des fleurs — Valérie Perrin",
+   "date": "2026-12-17T20:17:58.209Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Comment s'appelle le mari de Violette ?",
+  "choix": [
+   "Philippe Toussaint",
+   "Philippe Trenet",
+   "Gaston Prudent",
+   "Julien Fayolle"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Critiques libres : Changer l'eau des fleurs",
+   "url": "https://www.critiqueslibres.com/livre/55023-changer-l-eau-des-fleurs-perrin-valerie"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "7e9r48uloe109oc7t8xt",
+   "note": "Changer l’eau des fleurs — Valérie Perrin",
+   "date": "2026-12-17T20:17:58.209Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "lecteur",
+  "question": "Quel éditeur a publié « Changer l'eau des fleurs » en 2018 ?",
+  "choix": [
+   "Albin Michel",
+   "Gallimard",
+   "Grasset",
+   "Actes Sud"
+  ],
+  "bonne": 0,
+  "difficulte": 3,
+  "source": {
+   "titre": "Critiques libres : Changer l'eau des fleurs",
+   "url": "https://www.critiqueslibres.com/livre/55023-changer-l-eau-des-fleurs-perrin-valerie"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "7e9r48uloe109oc7t8xt",
+   "note": "Changer l’eau des fleurs — Valérie Perrin",
+   "date": "2026-12-17T20:17:58.209Z"
+  }
+ },
+ {
+  "type": "estimation",
+  "skill": "lecteur",
+  "question": "En quelle année « Changer l'eau des fleurs » est-il paru ?",
+  "reponse": 2018,
+  "difficulte": 2,
+  "source": {
+   "titre": "Critiques libres : Changer l'eau des fleurs",
+   "url": "https://www.critiqueslibres.com/livre/55023-changer-l-eau-des-fleurs-perrin-valerie"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "7e9r48uloe109oc7t8xt",
+   "note": "Changer l’eau des fleurs — Valérie Perrin",
+   "date": "2026-12-17T20:17:58.209Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Qui a réalisé la trilogie « Le Seigneur des anneaux » ?",
+  "choix": [
+   "Peter Jackson",
+   "Guillermo del Toro",
+   "Ridley Scott",
+   "Sam Raimi"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Le Seigneur des anneaux (films)",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "2xsk2mk6lnavm76mya7a",
+   "note": "Seigneur des anneaux",
+   "date": "2026-12-17T22:03:08.082Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Dans quel pays la trilogie « Le Seigneur des anneaux » a-t-elle été tournée ?",
+  "choix": [
+   "La Nouvelle-Zélande",
+   "L'Irlande",
+   "L'Écosse",
+   "L'Islande"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Le Seigneur des anneaux (films)",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "2xsk2mk6lnavm76mya7a",
+   "note": "Seigneur des anneaux",
+   "date": "2026-12-17T22:03:08.082Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Quel acteur joue Gandalf dans « Le Seigneur des anneaux » ?",
+  "choix": [
+   "Ian McKellen",
+   "Christopher Lee",
+   "Patrick Stewart",
+   "Michael Gambon"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Le Seigneur des anneaux (films)",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "2xsk2mk6lnavm76mya7a",
+   "note": "Seigneur des anneaux",
+   "date": "2026-12-17T22:03:08.082Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Qui prête ses mouvements et sa voix à Gollum ?",
+  "choix": [
+   "Andy Serkis",
+   "Elijah Wood",
+   "Sean Astin",
+   "Billy Boyd"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Le Seigneur des anneaux (films)",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "2xsk2mk6lnavm76mya7a",
+   "note": "Seigneur des anneaux",
+   "date": "2026-12-17T22:03:08.082Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cinephile",
+  "question": "Combien d'Oscars a remportés « Le Retour du roi » ?",
+  "choix": [
+   "11",
+   "7",
+   "9",
+   "13"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Le Retour du roi",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_:_Le_Retour_du_roi"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "2xsk2mk6lnavm76mya7a",
+   "note": "Seigneur des anneaux",
+   "date": "2026-12-17T22:03:08.082Z"
+  }
+ },
+ {
+  "type": "estimation",
+  "skill": "cinephile",
+  "question": "En quelle année est sorti « La Communauté de l'anneau », le premier film ?",
+  "reponse": 2001,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Le Seigneur des anneaux (films)",
+   "url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "2xsk2mk6lnavm76mya7a",
+   "note": "Seigneur des anneaux",
+   "date": "2026-12-17T22:03:08.082Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "De quelle région la ratatouille est-elle une spécialité ?",
+  "choix": [
+   "La Provence et le pays niçois",
+   "L'Alsace",
+   "La Bretagne",
+   "Le Pays basque"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Ratatouille",
+   "url": "https://fr.wikipedia.org/wiki/Ratatouille"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "ivsevd0oius43pixztut",
+   "note": "Ratatouille",
+   "date": "2026-12-17T20:20:13.381Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Lequel de ces légumes ne fait pas partie d'une ratatouille classique ?",
+  "choix": [
+   "La carotte",
+   "L'aubergine",
+   "La courgette",
+   "Le poivron"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Ratatouille",
+   "url": "https://fr.wikipedia.org/wiki/Ratatouille"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "ivsevd0oius43pixztut",
+   "note": "Ratatouille",
+   "date": "2026-12-17T20:20:13.381Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Pourquoi la blanquette s'appelle-t-elle ainsi ?",
+  "choix": [
+   "La viande n'est pas colorée et la sauce est blanche",
+   "Elle se cuisine en hiver",
+   "Elle vient du Mont-Blanc",
+   "Elle cuit au vin blanc"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Blanquette de veau",
+   "url": "https://fr.wikipedia.org/wiki/Blanquette_de_veau"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "pmyv8qb3dh3q3etf2o6u",
+   "note": "blanquette de veau",
+   "date": "2026-12-17T20:19:53.571Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Avec quoi lie-t-on traditionnellement la sauce d'une blanquette ?",
+  "choix": [
+   "Jaune d'œuf et crème",
+   "Concentré de tomate",
+   "Vin rouge",
+   "Fromage râpé"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Blanquette de veau",
+   "url": "https://fr.wikipedia.org/wiki/Blanquette_de_veau"
+  },
+  "origine": {
+   "joueur": "Pell",
+   "activite": "pmyv8qb3dh3q3etf2o6u",
+   "note": "blanquette de veau",
+   "date": "2026-12-17T20:19:53.571Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Le hamburger tient son nom d'une ville. Laquelle ?",
+  "choix": [
+   "Hambourg",
+   "Berlin",
+   "Hamelin",
+   "Amsterdam"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Hamburger",
+   "url": "https://fr.wikipedia.org/wiki/Hamburger"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "2iawe1op9rnkfcvxvhuj",
+   "note": "Steak haché",
+   "date": "2026-12-17T20:19:39.492Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Comment appelle-t-on de la viande hachée servie crue et assaisonnée, souvent avec un jaune d'œuf ?",
+  "choix": [
+   "Un steak tartare",
+   "Un carpaccio",
+   "Un rosbif",
+   "Un bœuf bourguignon"
+  ],
+  "bonne": 0,
+  "difficulte": 1,
+  "source": {
+   "titre": "Wikipédia : Steak tartare",
+   "url": "https://fr.wikipedia.org/wiki/Steak_tartare"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "2iawe1op9rnkfcvxvhuj",
+   "note": "Steak haché",
+   "date": "2026-12-17T20:19:39.492Z"
+  }
+ },
+ {
+  "type": "qcm",
+  "skill": "cuisinier",
+  "question": "Pour une viande grillée, que veut dire une cuisson « bleu » ?",
+  "choix": [
+   "Saisie dehors, presque crue dedans",
+   "Cuite à cœur",
+   "Cuite au four",
+   "Marinée toute une nuit"
+  ],
+  "bonne": 0,
+  "difficulte": 2,
+  "source": {
+   "titre": "Wikipédia : Cuisson de la viande",
+   "url": "https://fr.wikipedia.org/wiki/Cuisson_de_la_viande"
+  },
+  "origine": {
+   "joueur": "Sayce",
+   "activite": "2iawe1op9rnkfcvxvhuj",
+   "note": "Steak haché",
+   "date": "2026-12-17T20:19:39.492Z"
+  }
+ }
+]

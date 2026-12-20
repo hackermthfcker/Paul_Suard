@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SkilLife</title>
-<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues, activités artistiques), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et un personnage de fantasy s'équipe : inventaire de 11 cases dont on choisit les pièces débloquées tous les 10 niveaux. La fiche du joueur débloque des ornements, des polices et des couleurs de plaque. Historique modifiable et export JSON. On peut importer ses propres images de personnage et d'équipement. Interface sombre et or pensée pour iPhone.">
+<meta name="claude:search" content="Petit jeu de rôle de la vie réelle pour deux joueurs. On note ses activités du quotidien (lecture, cuisine, sport, marche, films, langues, activités artistiques), on gagne de l'expérience, les compétences montent du niveau 1 à 200 et un personnage de fantasy s'équipe : inventaire de 11 cases dont on choisit les pièces débloquées tous les 10 niveaux. La fiche du joueur débloque des ornements, des polices et des couleurs de plaque. Duel éclair pour trancher un enjeu du soir : un skill tiré au sort, un quiz de 5 questions tirées des activités notées (avec jokers 50/50) ou un défi réel de 5 minutes, scores révélés ensemble. Historique modifiable et export JSON. On peut importer ses propres images de personnage et d'équipement. Interface sombre et or pensée pour iPhone.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English+SC&family=Marcellus+SC&family=MedievalSharp&family=Pirata+One&family=Uncial+Antiqua&display=swap">
 <style>
@@ -125,6 +125,36 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 .opt .ft{font-size:22px;line-height:1.1}
 .opt .sw{width:46px;height:26px;border-radius:8px;border:2px solid #d4a94c}
 .seg button[aria-pressed=true]{box-shadow:none;outline:1px solid var(--line)}
+/* ---------- Duel ---------- */
+nav.seg button{font-size:15px;padding:0 6px}
+.dcard{background:var(--card);border-radius:18px;padding:16px;margin:10px 0;text-align:center}
+.dcard h2{margin-top:0}
+.big{font-family:Cinzel,serif;font-size:34px;font-weight:700;color:var(--or);line-height:1.1;margin:6px 0}
+.roul{font-family:Cinzel,serif;font-size:30px;font-weight:700;color:var(--ink);min-height:44px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.vs>div{background:var(--bg);border-radius:14px;padding:10px;border-top:4px solid var(--c)}
+.vs b{display:block;font-size:18px}
+.q{font-size:19px;font-weight:600;margin:10px 0 12px;line-height:1.35;text-align:left}
+.choix{display:grid;gap:8px}
+.choix button{min-height:54px;text-align:left;padding:10px 14px;background:var(--card);border-color:var(--line);font-weight:600;line-height:1.3}
+.choix button.ok{background:var(--ok);border-color:var(--ok);color:#0b1a10}
+.choix button.ko{background:var(--bad);border-color:var(--bad);color:#fff}
+.choix button.cache{visibility:hidden}
+.timer{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;background:var(--or);transition:width 1s linear}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.outils{display:flex;gap:8px;margin-top:12px}.outils button{flex:1 1 0;font-size:15px}
+.joker{border-color:var(--or)!important;color:var(--or)}
+.chrono{font-family:Cinzel,serif;font-size:72px;font-weight:700;color:var(--or);line-height:1;margin:10px 0}
+.mot{font-size:40px;font-weight:800;margin:8px 0 16px}
+.score{display:block;font-size:46px;font-weight:800;line-height:1;margin:6px 0}
+.vs .small{display:block}
+.gagne{outline:3px solid var(--or);box-shadow:0 0 24px #d4a94c66}
+.duels .ligne{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.duels .ligne span:first-child{color:var(--mute)}
+.compte{font-family:Cinzel,serif;font-size:96px;color:var(--or);font-weight:700;line-height:1.2}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+.compte{animation:pop .9s ease-out}}
 </style>
 </head>
 <body>
@@ -140,6 +170,7 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 <nav class="seg" aria-label="Écrans">
 <button data-tab="noter" aria-pressed="true">Noter</button>
 <button data-tab="fiches" aria-pressed="false">Fiches</button>
+<button data-tab="duel" aria-pressed="false">Duel</button>
 <button data-tab="histo" aria-pressed="false">Historique</button>
 </nav>
 
@@ -152,6 +183,10 @@ h1,h2{font-family:Cinzel,serif;font-weight:700;color:var(--or)}h1{letter-spacing
 <h2>Skills</h2>
 <div id="skills"></div>
 <p class="small" style="margin-top:12px">Niveau du personnage = toute l'XP du joueur sur la même courbe que les skills. Une nouvelle pièce d'équipement se débloque tous les 10 niveaux. Touche une case pour la porter ou la retirer.</p>
+</section>
+
+<section id="v-duel" hidden>
+<div id="duelBody"></div>
 </section>
 
 <section id="v-histo" hidden>
@@ -320,11 +355,136 @@ var REGLES = (function(){
     return out;
   }
   function jourParis(date){ var o = partsParis(new Date(date)); return o.year+"-"+o.month+"-"+o.day; }
+
+  // ---------- Duel éclair ----------
+  // Décisions de Pell : 3 questions sur ses activités récentes + 2 générales (5 générales si rien noté dans le skill
+  // cette semaine) ; 1 joker 50/50 par tranche de 25 % de niveau d'avance sur le skill tiré, 5 max ;
+  // défi physique : score = résultat ÷ record (premier essai = record, puis meilleur des 30 derniers jours), plafonné à 1,2.
+  var DUEL = {QUESTIONS:5, PERSO:3, JOKER_TRANCHE:0.25, JOKERS_MAX:5, BONUS_PHYSIQUE:0.02, PLAFOND_SCORE:1.2,
+              RECORD_JOURS:30, RECENT_JOURS:30, VETO_DEFAITES:3, SECONDES_QUESTION:30};
+  // Défis réels sans matériel. mode : "compte" (chrono puis on saisit le nombre), "tenir" (chrono montant jusqu'à Stop),
+  // "mots" (l'autre devine, la page compte). Chaque défi a une variante (fatigue, blessure) avec son propre record.
+  var DEFIS = [
+    {id:"pompes",    skill:"sportif",  mode:"compte", duree:60},
+    {id:"squats",    skill:"sportif",  mode:"compte", duree:60},
+    {id:"gainage",   skill:"sportif",  mode:"tenir",  max:120},
+    {id:"genoux",    skill:"marcheur", mode:"compte", duree:30},
+    {id:"pointes",   skill:"marcheur", mode:"compte", duree:60},
+    {id:"equilibre", skill:"marcheur", mode:"tenir",  max:120},
+    {id:"dessin",    skill:"artiste",  mode:"mots",   duree:90}
+  ];
+  function defisDe(sk){ return DEFIS.filter(function(d){ return d.skill === sk; }); }
+  function defi(id){ for (var i=0;i<DEFIS.length;i++) if (DEFIS[i].id===id) return DEFIS[i]; return null; }
+  function cleRecord(id, variante){ return id + (variante ? "~variante" : ""); }
+  function pratiques(activites, joueur){
+    var s = {}; (activites||[]).forEach(function(a){ if (estActive(a) && a.joueur===joueur && skill(a.skill)) s[a.skill] = 1; }); return s;
+  }
+  // Skills tirables : ceux que les deux pratiquent ; à défaut ceux d'au moins un joueur ; à défaut tous.
+  function skillsDuel(activites){
+    var a = pratiques(activites, JOUEURS[0]), b = pratiques(activites, JOUEURS[1]);
+    var ids = function(l){ return l.map(function(s){ return s.id; }); };
+    var communs = SKILLS.filter(function(s){ return a[s.id] && b[s.id]; });
+    if (communs.length) return ids(communs);
+    var un = SKILLS.filter(function(s){ return a[s.id] || b[s.id]; });
+    return ids(un.length ? un : SKILLS);
+  }
+  function tirer(liste, rnd){ if (!liste || !liste.length) return null; var i = Math.floor((rnd||Math.random)()*liste.length); return liste[Math.min(i, liste.length-1)]; }
+  // Jokers du joueur en avance : 1 par tranche de 25 % de niveau d'avance sur l'autre, plafond 5.
+  function jokers(nivMoi, nivAutre){
+    nivMoi = +nivMoi||1; nivAutre = Math.max(1, +nivAutre||1);
+    if (nivMoi <= nivAutre) return 0;
+    return Math.min(DUEL.JOKERS_MAX, Math.floor((nivMoi - nivAutre) / nivAutre / DUEL.JOKER_TRANCHE + 1e-9));
+  }
+  function difficulteCible(niv){ return niv < 15 ? 1 : niv < 50 ? 2 : 3; }
+  function aPratiqueDepuis(activites, joueur, sk, depuis){
+    return (activites||[]).some(function(a){ return estActive(a) && a.joueur===joueur && a.skill===sk && new Date(a.date) >= depuis; });
+  }
+  function estQcm(q){ return !!q && !q.retiree && q.type !== "estimation" && Array.isArray(q.choix) && q.choix.length===4 && q.bonne>=0 && q.bonne<4; }
+  // Tri : jamais vue d'abord, puis proche de la difficulté visée, puis hasard.
+  function piocher(liste, n, cible, vues, rnd){
+    var r = rnd || Math.random;
+    return liste.map(function(q){ return {q:q, k:(vues[q.id] ? 100 : 0) + Math.abs((+q.difficulte||2) - cible)*10 + r()}; })
+      .sort(function(a,b){ return a.k-b.k; }).slice(0, Math.max(0, n)).map(function(x){ return x.q; });
+  }
+  // o : {joueur, skill, niveau, perso (a noté ce skill cette semaine), recentDepuis, vues {id:1}, exclure {id:1}, n, rnd}
+  function choisirQuestions(banque, o){
+    var n = o.n || DUEL.QUESTIONS, cible = difficulteCible(o.niveau||1), vues = o.vues||{}, ex = o.exclure||{};
+    var dispo = (banque||[]).filter(function(q){ return estQcm(q) && q.skill===o.skill && !ex[q.id]; });
+    var miennes = dispo.filter(function(q){ return q.origine && q.origine.joueur===o.joueur && (!o.recentDepuis || new Date(q.origine.date) >= o.recentDepuis); });
+    var generales = dispo.filter(function(q){ return !q.origine; });
+    var out = o.perso ? piocher(miennes, Math.min(DUEL.PERSO, n), cible, vues, o.rnd) : [];
+    out = out.concat(piocher(generales, n - out.length, cible, vues, o.rnd));
+    if (out.length < n){   // pas assez de générales : on complète avec ses propres questions (jamais celles de l'autre)
+      var pris = {}; out.forEach(function(q){ pris[q.id] = 1; });
+      out = out.concat(piocher(miennes.filter(function(q){ return !pris[q.id]; }), n - out.length, cible, vues, o.rnd));
+    }
+    return melanger(out, o.rnd);
+  }
+  function melanger(l, rnd){ var a = l.slice(), r = rnd||Math.random; for (var i=a.length-1;i>0;i--){ var j = Math.floor(r()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // Joker 50/50 : retire deux mauvaises réponses.
+  function cinquante(bonne, rnd){ return melanger([0,1,2,3].filter(function(i){ return i !== bonne; }), rnd).slice(0, 2); }
+  // Score du quiz sur 5, même si une question foireuse n'a pas pu être remplacée.
+  function scoreQuiz(bonnes, posees){ return posees > 0 ? Math.round(bonnes / posees * DUEL.QUESTIONS * 10) / 10 : 0; }
+  function vainqueur(a, b){ return a > b ? 0 : b > a ? 1 : -1; }
+  // Égalité : question d'estimation, le plus proche gagne (-1 si aussi proches).
+  function departage(estA, estB, vrai){ return vainqueur(-Math.abs(+estA - vrai), -Math.abs(+estB - vrai)); }
+  function estimations(banque, sk){
+    var ok = (banque||[]).filter(function(q){ return q && !q.retiree && q.type === "estimation" && isFinite(+q.reponse); });
+    var du = ok.filter(function(q){ return q.skill === sk; });
+    return du.length ? du : ok;
+  }
+  // Records : meilleur résultat des 30 jours précédant l'essai ; aucun essai = celui-ci devient le record.
+  function recordAvant(essais, joueur, cle, date){
+    var t = new Date(date).getTime(), lim = t - DUEL.RECORD_JOURS*864e5, best = null;
+    (essais||[]).forEach(function(e){ var te = new Date(e.date).getTime();
+      if (e.joueur===joueur && e.cle===cle && te < t && te >= lim && +e.resultat > 0) best = Math.max(best||0, +e.resultat); });
+    return best;
+  }
+  function scorePhysique(resultat, record, nbJokers){
+    var r = Math.max(0, +resultat||0);
+    var base = record ? Math.min(DUEL.PLAFOND_SCORE, r / record) : (r > 0 ? 1 : 0);
+    return Math.round((base + DUEL.BONUS_PHYSIQUE*(nbJokers||0)) * 1000) / 1000;
+  }
+  // Essais physiques tirés de l'historique des duels.
+  function essais(duels){
+    var out = [];
+    (duels||[]).forEach(function(d){ if (d && d.type === "physique" && d.joueurs) JOUEURS.forEach(function(p){ var j = d.joueurs[p];
+      if (j && j.cle && +j.resultat > 0) out.push({joueur:p, cle:j.cle, resultat:+j.resultat, date:d.date}); }); });
+    return out;
+  }
+  // Veto : à chaque série de 3 défaites de suite, le perdant gagne un veto sur un enjeu.
+  function vetos(duels, utilises, joueur){
+    var serie = 0, gagnes = 0;
+    (duels||[]).filter(function(d){ return d && d.gagnant && d.perdant; })
+      .sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); })
+      .forEach(function(d){
+        if (d.perdant === joueur){ serie++; if (serie >= DUEL.VETO_DEFAITES){ gagnes++; serie = 0; } }
+        else if (d.gagnant === joueur) serie = 0;
+      });
+    var pris = (utilises||[]).filter(function(v){ return v && v.joueur === joueur; }).length;
+    return {serie: serie, gagnes: gagnes, dispo: Math.max(0, gagnes - pris)};
+  }
+  // Une question générée n'est gardée que si elle est complète et confirmée par une source https.
+  function questionValide(q){
+    if (!q || typeof q.question !== "string" || !q.question.trim() || q.question.length > 300) return false;
+    if (!q.source || typeof q.source.url !== "string" || !/^https:\/\/[^\s]+\.[^\s]+/.test(q.source.url)) return false;
+    var d = +q.difficulte; if (!(d >= 1 && d <= 3)) return false;
+    var s = skill(q.skill); if (!s || s.type !== "savoir") return false;
+    if (q.type === "estimation") return isFinite(+q.reponse) && q.reponse !== "" && q.reponse !== null;
+    if (!Array.isArray(q.choix) || q.choix.length !== 4) return false;
+    var vus = {};
+    for (var i=0;i<4;i++){ var c = q.choix[i]; if (typeof c !== "string" || !c.trim() || c.length > 120 || vus[c.trim().toLowerCase()]) return false; vus[c.trim().toLowerCase()] = 1; }
+    return Number.isInteger(+q.bonne) && +q.bonne >= 0 && +q.bonne <= 3;
+  }
   return {SKILLS:SKILLS, JOUEURS:JOUEURS, NIVEAU_MAX:NIVEAU_MAX, PALIER:PALIER, BONUS_LIVRE_PAR_PAGE:BONUS_LIVRE_PAR_PAGE,
     skill:skill, xpPourNiveau:xpPourNiveau, niveau:niveau, progression:progression, xpActivite:xpActivite,
     valider:valider, bilan:bilan, palier:palier, debutSemaine:debutSemaine, jourParis:jourParis,
     DEBLOCAGES:DEBLOCAGES, debloques:debloques, choix:choix, nouveautes:nouveautes,
-    CASES:CASES, TYPE_CASE:TYPE_CASE, EQUIPEMENTS:EQUIPEMENTS, objet:objet, objetsDebloques:objetsDebloques, equipement:equipement};
+    CASES:CASES, TYPE_CASE:TYPE_CASE, EQUIPEMENTS:EQUIPEMENTS, objet:objet, objetsDebloques:objetsDebloques, equipement:equipement,
+    DUEL:DUEL, DEFIS:DEFIS, defisDe:defisDe, defi:defi, cleRecord:cleRecord, skillsDuel:skillsDuel, tirer:tirer, jokers:jokers,
+    difficulteCible:difficulteCible, aPratiqueDepuis:aPratiqueDepuis, estQcm:estQcm, choisirQuestions:choisirQuestions, melanger:melanger,
+    cinquante:cinquante, scoreQuiz:scoreQuiz, vainqueur:vainqueur, departage:departage, estimations:estimations,
+    recordAvant:recordAvant, scorePhysique:scorePhysique, essais:essais, vetos:vetos, questionValide:questionValide};
 })();
 if (typeof module !== "undefined") module.exports = REGLES;
 </script>
@@ -349,15 +509,49 @@ var THEME = (function(){
   };
   return {
     titre: "SkilLife",
+    // ---------- Duel éclair : textes ----------
+    duel: {
+      enjeux: ["Qui fait la vaisselle ?", "Qui cuisine ce soir ?", "Qui choisit le plat ?", "Qui choisit le film ?", "Qui sort les poubelles ?"],
+      defis: {
+        pompes:    {nom:"Pompes", texte:"Un maximum de pompes en 1 minute, à ton rythme et sans forcer.", unite:"pompes", variante:"Pompes contre un mur"},
+        squats:    {nom:"Squats", texte:"Un maximum de squats en 1 minute, cuisses parallèles au sol.", unite:"squats", variante:"Assis-debout sur une chaise"},
+        gainage:   {nom:"Gainage", texte:"Planche sur les avant-bras, le plus longtemps possible (2 minutes au plus). Stop dès que tu poses les genoux.", unite:"secondes", variante:"Gainage sur les genoux"},
+        genoux:    {nom:"Montées de genoux", texte:"Montées de genoux sur place pendant 30 secondes. Compte chaque fois que le genou droit monte.", unite:"montées", variante:"Marche sur place (genou droit)"},
+        pointes:   {nom:"Pointes de pieds", texte:"Monte sur la pointe des pieds et redescends, un maximum de fois en 1 minute.", unite:"montées", variante:"Pointes en se tenant au mur"},
+        equilibre: {nom:"Équilibre", texte:"Tiens sur une jambe, l'autre pied décollé, le plus longtemps possible (2 minutes au plus).", unite:"secondes", variante:"Équilibre en se tenant d'un doigt au mur"},
+        dessin:    {nom:"Dessin deviné", texte:"90 secondes : dessine le mot affiché, l'autre devine. Touche « Deviné » ou « Passer ». Ni lettres ni chiffres.", unite:"mots devinés", variante:"Mime au lieu du dessin"}
+      },
+      mots: ["chat","maison","vélo","soleil","poisson","parapluie","guitare","avion","arbre","lunettes","fusée","château","escargot","pizza","bateau",
+        "montagne","téléphone","clé","cloche","couronne","ballon","fleur","éléphant","horloge","chaussure","nuage","étoile","lune","gâteau","chien",
+        "voiture","train","pomme","banane","serpent","araignée","papillon","tortue","girafe","lapin","cheval","oiseau","œil","main","cœur",
+        "livre","crayon","ciseaux","lampe","bougie","chapeau","échelle","pont","phare","volcan","igloo","robot","fantôme","sirène","pirate",
+        "dragon","épée","bouteille","tasse","fourchette","citron","carotte","champignon","arc-en-ciel","éclair","neige","plage","tente","valise","cadeau"],
+      // Sujet envoyé au générateur de questions pour les questions générales de chaque skill de savoir.
+      sujets: {
+        lecteur: "la littérature : livres connus, auteurs, personnages, prix littéraires",
+        cuisinier: "la cuisine : plats, techniques, ingrédients, spécialités régionales",
+        curieux: "la culture générale : sciences, histoire, géographie, nature",
+        cinephile: "le cinéma : films connus, réalisateurs, acteurs, récompenses",
+        polyglotte: "les langues étrangères : mots courants, expressions, alphabets, pays où elles sont parlées"
+      },
+      // Décrit une activité notée pour le générateur (sans le nom du joueur).
+      objet: {
+        lecteur: function(n){ return "le livre « "+n+" ». Questions sur l'auteur, le contexte, l'univers et le début de l'histoire, sans dévoiler la suite ni la fin"; },
+        cuisinier: function(n){ return "le plat « "+n+" » : origine, ingrédients, technique, variantes"; },
+        curieux: function(n){ return "le sujet « "+n+" »"; },
+        cinephile: function(n){ return "le film « "+n+" » : réalisation, acteurs, tournage, récompenses, sans dévoiler la fin"; },
+        polyglotte: function(n){ return "l'activité de langue « "+n+" » : vocabulaire et culture de cette langue"; }
+      }
+    },
     joueurs: {
       Pell:  {couleur:"#4f8df5", couleur2:"#d4a94c", tissu:"#2f5d8a", peau:"#d9a77f", cheveux:"#2a1d16", coiffure:"courte"},
       Sayce: {couleur:"#e0577f", couleur2:"#d4a94c", tissu:"#7a2a45", peau:"#e0b08a", cheveux:"#5a2a1c", coiffure:"queue"}
     },
     skills: {
-      lecteur:    {nom:"Lecteur",    verbe:"Pages lues",          note:"Titre du livre",          chips:[10,20,30,50]},
+      lecteur:    {nom:"Lecteur",    verbe:"Pages lues",          note:"Titre du livre et auteur",          chips:[10,20,30,50]},
       cuisinier:  {nom:"Cuisinier",  verbe:"Minutes en cuisine",  note:"Nom du plat",             chips:[15,30,45,60]},
       curieux:    {nom:"Curieux",    verbe:"Minutes à apprendre", note:"Sujet (podcast, docu…)",  chips:[15,30,45,60]},
-      cinephile:  {nom:"Cinéphile",  verbe:"Films vus",           note:"Titre du film",           chips:[1,2]},
+      cinephile:  {nom:"Cinéphile",  verbe:"Films vus",           note:"Titre du film et année",           chips:[1,2]},
       polyglotte: {nom:"Polyglotte", verbe:"Minutes de langue",   note:"Langue et activité",      chips:[10,15,30,45]},
       sportif:    {nom:"Sportif",    verbe:"Minutes de sport",    note:"Sport pratiqué",          chips:[20,30,45,60]},
       marcheur:   {nom:"Marcheur",   verbe:"Pas",                 note:"Balade, trajet…",         chips:[3000,5000,8000,10000]},
@@ -542,7 +736,7 @@ var THEME = (function(){
 <!-- ===== 2. DONNÉES + 3. AFFICHAGE ===== -->
 <script>
 {
-const VERSION = "jeu-v9";
+const VERSION = "jeu-v10";
 const R = REGLES, T = THEME;
 const use = n => self.claude?.use ? self.claude.use(n) : Promise.resolve(null);
 const $ = id => document.getElementById(id);
@@ -564,7 +758,7 @@ let draft = {skill:null, q:"", note:"", livre:false, pagesLivre:"", jour:"auj", 
 
 // ---------- état gardé lors d'une nouvelle version de la page ----------
 const hot = self.claude?.hot;
-const snap = () => hot?.snapshot(() => ({tab, draft, player}));
+const snap = () => hot?.snapshot(() => ({tab, draft, player, duel}));
 
 // ---------- joueur ----------
 function setPlayer(p){
@@ -581,8 +775,8 @@ document.querySelectorAll(".who button").forEach(b => b.addEventListener("click"
 function setTab(t){
   tab = t;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === t));
-  ["noter","fiches","histo"].forEach(x => $("v-"+x).hidden = x !== t);
-  render(); snap();
+  ["noter","fiches","duel","histo"].forEach(x => $("v-"+x).hidden = x !== t);
+  render(); if (t === "duel" && duel && duel.etape !== "accueil") renderDuel(); snap();
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
@@ -967,10 +1161,426 @@ $("liste").addEventListener("click", e => {
   const r = rows.find(x => x.id === b.dataset.id); if (r) ouvrirEdition(r);
 });
 
+// ===================== DUEL ÉCLAIR =====================
+let questions = [], duels = [], vetosDocs = [];
+let duel = null;                 // duel en cours, gardé lors d'une nouvelle version de la page
+let sample = null, rechercheWeb = false, generation = "", genMsg = "";
+let tick = null, attente = null, motSuivant = null; // minuteurs en cours
+const D = R.DUEL, TD = T.duel;
+const autreJ = p => R.JOUEURS.find(x => x !== p);
+const nomSk = id => T.skills[id]?.nom || id;
+const qParId = id => questions.find(q => q.id === id);
+const stopTick = () => { if (tick){ clearInterval(tick); tick = null; } if (attente){ clearTimeout(attente); attente = null; } };
+const virg = x => String(Math.round(x*100)/100).replace(".", ",");
+const reduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const norm = s => String(s||"").trim().toLowerCase().replace(/\s+/g, " ");
+function vuesDe(p){ const v = {}; duels.forEach(d => (d.joueurs?.[p]?.questions || []).forEach(id => v[id] = 1)); return v; }
+function jokersRestants(p){ return (duel.jokers[p] || 0) - (duel.j[p].jokersUtilises || 0); }
+function texteDefi(id, variante){ const t = TD.defis[id]; return variante ? t.variante + ". Même durée, même façon de compter." : t.texte; }
+function scoreTxt(p){
+  const J = duel.j[p];
+  if (duel.type === "savoir") return virg(J.score) + " / " + D.QUESTIONS;
+  return virg(J.score);
+}
+function detailTxt(p){
+  const J = duel.j[p];
+  if (duel.type === "savoir") return J.bonnes + " bonne" + (J.bonnes > 1 ? "s" : "") + " sur " + J.posees + (J.jokersUtilises ? " · " + J.jokersUtilises + " joker" + (J.jokersUtilises > 1 ? "s" : "") : "");
+  const u = TD.defis[duel.defi].unite;
+  return nf(J.resultat) + " " + u + (J.variante ? " (variante)" : "") + " · " + (J.record ? "record " + nf(J.record) : "premier essai = record") + (duel.jokers[p] ? " · bonus +" + virg(D.BONUS_PHYSIQUE * duel.jokers[p]) : "");
+}
+function setDuel(d){ stopTick(); duel = d; renderDuel(true); snap(); }
+function nouveauDuel(){ setDuel({etape:"accueil", enjeu: ""}); }
+
+// ---------- écrans ----------
+function renderDuel(anim){
+  const el = $("duelBody"); if (!el) return;
+  if (!duel) duel = {etape:"accueil", enjeu:""};
+  const e = duel.etape;
+  if (e === "accueil") return renderAccueil(el);
+  if (e === "tirage") return renderTirage(el, anim);
+  if (e === "passe") return renderPasse(el);
+  if (e === "jeu") return duel.type === "savoir" ? renderQuestion(el) : renderDefi(el);
+  if (e === "revele") return renderRevele(el);
+  if (e === "resultat") return renderResultat(el, anim);
+  if (e === "dep_passe" || e === "dep_saisie") return renderDepartage(el);
+  nouveauDuel();
+}
+function histoDuels(){
+  const l = duels.slice().sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0, 6);
+  if (!l.length) return '';
+  return '<h2>Derniers duels</h2><div class="duels">' + l.map(d => {
+    const sc = R.JOUEURS.map(p => esc(p) + ' ' + esc(d.joueurs?.[p]?.score_txt ?? "?")).join(" – ");
+    return '<div class="ligne"><span>' + esc(new Date(d.date).toLocaleDateString("fr-FR", {timeZone:"Europe/Paris", day:"numeric", month:"short"})) + ' · ' + esc(d.enjeu) + ' · ' + esc(nomSk(d.skill)) + '<br>' + sc + '</span><b>' + esc(d.gagnant || "") + '</b></div>';
+  }).join("") + '</div>';
+}
+function renderAccueil(el){
+  const sk = R.skillsDuel(rows), enj = duel.enjeu || "";
+  const parSkill = {}; questions.forEach(q => { if (R.estQcm(q)) parSkill[q.skill] = (parSkill[q.skill] || 0) + 1; });
+  const vt = R.JOUEURS.map(p => [p, R.vetos(duels, vetosDocs, p)]);
+  el.innerHTML =
+    '<p class="mute">5 minutes pour trancher un enjeu du soir. Un skill est tiré au sort, chacun joue à son tour sur ce téléphone, puis les deux scores sont révélés ensemble.</p>' +
+    '<h2>L’enjeu</h2><div class="chips">' + TD.enjeux.map(x => '<button type="button" data-enjeu="' + esc(x) + '" aria-pressed="' + (x === enj) + '">' + esc(x) + '</button>').join("") + '</div>' +
+    '<input type="text" id="enjeuLibre" maxlength="80" placeholder="Autre enjeu" value="' + (TD.enjeux.includes(enj) ? "" : esc(enj)) + '">' +
+    vt.filter(([, v]) => v.dispo > 0).map(([p, v]) => '<div class="status">' + esc(p) + ' a ' + (v.dispo > 1 ? v.dispo + ' vetos' : 'un veto') + ' après 3 défaites de suite : ' + esc(p) + ' peut refuser l’enjeu choisi.<button type="button" data-veto="' + esc(p) + '" style="width:100%;margin-top:6px" ' + (enj.trim() ? "" : "disabled") + '>' + esc(p) + ' refuse cet enjeu</button></div>').join("") +
+    '<p class="small" style="margin-top:12px">Skill tiré parmi ceux que vous pratiquez tous les deux : ' + sk.map(nomSk).map(esc).join(", ") + '.</p>' +
+    '<button type="button" class="main" data-a="tirer" ' + (!enj.trim() || !loaded || !db ? "disabled" : "") + '>Tirer le skill</button>' +
+    histoDuels() +
+    '<h2>Banque de questions</h2><p class="mute">' + R.SKILLS.filter(s => s.type === "savoir").map(s => esc(nomSk(s.id)) + ' ' + (parSkill[s.id] || 0)).join(" · ") + '</p>' +
+    '<p class="small">Questions tirées de vos notes (livres, films, plats…), chacune confirmée par une source. Pour une œuvre, note le titre complet avec l’auteur ou l’année.</p>' +
+    (sample ? '<button type="button" data-a="gen" style="width:100%" ' + (generation ? "disabled" : "") + '>' + (generation ? "Génération en cours…" : "Nouvelles questions") + '</button>' : '<p class="small">Génération de questions indisponible sur cet écran.</p>') +
+    '<div class="status" ' + (generation || genMsg ? '' : 'hidden') + '>' + esc(generation || genMsg) + '</div>';
+}
+function lancerTirage(){
+  const sk = R.tirer(R.skillsDuel(rows)), s = R.skill(sk);
+  const debut = R.debutSemaine(new Date()), recent = new Date(Date.now() - D.RECENT_JOURS * 864e5);
+  const niv = Object.fromEntries(R.JOUEURS.map(p => [p, R.bilan(rows, p).skills[sk].niveau]));
+  const d = {etape:"tirage", enjeu: duel.enjeu, skill: sk, type: s.type, ordre: R.melanger(R.JOUEURS), tour: 0, niv, jokers: {}, j: {}};
+  R.JOUEURS.forEach(p => d.jokers[p] = R.jokers(niv[p], niv[autreJ(p)]));
+  if (s.type === "savoir") R.JOUEURS.forEach(p => {
+    const perso = R.aPratiqueDepuis(rows, p, sk, debut);
+    const qs = R.choisirQuestions(questions, {joueur: p, skill: sk, niveau: niv[p], perso, recentDepuis: recent, vues: vuesDe(p)});
+    d.j[p] = {perso, qs: qs.map(q => q.id), perms: qs.map(() => R.melanger([0,1,2,3])), caches: [], ok: [], i: 0, jokersUtilises: 0, foireuses: []};
+  });
+  else { d.defi = R.tirer(R.defisDe(sk)).id; R.JOUEURS.forEach(p => d.j[p] = {variante: false, phase: "pret"}); }
+  setDuel(d);
+}
+function renderTirage(el, anim){
+  const s = R.skill(duel.skill), manque = duel.type === "savoir" && R.JOUEURS.some(p => duel.j[p].qs.length < D.QUESTIONS);
+  el.innerHTML = '<div class="dcard"><p class="mute">' + esc(duel.enjeu) + '</p><p class="small">Skill tiré</p><div class="roul" id="roul">' + esc(nomSk(duel.skill)) + '</div><div id="tirInfo"></div></div>';
+  const info = () => {
+    $("tirInfo").innerHTML = '<p class="small">' + (s.type === "savoir" ? "Quiz : 5 questions chacun, " + D.SECONDES_QUESTION + " secondes par question." : "Défi réel") + '</p>' +
+      (duel.type === "physique" ? '<p class="big pop" style="font-size:24px">' + esc(TD.defis[duel.defi].nom) + '</p><p>' + esc(TD.defis[duel.defi].texte) + '</p>' : '') +
+      '<div class="vs">' + R.JOUEURS.map(p => '<div style="--c:' + col(p) + '"><b>' + esc(p) + '</b>niv. ' + duel.niv[p] + '<br><span class="small">' +
+        (duel.type === "savoir" ? (duel.jokers[p] ? duel.jokers[p] + ' joker' + (duel.jokers[p] > 1 ? 's' : '') + ' 50/50' : 'pas de joker') + '<br>' + (duel.j[p].perso ? '3 questions sur ses activités + 2 générales' : '5 questions générales') + (duel.j[p].qs.length < D.QUESTIONS ? '<br><span class="danger">' + duel.j[p].qs.length + ' question(s) seulement</span>' : '')
+          : (duel.jokers[p] ? 'bonus d’avance +' + virg(D.BONUS_PHYSIQUE * duel.jokers[p]) : 'pas de bonus')) + '</span></div>').join("") + '</div>' +
+      (manque ? '<p class="danger">Pas assez de questions en ' + esc(nomSk(duel.skill)) + '. Génère-en avec « Nouvelles questions », ou retire un skill.</p><button type="button" data-a="retirer" style="width:100%">Retirer un skill</button>' :
+        '<p>' + esc(duel.ordre[0]) + ' commence.</p><button type="button" class="main" data-a="go">C’est parti</button>') +
+      '<button type="button" data-a="annuler" style="width:100%;margin-top:8px">Annuler le duel</button>';
+  };
+  if (!anim || reduit()) return info();
+  const noms = R.skillsDuel(rows).map(nomSk); let k = 0;
+  tick = setInterval(() => { $("roul").textContent = noms[k++ % noms.length]; }, 90);
+  attente = setTimeout(() => { stopTick(); $("roul").textContent = nomSk(duel.skill); $("roul").classList.add("pop"); info(); }, 1400);
+}
+function renderPasse(el){
+  const p = duel.ordre[duel.tour];
+  el.innerHTML = '<div class="dcard" style="--c:' + col(p) + '"><p class="small">' + esc(duel.enjeu) + ' · ' + esc(nomSk(duel.skill)) + '</p>' +
+    (duel.tour === 1 ? '<p>Score de ' + esc(duel.ordre[0]) + ' : <b class="big">?</b></p>' : '') +
+    '<p class="big">' + esc(p) + '</p><p>Donne le téléphone à ' + esc(p) + '. ' + esc(autreJ(p)) + ' ne regarde pas l’écran.</p>' +
+    '<button type="button" class="main" data-a="commencer" style="background:' + col(p) + ';border-color:' + col(p) + '">Je suis ' + esc(p) + ', c’est parti</button></div>';
+}
+
+// ---------- quiz ----------
+function lancerMinuteur(secondes, bar, fin){
+  stopTick();
+  const t0 = Date.now(), total = secondes * 1000;
+  tick = setInterval(() => {
+    const reste = Math.max(0, total - (Date.now() - t0));
+    if (bar) bar(reste, total);
+    if (reste <= 0){ stopTick(); fin(); }
+  }, 200);
+}
+function renderQuestion(el){
+  const p = duel.ordre[duel.tour], J = duel.j[p];
+  if (J.i >= J.qs.length) return finTour();
+  const q = qParId(J.qs[J.i]);
+  if (!q || !R.estQcm(q)) return remplacer(true);
+  const caches = J.caches[J.i] || [], reste = jokersRestants(p);
+  el.innerHTML = '<div class="qhead"><span style="color:' + col(p) + ';font-weight:700">' + esc(p) + ' · ' + esc(nomSk(duel.skill)) + '</span><span>Question ' + (J.i + 1) + ' / ' + J.qs.length + '</span></div>' +
+    '<div class="timer"><i id="tbar" style="width:100%"></i></div>' +
+    '<p class="q">' + esc(q.question) + '</p>' + (q.origine ? '<p class="small">D’après ton activité : ' + esc(q.origine.note) + '</p>' : '') +
+    '<div class="choix">' + J.perms[J.i].map(k => '<button type="button" data-rep="' + k + '" class="' + (caches.includes(k) ? 'cache' : '') + '">' + esc(q.choix[k]) + '</button>').join("") + '</div>' +
+    '<div class="outils">' + (duel.jokers[p] ? '<button type="button" class="joker" data-a="joker" ' + (reste <= 0 || caches.length ? 'disabled' : '') + '>Joker 50/50 (' + reste + ')</button>' : '') +
+    '<button type="button" data-a="foireuse">Question foireuse</button></div>';
+  lancerMinuteur(D.SECONDES_QUESTION, (r, t) => { const b = $("tbar"); if (b) b.style.width = (r / t * 100) + "%"; }, () => repondre(-1));
+}
+function repondre(k){
+  const p = duel.ordre[duel.tour], J = duel.j[p], i = J.i;
+  if (J.ok[i] !== undefined) return;
+  stopTick();
+  const q = qParId(J.qs[i]), bonne = q ? q.bonne : -2;
+  J.ok[i] = k === bonne;
+  document.querySelectorAll("#duelBody [data-rep]").forEach(b => { b.disabled = true; const v = +b.dataset.rep; if (v === bonne) b.classList.add("ok"); else if (v === k) b.classList.add("ko"); });
+  snap();
+  attente = setTimeout(() => { attente = null; J.i++; renderDuel(); snap(); }, k === -1 ? 1400 : 900);
+}
+function utiliserJoker(){
+  const p = duel.ordre[duel.tour], J = duel.j[p], q = qParId(J.qs[J.i]);
+  if (!q || jokersRestants(p) <= 0 || (J.caches[J.i] || []).length) return;
+  J.caches[J.i] = R.cinquante(q.bonne); J.jokersUtilises++;
+  J.caches[J.i].forEach(k => document.querySelector('#duelBody [data-rep="' + k + '"]')?.classList.add("cache"));
+  const b = document.querySelector('#duelBody [data-a="joker"]'); if (b){ b.disabled = true; b.textContent = "Joker 50/50 (" + jokersRestants(p) + ")"; }
+  snap();
+}
+// Question foireuse (ou disparue) : retirée de la banque et remplacée.
+function remplacer(disparue){
+  stopTick();
+  const p = duel.ordre[duel.tour], J = duel.j[p], i = J.i, id = J.qs[i], q = qParId(id);
+  if (q && !disparue){
+    q.retiree = true;
+    db?.doc("questions/" + id).update({retiree: true, retiree_le: new Date().toISOString(), retiree_par: p}).catch(() => toast("Question non retirée de la banque (droit d’écriture ?)."));
+  }
+  J.foireuses.push(id);
+  const exclure = {}; R.JOUEURS.forEach(x => (duel.j[x].qs || []).forEach(y => exclure[y] = 1)); J.foireuses.forEach(y => exclure[y] = 1);
+  const [n] = R.choisirQuestions(questions, {joueur: p, skill: duel.skill, niveau: duel.niv[p], perso: !!q?.origine, recentDepuis: new Date(Date.now() - D.RECENT_JOURS * 864e5), vues: vuesDe(p), exclure, n: 1});
+  if (n){ J.qs[i] = n.id; J.perms[i] = R.melanger([0,1,2,3]); J.caches[i] = []; if (!disparue) toast("Question retirée de la banque et remplacée."); }
+  else { J.qs.splice(i, 1); J.perms.splice(i, 1); J.caches.splice(i, 1); toast("Pas de question de rechange : celle-ci est annulée, le score est ramené sur 5."); }
+  snap(); renderDuel();
+}
+function finTour(){
+  stopTick();
+  const p = duel.ordre[duel.tour], J = duel.j[p];
+  if (duel.type === "savoir"){ J.posees = J.qs.length; J.bonnes = J.ok.slice(0, J.posees).filter(Boolean).length; J.score = R.scoreQuiz(J.bonnes, J.posees); }
+  if (duel.tour === 0){ duel.tour = 1; duel.etape = "passe"; } else duel.etape = "revele";
+  snap(); renderDuel();
+}
+
+// ---------- défi réel ----------
+function renderDefi(el){
+  const p = duel.ordre[duel.tour], J = duel.j[p], df = R.defi(duel.defi), t = TD.defis[df.id];
+  if (J.phase === "compte" || J.phase === "go") J.phase = "pret";   // reprise après rechargement : on recommence l'essai
+  const cle = R.cleRecord(df.id, J.variante), rec = R.recordAvant(R.essais(duels), p, cle, new Date());
+  const tete = '<div class="qhead"><span style="color:' + col(p) + ';font-weight:700">' + esc(p) + ' · ' + esc(t.nom) + '</span><span>' + esc(nomSk(duel.skill)) + '</span></div>';
+  if (J.phase === "pret"){
+    el.innerHTML = tete + '<div class="dcard"><p class="big" style="font-size:26px">' + esc(J.variante ? t.variante : t.nom) + '</p><p>' + esc(texteDefi(df.id, J.variante)) + '</p>' +
+      '<p class="small">' + (rec ? 'Ton record sur 30 jours : ' + nf(rec) + ' ' + esc(t.unite) + '. Score = résultat ÷ record, plafonné à ' + virg(D.PLAFOND_SCORE) + '.' : 'Premier essai sur 30 jours : il devient ton record (score 1).') +
+      (duel.jokers[p] ? ' Bonus d’avance : +' + virg(D.BONUS_PHYSIQUE * duel.jokers[p]) + '.' : '') + '</p>' +
+      '<label class="check" style="justify-content:center"><input type="checkbox" data-a="variante" ' + (J.variante ? 'checked' : '') + '> Variante si fatigue ou blessure</label>' +
+      '<button type="button" class="main" data-a="partez">Partez !</button></div>';
+    return;
+  }
+  if (J.phase === "saisie"){
+    el.innerHTML = tete + '<div class="dcard"><label class="l" for="res">Combien de ' + esc(t.unite) + ' ?</label><input id="res" type="number" inputmode="numeric" min="0" step="1" style="font-size:28px;text-align:center;margin:8px 0">' +
+      '<button type="button" class="main" data-a="valider">Valider</button></div>';
+    setTimeout(() => $("res")?.focus(), 50);
+  }
+}
+function partez(){
+  const p = duel.ordre[duel.tour], J = duel.j[p], df = R.defi(duel.defi), el = $("duelBody");
+  J.phase = "compte"; let n = 3;
+  const tete = '<div class="qhead"><span style="color:' + col(p) + ';font-weight:700">' + esc(p) + ' · ' + esc(TD.defis[df.id].nom) + '</span></div>';
+  const montre = () => el.innerHTML = tete + '<div class="dcard"><div class="compte" key="' + n + '">' + n + '</div></div>';
+  montre();
+  tick = setInterval(() => { n--; if (n > 0) return montre(); stopTick(); go(); }, 1000);
+  function go(){
+    J.phase = "go";
+    if (df.mode === "compte"){
+      el.innerHTML = tete + '<div class="dcard"><div class="chrono" id="chrono">' + df.duree + '</div><p>' + esc(texteDefi(df.id, J.variante)) + '</p><button type="button" data-a="finTot" style="width:100%">Fini plus tôt</button></div>';
+      lancerMinuteur(df.duree, r => { const c = $("chrono"); if (c) c.textContent = Math.ceil(r / 1000); }, () => { J.phase = "saisie"; snap(); renderDuel(); });
+    } else if (df.mode === "tenir"){
+      const t0 = Date.now();
+      el.innerHTML = tete + '<div class="dcard"><div class="chrono" id="chrono">0</div><p>' + esc(texteDefi(df.id, J.variante)) + '</p><button type="button" class="main" data-a="stop" style="min-height:90px;font-size:24px">Stop</button></div>';
+      J.t0 = t0;
+      lancerMinuteur(df.max, r => { const c = $("chrono"); if (c) c.textContent = Math.floor((df.max * 1000 - r) / 1000); }, () => finEssai(df.max));
+    } else {
+      J.mots = 0; const liste = R.melanger(TD.mots); let k = 0;
+      const mot = () => $("mot").textContent = liste[k++ % liste.length];
+      el.innerHTML = tete + '<div class="dcard"><div class="chrono" id="chrono" style="font-size:48px">' + df.duree + '</div><p class="small">' + (J.variante ? "Mime" : "Dessine") + ' sans parler :</p><div class="mot" id="mot"></div>' +
+        '<p>Devinés : <b id="nbMots">0</b></p><div class="row"><button type="button" data-a="passer">Passer</button><button type="button" class="main" data-a="devine" style="margin-top:0">Deviné</button></div></div>';
+      mot(); motSuivant = mot;
+      lancerMinuteur(df.duree, r => { const c = $("chrono"); if (c) c.textContent = Math.ceil(r / 1000); }, () => finEssai(J.mots));
+    }
+    snap();
+  }
+}
+function finEssai(resultat){
+  stopTick();
+  const p = duel.ordre[duel.tour], J = duel.j[p];
+  J.cle = R.cleRecord(duel.defi, J.variante);
+  J.resultat = Math.max(0, Math.floor(+resultat || 0));
+  J.record = R.recordAvant(R.essais(duels), p, J.cle, new Date());
+  J.score = R.scorePhysique(J.resultat, J.record, duel.jokers[p]);
+  J.phase = "fini"; motSuivant = null;
+  finTour();
+}
+
+// ---------- révélation ----------
+function renderRevele(el){
+  el.innerHTML = '<div class="dcard"><p class="small">' + esc(duel.enjeu) + ' · ' + esc(nomSk(duel.skill)) + '</p><p class="big">Les deux ont joué</p><p>Mettez-vous côte à côte.</p>' +
+    '<div class="vs">' + R.JOUEURS.map(p => '<div style="--c:' + col(p) + '"><b>' + esc(p) + '</b><span class="score">?</span></div>').join("") + '</div>' +
+    '<button type="button" class="main" data-a="reveler">Révéler les scores</button></div>';
+}
+function reveler(){
+  const el = $("duelBody"); let n = 3;
+  const montre = () => el.innerHTML = '<div class="dcard"><div class="compte">' + n + '</div></div>';
+  if (reduit()) n = 1;
+  montre();
+  tick = setInterval(() => { n--; if (n > 0) return montre(); stopTick(); duel.etape = "resultat"; decider(); snap(); renderDuel(true); }, 900);
+}
+function decider(){
+  if (duel.gagnant) return;
+  const [a, b] = R.JOUEURS, v = R.vainqueur(duel.j[a].score, duel.j[b].score);
+  if (v >= 0) conclure(R.JOUEURS[v], "score");
+}
+function conclure(g, methode){
+  duel.gagnant = g; duel.perdant = autreJ(g); duel.methode = methode;
+  enregistrer();
+}
+async function enregistrer(){
+  if (duel.enregistre || !db) return;
+  duel.enregistre = true;
+  const doc = {enjeu: duel.enjeu, skill: duel.skill, type: duel.type, defi: duel.defi || null, ordre: duel.ordre, gagnant: duel.gagnant, perdant: duel.perdant, methode: duel.methode,
+    date: new Date().toISOString(), compte: myId || null, version: VERSION, departage: duel.dep ? {question: duel.dep.q || null, estimations: duel.dep.est || {}, reponse: duel.dep.reponse ?? null} : null,
+    joueurs: Object.fromEntries(R.JOUEURS.map(p => { const J = duel.j[p]; return [p, duel.type === "savoir"
+      ? {niveau: duel.niv[p], jokers: duel.jokers[p], jokers_utilises: J.jokersUtilises, questions: J.qs, foireuses: J.foireuses, bonnes: J.bonnes, posees: J.posees, score: J.score, score_txt: scoreTxt(p)}
+      : {niveau: duel.niv[p], jokers: duel.jokers[p], variante: !!J.variante, cle: J.cle, resultat: J.resultat, record: J.record, score: J.score, score_txt: scoreTxt(p)}]; }))};
+  duel.doc = doc;
+  try { await db.collection("duels").add(doc); }
+  catch (e) { duel.enregistre = false; toast("Duel non enregistré (" + (e?.code || "erreur") + ")."); }
+  snap();
+}
+function renderResultat(el, anim){
+  const [a, b] = R.JOUEURS, g = duel.gagnant;
+  const carte = p => '<div style="--c:' + col(p) + '" class="' + (g === p ? 'gagne' : '') + '"><b>' + esc(p) + '</b><span class="score ' + (anim ? 'pop' : '') + '">' + esc(scoreTxt(p)) + '</span><span class="small">' + esc(detailTxt(p)) + '</span></div>';
+  let bas = '';
+  if (!g) bas = '<p class="big">Égalité !</p><p>Une question d’estimation départage : le plus proche gagne.</p><button type="button" class="main" data-a="departage">Question d’estimation</button>';
+  else {
+    const sans = duels.filter(d => !duel.doc || d.date !== duel.doc.date), avec = duel.doc ? sans.concat([duel.doc]) : sans;
+    const nouveauVeto = R.vetos(avec, vetosDocs, duel.perdant).gagnes > R.vetos(sans, vetosDocs, duel.perdant).gagnes;
+    const dep = duel.dep && duel.dep.q ? (() => { const q = qParId(duel.dep.q); return '<p class="small">' + esc(q?.question || "") + '<br>Réponse : <b>' + esc(String(duel.dep.reponse)) + '</b> · ' + R.JOUEURS.map(p => esc(p) + ' : ' + esc(String(duel.dep.est[p]))).join(" · ") + '</p>'; })() : '';
+    bas = '<p class="big pop">Victoire de ' + esc(g) + '</p><p>' + esc(g) + ' remporte l’enjeu « ' + esc(duel.enjeu) + ' ».' + (duel.methode === "estimation" ? " Départagé à l’estimation." : duel.methode === "pile" ? " Départagé à pile ou face." : "") + '</p>' + dep +
+      (nouveauVeto ? '<p class="status ok">' + esc(duel.perdant) + ' perd 3 duels de suite : ' + esc(duel.perdant) + ' gagne un veto sur un prochain enjeu.</p>' : '') +
+      '<p class="small">' + (duel.enregistre ? 'Duel enregistré.' : 'Enregistrement…') + '</p><button type="button" class="main" data-a="nouveau">Nouveau duel</button>';
+  }
+  el.innerHTML = '<div class="dcard"><p class="small">' + esc(duel.enjeu) + ' · ' + esc(nomSk(duel.skill)) + (duel.defi ? ' · ' + esc(TD.defis[duel.defi].nom) : '') + '</p><div class="vs">' + carte(a) + carte(b) + '</div>' + bas + '</div>';
+}
+
+// ---------- départage ----------
+function lancerDepartage(){
+  const q = R.tirer(R.estimations(questions, duel.skill));
+  if (!q){ conclure(R.tirer(R.JOUEURS), "pile"); duel.dep = {q: null}; snap(); return renderDuel(true); }
+  duel.dep = {q: q.id, reponse: +q.reponse, est: {}, tour: 0};
+  duel.etape = "dep_passe"; snap(); renderDuel();
+}
+function renderDepartage(el){
+  const p = duel.ordre[duel.dep.tour], q = qParId(duel.dep.q);
+  if (duel.etape === "dep_passe"){
+    el.innerHTML = '<div class="dcard"><p class="small">Départage</p><p class="big">' + esc(p) + '</p><p>Donne le téléphone à ' + esc(p) + '. ' + esc(autreJ(p)) + ' ne regarde pas.</p><button type="button" class="main" data-a="depGo" style="background:' + col(p) + ';border-color:' + col(p) + '">Je suis ' + esc(p) + '</button></div>';
+    return;
+  }
+  el.innerHTML = '<div class="dcard"><p class="small">' + esc(p) + ' · le plus proche gagne</p><p class="q" style="text-align:center">' + esc(q?.question || "") + '</p>' +
+    '<input id="estim" type="number" inputmode="decimal" style="font-size:28px;text-align:center"><button type="button" class="main" data-a="estimer">Valider</button></div>';
+  setTimeout(() => $("estim")?.focus(), 50);
+}
+function estimer(){
+  const v = Number(String($("estim")?.value || "").replace(",", "."));
+  if (!isFinite(v) || $("estim").value === "") return toast("Entre un nombre.");
+  const p = duel.ordre[duel.dep.tour]; duel.dep.est[p] = v;
+  if (duel.dep.tour === 0){ duel.dep.tour = 1; duel.etape = "dep_passe"; snap(); return renderDuel(); }
+  const [a, b] = R.JOUEURS, w = R.departage(duel.dep.est[a], duel.dep.est[b], duel.dep.reponse);
+  duel.etape = "resultat";
+  conclure(w >= 0 ? R.JOUEURS[w] : R.tirer(R.JOUEURS), w >= 0 ? "estimation" : "pile");
+  snap(); renderDuel(true);
+}
+
+// ---------- banque de questions : génération ----------
+function promptQuestions(sujet, nq, ne){
+  return "Tu prépares des questions de quiz en français pour un petit jeu entre deux personnes.\n" +
+    "Sujet : " + sujet + ".\n" +
+    "Écris " + nq + " questions à choix multiples (4 choix, une seule bonne réponse) et " + ne + " question(s) d'estimation dont la réponse est un nombre (année, quantité, durée…).\n" +
+    "Règles :\n- Vérifie chaque réponse par une recherche web et donne l'URL https de la page qui la confirme. Si tu ne peux pas confirmer une question, ne l'écris pas.\n" +
+    "- Mélange les difficultés : 1 = facile, 2 = moyen, 3 = difficile.\n- Mauvaises réponses plausibles, choix de moins de 80 caractères, jamais « toutes ces réponses ».\n" +
+    "- Si le sujet désigne une œuvre ambiguë (plusieurs œuvres possibles) ou introuvable, n'écris aucune question et mets \"ambigu\": true.\n" +
+    "Réponds uniquement avec ce JSON :\n" +
+    '{"ambigu": false, "questions": [{"type":"qcm","question":"…","choix":["…","…","…","…"],"bonne":2,"difficulte":1,"source":{"titre":"…","url":"https://…"}}, {"type":"estimation","question":"…","reponse":1954,"difficulte":2,"source":{"titre":"…","url":"https://…"}}]}';
+}
+async function genererQuestions(){
+  if (!sample || generation || !db || !loaded) return;
+  if (!rechercheWeb){ genMsg = "La recherche web n’est pas disponible ici : sans source, aucune question ne peut être gardée."; return renderDuel(); }
+  const recent = new Date(Date.now() - D.RECENT_JOURS * 864e5);
+  const deja = {}; questions.forEach(q => { if (q.origine?.note) { const k = q.origine.joueur + "|" + q.skill + "|" + norm(q.origine.note); deja[k] = (deja[k] || 0) + 1; } });
+  const textes = {}; questions.forEach(q => textes[norm(q.question)] = 1);
+  const items = [], vus = {};
+  rows.filter(a => a.etat !== "supprimee" && R.skill(a.skill)?.type === "savoir" && norm(a.note).length >= 3 && new Date(a.date) >= recent)
+      .sort((x, y) => String(y.date).localeCompare(String(x.date)))
+      .forEach(a => { const k = a.joueur + "|" + a.skill + "|" + norm(a.note); if (vus[k] || (deja[k] || 0) >= 4) return; vus[k] = 1; items.push({a, skill: a.skill, sujet: TD.objet[a.skill](a.note.trim()), nq: 4, ne: 1}); });
+  R.SKILLS.filter(s => s.type === "savoir").forEach(s => {
+    const n = questions.filter(q => q.skill === s.id && !q.origine && R.estQcm(q)).length;
+    if (n < 12) items.push({skill: s.id, sujet: TD.sujets[s.id], nq: 6, ne: 2});
+  });
+  const lot = items.slice(0, 5);
+  if (!lot.length){ genMsg = "La banque est déjà bien remplie pour vos activités récentes."; return renderDuel(); }
+  let ajout = 0, rejet = 0; const ambigus = [];
+  try {
+    for (let i = 0; i < lot.length; i++){
+      const it = lot[i];
+      generation = "Génération " + (i + 1) + " / " + lot.length + " : " + (it.a ? "« " + it.a.note.trim() + " »" : "questions générales de " + nomSk(it.skill)) + "…";
+      if (duel?.etape === "accueil") renderDuel();
+      const r = await sample.json(promptQuestions(it.sujet, it.nq, it.ne), {webSearch: true, modelTier: "default"});
+      if (r?.ambigu){ if (it.a) ambigus.push(it.a.note.trim()); continue; }
+      for (const g of (Array.isArray(r?.questions) ? r.questions : [])){
+        const q = {type: g?.type === "estimation" ? "estimation" : "qcm", question: String(g?.question || "").trim(), skill: it.skill, difficulte: Math.round(+g?.difficulte || 2),
+          source: {titre: String(g?.source?.titre || "").slice(0, 160), url: String(g?.source?.url || "").slice(0, 500)}};
+        if (q.type === "estimation") q.reponse = Number(g?.reponse); else { q.choix = Array.isArray(g?.choix) ? g.choix.map(c => String(c).trim()) : []; q.bonne = Number(g?.bonne); }
+        if (!R.questionValide(q) || textes[norm(q.question)]) { rejet++; continue; }
+        textes[norm(q.question)] = 1;
+        q.origine = it.a ? {joueur: it.a.joueur, activite: it.a.id, note: it.a.note.trim().slice(0, 100), date: it.a.date} : null;
+        await db.collection("questions").add({...q, retiree: false, cree_le: new Date().toISOString(), cree_par: myId || null, version: VERSION});
+        ajout++;
+      }
+    }
+    genMsg = ajout + " question" + (ajout > 1 ? "s" : "") + " ajoutée" + (ajout > 1 ? "s" : "") + (rejet ? ", " + rejet + " jetée" + (rejet > 1 ? "s" : "") + " (sans source ou incomplète)" : "") + "." +
+      (ambigus.length ? " Titres à préciser dans l’Historique (auteur ou année) : " + ambigus.join(", ") + "." : "") + (items.length > lot.length ? " Relance pour la suite." : "");
+  } catch (e) {
+    genMsg = e?.code === "rate_limited" ? "Limite d’usage atteinte : réessaie plus tard. " + ajout + " question(s) ajoutée(s)." :
+             e?.code === "not_granted" ? "Accès à Claude refusé sur cette page." : "Génération interrompue (" + (e?.code || "erreur") + "). " + ajout + " question(s) ajoutée(s).";
+    if (e?.code === "not_granted") sample = null;
+  }
+  generation = "";
+  if (duel?.etape === "accueil") renderDuel();
+}
+
+// ---------- actions ----------
+$("duelBody").addEventListener("click", async e => {
+  const b = e.target.closest("button, input[type=checkbox]"); if (!b || b.disabled) return;
+  if (b.dataset.enjeu){ duel.enjeu = b.dataset.enjeu; renderDuel(); snap(); return; }
+  if (b.dataset.rep !== undefined) return repondre(+b.dataset.rep);
+  if (b.dataset.veto){
+    const p = b.dataset.veto, enj = duel.enjeu;
+    try { await db.collection("vetos").add({joueur: p, enjeu: enj, date: new Date().toISOString(), compte: myId || null}); toast(p + " utilise son veto : « " + enj + " » est refusé."); duel.enjeu = ""; renderDuel(); snap(); }
+    catch (er) { toast("Veto non enregistré (" + (er?.code || "erreur") + ")."); }
+    return;
+  }
+  const a = b.dataset.a, p = duel?.ordre?.[duel.tour], J = p && duel.j?.[p];
+  if (a === "tirer") return lancerTirage();
+  if (a === "retirer") return lancerTirage();
+  if (a === "annuler" || a === "nouveau") return nouveauDuel();
+  if (a === "go"){ duel.etape = "passe"; duel.tour = 0; snap(); return renderDuel(); }
+  if (a === "commencer"){ duel.etape = "jeu"; snap(); return renderDuel(); }
+  if (a === "joker") return utiliserJoker();
+  if (a === "foireuse") return remplacer(false);
+  if (a === "variante"){ J.variante = b.checked; snap(); return renderDuel(); }
+  if (a === "partez") return partez();
+  if (a === "finTot"){ stopTick(); J.phase = "saisie"; snap(); return renderDuel(); }
+  if (a === "stop") return finEssai((Date.now() - J.t0) / 1000);
+  if (a === "devine" || a === "passer"){ if (a === "devine"){ J.mots++; $("nbMots").textContent = J.mots; } motSuivant?.(); return; }
+  if (a === "valider"){ const v = Number($("res")?.value); if (!$("res")?.value || !isFinite(v) || v < 0 || v > 1000) return toast("Entre ton résultat (nombre entier)."); return finEssai(v); }
+  if (a === "reveler") return reveler();
+  if (a === "departage") return lancerDepartage();
+  if (a === "depGo"){ duel.etape = "dep_saisie"; snap(); return renderDuel(); }
+  if (a === "estimer") return estimer();
+  if (a === "gen") return genererQuestions();
+});
+$("duelBody").addEventListener("input", e => {
+  if (e.target.id === "enjeuLibre"){
+    duel.enjeu = e.target.value.trim().slice(0, 80);
+    document.querySelectorAll("#duelBody [data-enjeu]").forEach(x => x.setAttribute("aria-pressed", x.dataset.enjeu === duel.enjeu));
+    const t = document.querySelector('#duelBody [data-a="tirer"]'); if (t) t.disabled = !duel.enjeu || !loaded || !db;
+    document.querySelectorAll("#duelBody [data-veto]").forEach(x => x.disabled = !duel.enjeu);
+    snap();
+  }
+});
+$("duelBody").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "res") document.querySelector('#duelBody [data-a="valider"]')?.click();
+  if (e.target.id === "estim") document.querySelector('#duelBody [data-a="estimer"]')?.click();
+});
+
 function render(){
   if (tab === "fiches") renderFiches();
   if (tab === "histo") renderHisto();
   if (tab === "noter") refreshForm($("fNew"), draft, false);
+  if (tab === "duel" && (!duel || duel.etape === "accueil")) renderDuel();
 }
 
 // ---------- export ----------
@@ -1005,6 +1615,7 @@ $("bindSayce").addEventListener("click", () => bind("Sayce"));
 // ---------- démarrage ----------
 async function start(data){
   if (data?.draft) draft = {...draft, ...data.draft};
+  if (data?.duel && typeof data.duel === "object") duel = data.duel;
   setPlayer(data?.player || null);
   setTab(data?.tab || "noter");
   const user = await use("user");
@@ -1038,6 +1649,10 @@ async function start(data){
     }, () => { $("lien").textContent = "Lecture du lien compte → joueur impossible."; });
   } else $("lien").textContent = "Compte non reconnu : choisis le joueur en haut à droite.";
   use("assets").then(a => { assets = a; render(); });
+  db.collection("questions").onSnapshot(s => { questions = s.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
+  db.collection("duels").onSnapshot(s => { duels = s.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
+  db.collection("vetos").onSnapshot(s => { vetosDocs = s.docs.map(d => ({id: d.id, ...d.data()})); render(); }, () => {});
+  use("sample").then(async sm => { if (!sm) return; try { rechercheWeb = !!(await sm.limits())?.webSearch; } catch {} sample = sm; render(); });
   downloads = await use("downloads");
   if (!downloads) $("dl").hidden = true;
 }

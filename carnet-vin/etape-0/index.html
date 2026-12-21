@@ -11,7 +11,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f3f1,#160a0e);--card:light-dark(#fff,#221318);--ink:light-dark(#1d1215,#f3e9ec);--mute:light-dark(#6b5a5f,#b9a5ab);--wine:#5b1026;--line:light-dark(#e6dcdf,#3a252c);--ok:light-dark(#1f6b3a,#7fd39b);--ko:light-dark(#a3122f,#ff8fa5);--warn:light-dark(#8a5a00,#f2c46b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+html,body{overflow-x:hidden;max-width:100%}
+body{overscroll-behavior-x:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--wine);color:#fbeff2;padding:28px 18px 22px}
 header div,main{max-width:760px;margin:0 auto}
 h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 8px}
@@ -34,14 +35,14 @@ button:focus-visible,.file:focus-within{outline:3px solid #e2a1b3;outline-offset
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .out{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
 .out:empty{display:none}
-.imgs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px}
-.imgs img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.imgs{margin-top:10px}
+.imgs img{display:block;width:100%;max-width:420px;height:auto;border-radius:8px;border:1px solid var(--line)}
 .prop{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-bottom:8px}
 dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;margin:0}
-dt{color:var(--mute)}dd{margin:0}
-.off{display:flex;gap:14px;flex-wrap:wrap}
-.off img{width:110px;border-radius:8px;border:1px solid var(--line)}
-.off dl{flex:1 1 240px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:break-word}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+.off img{display:block;width:120px;height:auto;margin:0 0 12px;border-radius:8px;border:1px solid var(--line)}
+dl{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}
 ol.yt{padding-left:0;list-style:none;margin:8px 0 0}
 ol.yt li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 a{color:inherit}
@@ -123,7 +124,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 
 <script>
 {
-const VERSION = 1;
+const VERSION = 2;
 const $ = id => document.getElementById(id);
 $('ver').textContent = 'Version ' + VERSION + ' de la page';
 
@@ -152,16 +153,15 @@ function showPhoto(d) {
   state.photo = d;
   const box = $('imgs'); box.textContent = '';
   if (!d) return;
-  for (const [id, w] of [[d.vignetteId, 150], [d.grandeId, 0]]) {
+  for (const id of [d.grandeId]) {
     if (!id) continue;
     const img = document.createElement('img');
     img.src = '/_blob/' + encodeURIComponent(id);
-    img.alt = w ? 'Vignette' : 'Photo réduite';
-    if (w) img.width = w; else img.style.width = 'min(100%,420px)';
+    img.alt = 'Photo réduite';
     img.onerror = () => { $('o2').textContent = 'La photo est enregistrée mais ne s\u2019affiche pas.'; st('s2','ko','échec affichage'); };
     box.appendChild(img);
   }
-  $('o2').textContent = `Photo enregistrée le ${fmt(d.ecritLe)} : ${d.largeur} × ${d.hauteur} px (${Math.round(d.poidsGrande/1024)} Ko), vignette ${Math.round(d.poidsVignette/1024)} Ko.`;
+  $('o2').textContent = `Photo enregistrée le ${fmt(d.ecritLe)} : ${d.largeur} × ${d.hauteur} px (${Math.round(d.poidsGrande/1024)} Ko), vignette de 300 px enregistrée à part (${Math.round(d.poidsVignette/1024)} Ko), pour les futures listes.`;
   st('s2', 'ok', 'enregistrée');
 }
 function showProjet(d) {
@@ -188,7 +188,7 @@ function resize(img, max) {
   const c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return new Promise(res => c.toBlob(b => res({blob: b, w: c.width, h: c.height}), 'image/jpeg', 0.82));
+  return new Promise(res => c.toBlob(b => res({blob: b, w: c.width, h: c.height}), 'image/jpeg', 0.75));
 }
 $('photo').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0];

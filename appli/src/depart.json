@@ -1,0 +1,1202 @@
+{
+"toujours": {
+"questions": [
+[
+"depart_00",
+{
+"bonne": 0,
+"choix": [
+"Victor Hugo",
+"Émile Zola",
+"Gustave Flaubert",
+"Alexandre Dumas"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Qui a écrit « Les Misérables » ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Les Misérables",
+"url": "https://fr.wikipedia.org/wiki/Les_Mis%C3%A9rables"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_01",
+{
+"bonne": 0,
+"choix": [
+"Le prix Goncourt",
+"Le prix Renaudot",
+"Le prix Femina",
+"Le prix Médicis"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quel prix littéraire est remis chaque année depuis 1903 par une académie qui se réunit au restaurant Drouant ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Prix Goncourt",
+"url": "https://fr.wikipedia.org/wiki/Prix_Goncourt"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_02",
+{
+"bonne": 0,
+"choix": [
+"Le renard",
+"Le serpent",
+"Le mouton",
+"L'éléphant"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Dans « Le Petit Prince », quel animal demande à être apprivoisé ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Le Petit Prince",
+"url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_03",
+{
+"bonne": 0,
+"choix": [
+"J. R. R. Tolkien",
+"C. S. Lewis",
+"George R. R. Martin",
+"Terry Pratchett"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Qui a écrit « Le Seigneur des anneaux » ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Le Seigneur des anneaux",
+"url": "https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_04",
+{
+"bonne": 0,
+"choix": [
+"Eric Arthur Blair",
+"Aldous Huxley",
+"Herbert George Wells",
+"Arthur Conan Doyle"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 3,
+"origine": null,
+"question": "Quel est le vrai nom de George Orwell ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : George Orwell",
+"url": "https://fr.wikipedia.org/wiki/George_Orwell"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_05",
+{
+"bonne": 0,
+"choix": [
+"Big Brother",
+"Le Grand Inquisiteur",
+"Le Commandeur",
+"Le Patriarche"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Dans « 1984 » de George Orwell, comment s'appelle le chef qui surveille tout le monde ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : 1984 (roman)",
+"url": "https://fr.wikipedia.org/wiki/1984_(roman)"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_06",
+{
+"bonne": 0,
+"choix": [
+"Agatha Christie",
+"Mary Shelley",
+"Jane Austen",
+"Fred Vargas"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quelle romancière a créé le détective Hercule Poirot ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Hercule Poirot",
+"url": "https://fr.wikipedia.org/wiki/Hercule_Poirot"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_07",
+{
+"bonne": 0,
+"choix": [
+"Georges Simenon",
+"Maurice Leblanc",
+"Gaston Leroux",
+"Fred Vargas"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Qui a créé le commissaire Maigret ?",
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Jules Maigret",
+"url": "https://fr.wikipedia.org/wiki/Jules_Maigret"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_08",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "En quelle année « Le Petit Prince » a-t-il été publié pour la première fois ?",
+"reponse": 1943,
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Le Petit Prince",
+"url": "https://fr.wikipedia.org/wiki/Le_Petit_Prince"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_09",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "En quelle année est né Victor Hugo ?",
+"reponse": 1802,
+"retiree": false,
+"skill": "lecteur",
+"source": {
+"titre": "Wikipédia : Victor Hugo",
+"url": "https://fr.wikipedia.org/wiki/Victor_Hugo"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_10",
+{
+"bonne": 0,
+"choix": [
+"Marseille",
+"Nice",
+"Bordeaux",
+"Lyon"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "De quelle ville la bouillabaisse est-elle la spécialité ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Bouillabaisse",
+"url": "https://fr.wikipedia.org/wiki/Bouillabaisse"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_11",
+{
+"bonne": 0,
+"choix": [
+"La béarnaise",
+"La hollandaise",
+"La béchamel",
+"La mayonnaise"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quelle sauce se fait avec jaunes d'œufs, beurre, échalote, estragon et vinaigre ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Sauce béarnaise",
+"url": "https://fr.wikipedia.org/wiki/Sauce_b%C3%A9arnaise"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_12",
+{
+"bonne": 0,
+"choix": [
+"Le reblochon",
+"Le comté",
+"Le beaufort",
+"Le munster"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quel fromage est indispensable à une tartiflette traditionnelle ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Tartiflette",
+"url": "https://fr.wikipedia.org/wiki/Tartiflette"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_13",
+{
+"bonne": 0,
+"choix": [
+"Encore fermes sous la dent",
+"Très cuites",
+"Cuites dans le bouillon",
+"Servies froides"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Que veut dire « al dente » pour des pâtes ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Al dente",
+"url": "https://fr.wikipedia.org/wiki/Al_dente"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_14",
+{
+"bonne": 0,
+"choix": [
+"Le safran",
+"Le curcuma",
+"La cardamome",
+"La vanille"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quelle épice vient des stigmates (pistils) d'une fleur de crocus ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Safran (épice)",
+"url": "https://fr.wikipedia.org/wiki/Safran_(%C3%A9pice)"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_15",
+{
+"bonne": 0,
+"choix": [
+"Beurre, farine et lait",
+"Jaunes d'œufs et huile",
+"Crème et moutarde",
+"Tomate et basilic"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quelle est la base d'une sauce béchamel ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Sauce béchamel",
+"url": "https://fr.wikipedia.org/wiki/Sauce_b%C3%A9chamel"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_16",
+{
+"bonne": 0,
+"choix": [
+"Bretagne",
+"Alsace",
+"Normandie",
+"Pays basque"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "De quelle région vient le kouign-amann ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Kouign-amann",
+"url": "https://fr.wikipedia.org/wiki/Kouign-amann"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_17",
+{
+"bonne": 0,
+"choix": [
+"Le gaspacho",
+"Le minestrone",
+"Le bortsch",
+"La garbure"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quelle soupe espagnole à base de tomate se sert froide ?",
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Gaspacho",
+"url": "https://fr.wikipedia.org/wiki/Gaspacho"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_18",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 3,
+"origine": null,
+"question": "En quelle année le repas gastronomique des Français a-t-il été inscrit au patrimoine immatériel de l'UNESCO ?",
+"reponse": 2010,
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Repas gastronomique des Français",
+"url": "https://fr.wikipedia.org/wiki/Repas_gastronomique_des_Fran%C3%A7ais"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_19",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 3,
+"origine": null,
+"question": "En quelle année est né le chef Auguste Escoffier ?",
+"reponse": 1846,
+"retiree": false,
+"skill": "cuisinier",
+"source": {
+"titre": "Wikipédia : Auguste Escoffier",
+"url": "https://fr.wikipedia.org/wiki/Auguste_Escoffier"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_20",
+{
+"bonne": 0,
+"choix": [
+"James Cameron",
+"Steven Spielberg",
+"Ridley Scott",
+"Peter Jackson"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Qui a réalisé « Titanic » (1997) ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Titanic (film, 1997)",
+"url": "https://fr.wikipedia.org/wiki/Titanic_(film,_1997)"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_21",
+{
+"bonne": 0,
+"choix": [
+"Ratatouille",
+"Le Monde de Nemo",
+"Les Indestructibles",
+"Là-haut"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quel film Pixar raconte l'histoire d'un rat qui rêve d'être chef à Paris ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Ratatouille (film)",
+"url": "https://fr.wikipedia.org/wiki/Ratatouille_(film)"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_22",
+{
+"bonne": 0,
+"choix": [
+"Cannes",
+"Venise",
+"Berlin",
+"Deauville"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Dans quelle ville est remise la Palme d'or ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Palme d'or",
+"url": "https://fr.wikipedia.org/wiki/Palme_d%27or"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_23",
+{
+"bonne": 0,
+"choix": [
+"Les César",
+"Les Molières",
+"Les Victoires",
+"Les Lumière d'or"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Comment s'appellent les récompenses du cinéma français, équivalent des Oscars ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : César du cinéma",
+"url": "https://fr.wikipedia.org/wiki/C%C3%A9sar_du_cin%C3%A9ma"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_24",
+{
+"bonne": 0,
+"choix": [
+"Jean-Pierre Jeunet",
+"Luc Besson",
+"Jacques Audiard",
+"Michel Gondry"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Qui a réalisé « Le Fabuleux Destin d'Amélie Poulain » ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Le Fabuleux Destin d'Amélie Poulain",
+"url": "https://fr.wikipedia.org/wiki/Le_Fabuleux_Destin_d%27Am%C3%A9lie_Poulain"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_25",
+{
+"bonne": 0,
+"choix": [
+"John Williams",
+"Hans Zimmer",
+"Ennio Morricone",
+"Howard Shore"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quel compositeur a signé la musique de « Star Wars », « Les Dents de la mer » et « Indiana Jones » ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : John Williams",
+"url": "https://fr.wikipedia.org/wiki/John_Williams"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_26",
+{
+"bonne": 0,
+"choix": [
+"Le studio Ghibli",
+"Toei Animation",
+"Madhouse",
+"Sunrise"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quel studio japonais a produit « Le Voyage de Chihiro » ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Le Voyage de Chihiro",
+"url": "https://fr.wikipedia.org/wiki/Le_Voyage_de_Chihiro"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_27",
+{
+"bonne": 0,
+"choix": [
+"Quentin Tarantino",
+"Martin Scorsese",
+"David Fincher",
+"Joel et Ethan Coen"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Qui a réalisé « Pulp Fiction » ?",
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Pulp Fiction",
+"url": "https://fr.wikipedia.org/wiki/Pulp_Fiction"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_28",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "En quelle année a eu lieu la première projection publique payante du cinématographe des frères Lumière ?",
+"reponse": 1895,
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Auguste et Louis Lumière",
+"url": "https://fr.wikipedia.org/wiki/Auguste_et_Louis_Lumi%C3%A8re"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_29",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Combien d'Oscars « Titanic » (1997) a-t-il remportés ?",
+"reponse": 11,
+"retiree": false,
+"skill": "cinephile",
+"source": {
+"titre": "Wikipédia : Titanic (film, 1997)",
+"url": "https://fr.wikipedia.org/wiki/Titanic_(film,_1997)"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_30",
+{
+"bonne": 0,
+"choix": [
+"Mercure",
+"Vénus",
+"Mars",
+"La Terre"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quelle est la planète la plus proche du Soleil ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Mercure (planète)",
+"url": "https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_31",
+{
+"bonne": 0,
+"choix": [
+"Au",
+"Or",
+"Ag",
+"Go"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quel est le symbole chimique de l'or ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Or",
+"url": "https://fr.wikipedia.org/wiki/Or"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_32",
+{
+"bonne": 0,
+"choix": [
+"Albert Einstein",
+"Isaac Newton",
+"Niels Bohr",
+"Marie Curie"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Qui a formulé la théorie de la relativité ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Théorie de la relativité",
+"url": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_relativit%C3%A9"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_33",
+{
+"bonne": 0,
+"choix": [
+"206",
+"150",
+"256",
+"312"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Combien d'os compte environ le squelette d'un adulte ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Squelette humain",
+"url": "https://fr.wikipedia.org/wiki/Squelette_humain"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_34",
+{
+"bonne": 0,
+"choix": [
+"La Loire",
+"La Seine",
+"Le Rhône",
+"La Garonne"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quel est le plus long fleuve de France ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Loire (fleuve)",
+"url": "https://fr.wikipedia.org/wiki/Loire_(fleuve)"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_35",
+{
+"bonne": 0,
+"choix": [
+"Marie Curie",
+"Rosalind Franklin",
+"Irène Joliot-Curie",
+"Lise Meitner"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quelle scientifique a reçu un prix Nobel de physique puis un prix Nobel de chimie ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Marie Curie",
+"url": "https://fr.wikipedia.org/wiki/Marie_Curie"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_36",
+{
+"bonne": 0,
+"choix": [
+"Le dioxyde de carbone",
+"L'oxygène",
+"L'azote",
+"L'hélium"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Photosynthèse",
+"url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_37",
+{
+"bonne": 0,
+"choix": [
+"Canberra",
+"Sydney",
+"Melbourne",
+"Perth"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 3,
+"origine": null,
+"question": "Quelle est la capitale de l'Australie ?",
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Canberra",
+"url": "https://fr.wikipedia.org/wiki/Canberra"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_38",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "En quelle année un humain a-t-il marché sur la Lune pour la première fois ?",
+"reponse": 1969,
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Apollo 11",
+"url": "https://fr.wikipedia.org/wiki/Apollo_11"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_39",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "En quelle année la tour Eiffel a-t-elle été inaugurée ?",
+"reponse": 1889,
+"retiree": false,
+"skill": "curieux",
+"source": {
+"titre": "Wikipédia : Tour Eiffel",
+"url": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_40",
+{
+"bonne": 0,
+"choix": [
+"Arigatō",
+"Konnichiwa",
+"Sayōnara",
+"Kanpai"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Comment dit-on « merci » en japonais ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wiktionnaire : ありがとう",
+"url": "https://fr.wiktionary.org/wiki/%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_41",
+{
+"bonne": 0,
+"choix": [
+"Le portugais",
+"L'espagnol",
+"Le brésilien",
+"L'anglais"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quelle langue parle-t-on principalement au Brésil ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wikipédia : Portugais brésilien",
+"url": "https://fr.wikipedia.org/wiki/Portugais_br%C3%A9silien"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_42",
+{
+"bonne": 0,
+"choix": [
+"À tes souhaits",
+"Bon appétit",
+"Bonne nuit",
+"Bonne route"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Que dit-on en allemand avec « Gesundheit ! » quand quelqu'un éternue ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wiktionnaire : Gesundheit",
+"url": "https://fr.wiktionary.org/wiki/Gesundheit"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_43",
+{
+"bonne": 0,
+"choix": [
+"Cyrillique",
+"Grec",
+"Latin",
+"Arménien"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Quel alphabet utilise la langue russe ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wikipédia : Alphabet cyrillique",
+"url": "https://fr.wikipedia.org/wiki/Alphabet_cyrillique"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_44",
+{
+"bonne": 0,
+"choix": [
+"L'espagnol",
+"L'italien",
+"Le portugais",
+"Le roumain"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "Dans quelle langue « gracias » veut-il dire « merci » ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wiktionnaire : gracias",
+"url": "https://fr.wiktionary.org/wiki/gracias"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_45",
+{
+"bonne": 0,
+"choix": [
+"Le chinois mandarin",
+"L'anglais",
+"L'espagnol",
+"L'hindi"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quelle langue compte le plus de locuteurs natifs au monde ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wikipédia : Langues par nombre de locuteurs",
+"url": "https://fr.wikipedia.org/wiki/Liste_de_langues_par_nombre_total_de_locuteurs"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_46",
+{
+"bonne": 0,
+"choix": [
+"Le néerlandais",
+"Le flamand",
+"L'allemand",
+"Le danois"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 2,
+"origine": null,
+"question": "Quelle est la langue officielle des Pays-Bas ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wikipédia : Néerlandais",
+"url": "https://fr.wikipedia.org/wiki/N%C3%A9erlandais"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_47",
+{
+"bonne": 0,
+"choix": [
+"Bonne nuit",
+"Bonjour",
+"Bon appétit",
+"Bonne chance"
+],
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 1,
+"origine": null,
+"question": "En italien, que veut dire « buonanotte » ?",
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wiktionnaire : buonanotte",
+"url": "https://fr.wiktionary.org/wiki/buonanotte"
+},
+"type": "qcm",
+"version": "jeu-v10"
+}
+],
+[
+"depart_48",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 3,
+"origine": null,
+"question": "Combien de lettres compte l'alphabet russe ?",
+"reponse": 33,
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wikipédia : Alphabet russe",
+"url": "https://fr.wikipedia.org/wiki/Alphabet_russe"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+],
+[
+"depart_49",
+{
+"cree_le": "2026-12-20T19:40:00.000Z",
+"cree_par": "banque de départ",
+"difficulte": 3,
+"origine": null,
+"question": "Combien de lettres compte l'alphabet espagnol, ñ comprise ?",
+"reponse": 27,
+"retiree": false,
+"skill": "polyglotte",
+"source": {
+"titre": "Wikipédia : Alphabet espagnol",
+"url": "https://fr.wikipedia.org/wiki/Alphabet_espagnol"
+},
+"type": "estimation",
+"version": "jeu-v10"
+}
+]
+],
+"visuels": []
+},
+"historique": {
+"activites": [],
+"profils": [],
+"duels": []
+}
+}

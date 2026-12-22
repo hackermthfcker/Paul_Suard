@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkilLife</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12151d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SkilLife">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="icon" href="images/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="entree" class="entree" hidden>
+<img src="images/icone-192.png" width="96" height="96" alt="">
+<h1>SkilLife</h1>
+<div class="status" id="astuce" hidden>Sur iPhone, installe d’abord l’appli : touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>. Ouvre-la depuis son icône et entre le code là-bas.</div>
+<form id="eForm" hidden autocomplete="off">
+<h2 id="eTitre"></h2><p class="mute" id="eAide"></p>
+<label class="l small" for="eCode">Code de la partie</label>
+<input type="text" id="eCode" minlength="8" maxlength="100" required autocapitalize="none" autocorrect="off" spellcheck="false">
+<label class="check" id="eReprise"><input type="checkbox" id="eRep" checked> Reprendre notre historique (13 activités, 1 duel, équipement)</label>
+<p class="small" id="eNote">Décoche pour repartir de zéro : le premier boss sera bien plus facile à battre.</p>
+<button type="submit" class="main" id="eOk"></button>
+</form>
+<div class="status" id="eStatut" role="status" hidden></div>
+<button id="eRetry" hidden>Réessayer</button>
+</main>
+<main id="jeu" hidden>
+<header>
+<h1 id="titre">SkilLife</h1>
+<div class="who"><div class="seg" role="group" aria-label="Joueur"><button data-p="Pell" aria-pressed="false">Pell</button><button data-p="Sayce" aria-pressed="false">Sayce</button></div></div>
+</header>
+<div class="dcard" id="choixJoueur" hidden><h2>À qui est ce téléphone ?</h2><div class="row"><button id="bindPell" style="background:var(--pell);color:#fff">Pell</button><button id="bindSayce" style="background:var(--sayce);color:#fff">Sayce</button></div></div>
+<div class="status" id="dbStatus" role="status" hidden></div>
+
+<section id="v-noter">
+<form id="fNew" autocomplete="off"></form>
+</section>
+
+<section id="v-fiches" hidden>
+<div class="duo" id="duo"></div>
+<h2>Skills</h2>
+<div id="skills"></div>
+<p class="small" style="margin-top:12px">Niveau du personnage = toute l'XP du joueur sur la même courbe que les skills. Une nouvelle pièce d'équipement se débloque tous les 10 niveaux. Touche une case pour la porter ou la retirer.</p>
+</section>
+
+<section id="v-duel" hidden>
+<div id="duelBody"></div>
+</section>
+
+<section id="v-defis" hidden>
+<div id="defisBody"></div>
+</section>
+
+<section id="v-histo" hidden>
+<div class="seg filters" role="group" aria-label="Filtre"><button data-f="tous" aria-pressed="true">Tous</button><button data-f="Pell" aria-pressed="false">Pell</button><button data-f="Sayce" aria-pressed="false">Sayce</button></div>
+<div id="liste"></div>
+<h2>Ce téléphone</h2>
+<div class="row"><button id="dl">Sauvegarder les données</button><button id="quitter" class="danger">Déconnecter ce téléphone</button></div>
+<div class="status" id="xStatus" hidden></div>
+</section>
+<nav class="onglets" aria-label="Écrans">
+<button data-tab="noter">Noter</button><button data-tab="fiches">Fiches</button><button data-tab="duel">Duel</button><button data-tab="defis">Défis<i id="ndefis" hidden></i></button><button data-tab="histo">Journal</button>
+</nav>
+</main>
+
+<div class="sheet" id="sheet" hidden><div>
+<h2>Modifier l'activité</h2>
+<form id="fEdit" autocomplete="off"></form>
+<div class="row" style="margin-top:10px"><button id="annuler" type="button">Annuler</button><button id="suppr" type="button" class="danger">Supprimer</button></div>
+</div></div>
+<div class="sheet" id="persoSheet" hidden><div>
+<div id="persoBody"></div>
+<p class="small">Les options se débloquent avec le niveau du personnage.</p>
+<button id="persoFermer" type="button" style="width:100%">Fermer</button>
+</div></div>
+<div class="sheet" id="slotSheet" hidden><div>
+<div id="slotBody"></div>
+<button id="slotFermer" type="button" style="width:100%;margin-top:6px">Fermer</button>
+</div></div>
+<div class="sheet" id="ajSheet" hidden><div>
+<div id="ajBody"></div>
+<button id="ajFermer" type="button" style="width:100%;margin-top:10px">Annuler</button>
+</div></div>
+<div class="sheet" id="imgSheet" hidden><div>
+<div id="imgBody"></div>
+<button id="imgFermer" type="button" style="width:100%;margin-top:10px">Fermer</button>
+</div></div>
+<div class="sheet" id="qSheet" hidden><div>
+<div id="qBody"></div>
+<button id="qFermer" type="button" style="width:100%;margin-top:10px">Fermer</button>
+</div></div>
+<input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<div class="toast" id="toast" hidden></div>
+<script src="regles.js"></script>
+<script src="theme.js"></script>
+<script src="donnees.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
